@@ -431,7 +431,7 @@ extension is a single self-contained `.so` that is built with
 
 The [mojo-gpu-operator](extensions/mojo-gpu-operator/README.md) extension
 recognizes supported query plans and runs them on the GPU with Mojo kernels:
-aggregations over filters and joins , and exact
+aggregations over filters and joins, and exact
 vector search (`array_cosine_distance` top-k, plus the `gpu_cosine_topk`
 table functions). SQL doesn't change, and anything the GPU can't run falls back
 to stock DuckDB. Results match stock DuckDB exactly for decimals. On an RTX 4090,
@@ -439,10 +439,10 @@ TPC-H sf1 runs up to about 11× faster than stock DuckDB (Q14); see the
 extension README for all numbers. It runs on NVIDIA and Apple GPUs. Build it
 with `pixi run -e gpu gpu-op-build`.
 
-[`examples/gpu_knn.mojo`](examples/gpu_knn.mojo) shows the idea in about 170
+[`examples/gpu_knn.mojo`](examples/gpu_knn.mojo) shows the idea in about 200
 lines without the extension: it keeps a table of embeddings on the GPU and runs
-exact k-nearest-neighbor queries against it. Per query it is about 75× faster
-than DuckDB's `array_cosine_distance` on an RTX 4090 and about 9× faster on
+exact k-nearest-neighbor queries against it. Per query it is about 350× faster
+than DuckDB's `array_cosine_distance` on an RTX 4090 and about 90× faster on
 Apple silicon, with the same results:
 
 ```shell
