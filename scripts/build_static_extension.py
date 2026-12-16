@@ -105,7 +105,7 @@ def pick_system_cc(os_name: str) -> tuple[str, str, str]:
     return cc, cxx, strip_bin
 
 
-def verify_linkage(ext_path: Path, os_name: str, *, allow_libstdcxx: bool) -> None:
+def verify_linkage(ext_path: Path, os_name: str, *, allow_libstdcxx: bool, allow_rpath: bool = False) -> None:
     forbidden = ["KGEN", "AsyncRT", "MSupport", "pixi", "conda"]
     if os_name == "linux" and not allow_libstdcxx:
         forbidden.append("libstdc++")
@@ -124,7 +124,7 @@ def verify_linkage(ext_path: Path, os_name: str, *, allow_libstdcxx: bool) -> No
         for tok in forbidden:
             if tok in needed_str:
                 sys.exit(f"ERROR: forbidden dynamic dependency matching {tok!r} in {ext_path}")
-        if "RPATH" in dyn or "RUNPATH" in dyn:
+        if not allow_rpath and ("RPATH" in dyn or "RUNPATH" in dyn):
             sys.exit(f"ERROR: unexpected RPATH/RUNPATH in {ext_path}")
 
 
@@ -199,7 +199,7 @@ def cmd_v2(args: argparse.Namespace) -> None:
             ])
             run([strip_bin, "--strip-unneeded", str(out_path)])
 
-    verify_linkage(out_path, os_name, allow_libstdcxx=False)
+    verify_linkage(out_path, os_name, allow_libstdcxx=False, allow_rpath=args.allow_rpath)
     append_footer(
         out_path,
         abi_type="C_STRUCT_UNSTABLE",
@@ -284,7 +284,7 @@ def cmd_gpu_operator(args: argparse.Namespace) -> None:
             ])
             run([strip_bin, "--strip-unneeded", str(out_path)])
 
-    verify_linkage(out_path, os_name, allow_libstdcxx=True)
+    verify_linkage(out_path, os_name, allow_libstdcxx=True, allow_rpath=args.allow_rpath)
     append_footer(
         out_path,
         abi_type="CPP",
@@ -302,6 +302,7 @@ def add_common_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--linux-cpu", default="x86-64-v3", help="Linux target CPU (default: x86-64-v3)")
     p.add_argument("--cuda-arch", default="nvidia:sm_80", help="Linux CUDA target accelerator (default: nvidia:sm_80)")
     p.add_argument("--metal-arch", default="apple-m1", help="macOS Metal target accelerator (default: apple-m1)")
+    p.add_argument("--allow-rpath", action="store_true", help="Allow RPATH/RUNPATH on Linux (for local NixOS builds)")
 
 
 def main() -> None:
