@@ -28,7 +28,8 @@ supported embedding dims KD (768/384/1024/1536) via comptime instantiation.
 Unsupported K falls back to the scalar path (the caller keeps the scalar driver).
 """
 
-from std.sys.info import is_nvidia_gpu, default_accelerator
+from std.sys.info import is_nvidia_gpu
+from max.gpu.host.info import default_accelerator
 from max.gpu import (
     WARP_SIZE,
     thread_idx,
@@ -40,11 +41,10 @@ from max.gpu.memory import AddressSpace, async_copy_wait_all
 from max.gpu.host import DeviceContext, DeviceBuffer
 from std.memory import stack_allocation
 from std.memory.alloc import alloc, Layout as MemLayout
-from layout import Layout, LayoutTensor, UNKNOWN_VALUE
-from layout.runtime_layout import RuntimeLayout
-from layout.layout_tensor import copy_dram_to_sram_async
+from layout import Coord, Idx, row_major, TileTensor, TensorLayout
+from layout.tile_tensor import stack_allocation as tile_stack_allocation
+from layout.tile_io import copy_dram_to_sram_async
 from layout.tensor_core import TensorCore
-from std.utils.index import IndexList, Index
 from std.math.uutils import udivmod
 from std.math import sqrt
 
@@ -111,10 +111,10 @@ def tc_knn_supported(K: Int, k: Int) -> Bool:
 # resident matrix. Everything here is inside `comptime if is_nvidia_gpu()`.
 # ===-------------------------------------------------------------------===#
 def tc_fused_knn_kernel[
-    KD: Int, metric: Int, q_layout: Layout, e_layout: Layout,
+    KD: Int, metric: Int, QLayout: TensorLayout, ELayout: TensorLayout,
 ](
-    q: LayoutTensor[DType.float16, q_layout, MutUntrackedOrigin],
-    e: LayoutTensor[DType.float16, e_layout, MutUntrackedOrigin],
+    q: TileTensor[DType.float16, QLayout, MutUntrackedOrigin],
+    e: TileTensor[DType.float16, ELayout, MutUntrackedOrigin],
     qnorm: Pointer[Scalar[DType.float32], MutUntrackedOrigin],
     enorm: Pointer[Scalar[DType.float32], MutUntrackedOrigin],
     cand_dist: Pointer[Scalar[DType.float32], MutUntrackedOrigin],
@@ -129,35 +129,26 @@ def tc_fused_knn_kernel[
     comptime if is_nvidia_gpu():
         var mma = TensorCore[
             DType.float32, DType.float16,
-            IndexList[3](TC_MMA_M, TC_MMA_N, TC_MMA_K),
+            Coord(Idx[TC_MMA_M], Idx[TC_MMA_N], Idx[TC_MMA_K]),
             transpose_b=True,
         ]()
 
         var warp_id = get_warp_id()
         var warp_y, warp_x = udivmod(warp_id, TC_BN // TC_WN)
 
-        var a_smem = LayoutTensor[
-            DType.float16, Layout.row_major(TC_BM, TC_BK), MutUntrackedOrigin,
-            address_space = AddressSpace.SHARED,
-        ].stack_allocation()
-        var b_smem = LayoutTensor[
-            DType.float16, Layout.row_major(TC_BN, TC_BK), MutUntrackedOrigin,
-            address_space = AddressSpace.SHARED,
-        ].stack_allocation()
-        var s_smem = LayoutTensor[
-            DType.float32, Layout.row_major(TC_BM, TC_BN), MutUntrackedOrigin,
-            address_space = AddressSpace.SHARED,
-        ].stack_allocation()
+        var a_smem = tile_stack_allocation[
+            dtype=DType.float16, address_space=AddressSpace.shared,
+        ](row_major[TC_BM, TC_BK]())
+        var b_smem = tile_stack_allocation[
+            dtype=DType.float16, address_space=AddressSpace.shared,
+        ](row_major[TC_BN, TC_BK]())
+        var s_smem = tile_stack_allocation[
+            dtype=DType.float32, address_space=AddressSpace.shared,
+        ](row_major[TC_BM, TC_BN]())
 
-        var c_reg = (
-            LayoutTensor[
-                DType.float32,
-                Layout.row_major(TC_WM // TC_MMA_M, (TC_WN * 4) // TC_MMA_N),
-                MutUntrackedOrigin, address_space = AddressSpace.LOCAL,
-            ]
-            .stack_allocation()
-            .fill(0.0)
-        )
+        var c_reg = tile_stack_allocation[
+            dtype=DType.float32, address_space=AddressSpace.local,
+        ](row_major[TC_WM // TC_MMA_M, (TC_WN * 4) // TC_MMA_N]()).fill(0.0)
 
         var tid = Int(thread_idx.x)
 
@@ -181,10 +172,10 @@ def tc_fused_knn_kernel[
                 var A_dram_tile = q.tile[TC_BM, TC_BK](0, k_i)
                 var B_dram_tile = e.tile[TC_BN, TC_BK](nchunk, k_i)
                 copy_dram_to_sram_async[
-                    thread_layout = Layout.row_major(CRows, CPW)
+                    thread_layout = row_major[CRows, CPW]()
                 ](a_smem.vectorize[1, 4](), A_dram_tile.vectorize[1, 4]())
                 copy_dram_to_sram_async[
-                    thread_layout = Layout.row_major(CRows, CPW)
+                    thread_layout = row_major[CRows, CPW]()
                 ](b_smem.vectorize[1, 4](), B_dram_tile.vectorize[1, 4]())
                 async_copy_wait_all()
                 barrier()
@@ -409,18 +400,17 @@ def _run_tc_knn_for_kd[
     # (which instantiates the tensor-core kernels via enqueue_function) never
     # compiles.
     comptime if default_accelerator().is_nvidia_gpu():
-        comptime e_layout = Layout.row_major(UNKNOWN_VALUE, KD)
-        comptime q_layout = Layout.row_major(TC_BM, KD)
+        var e_layout = row_major(n_rows, Idx[KD])
+        var q_layout = row_major[TC_BM, KD]()
 
-        var e_rt = RuntimeLayout[e_layout].row_major(Index(n_rows, KD))
         var e_span = Span[Scalar[DType.float16], MutUntrackedOrigin](
             unsafe_ptr=emb16.unsafe_ptr()
             .unsafe_mut_cast[True]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             length=n_rows * KD,
         )
-        var e_tensor = LayoutTensor[DType.float16, e_layout, MutUntrackedOrigin](
-            e_span, e_rt
+        var e_tensor = TileTensor[DType.float16, type_of(e_layout), MutUntrackedOrigin](
+            e_span, e_layout
         )
 
         var nblocks = TC_NBLOCKS
@@ -437,7 +427,7 @@ def _run_tc_knn_for_kd[
         var merged_id_h = merged_id_h_mem.unsafe_ptr()
         ctx.synchronize()
 
-        comptime fk = tc_fused_knn_kernel[KD, metric, q_layout, e_layout]
+        comptime fk = tc_fused_knn_kernel[KD, metric, type_of(q_layout), type_of(e_layout)]
 
         var q0 = 0
         while q0 < M:
@@ -461,9 +451,9 @@ def _run_tc_knn_for_kd[
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 length=TC_BM * KD,
             )
-            var q_tensor = LayoutTensor[
-                DType.float16, q_layout, MutUntrackedOrigin
-            ](q_span)
+            var q_tensor = TileTensor[
+                DType.float16, type_of(q_layout), MutUntrackedOrigin
+            ](q_span, q_layout)
             # qnorm offset for this tile.
             var qnorm_sub = qnorm_dev.unsafe_ptr().unsafe_offset(q0)
 

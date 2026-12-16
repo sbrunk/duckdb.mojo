@@ -19,7 +19,8 @@ Apple support, so `_mma8x8` calls the LLVM intrinsic directly.
 """
 
 from std.sys import llvm_intrinsic
-from std.sys.info import is_apple_gpu, default_accelerator
+from std.sys.info import is_apple_gpu
+from max.gpu.host.info import default_accelerator
 from max.gpu import lane_id, block_idx, thread_idx
 from max.gpu.primitives.warp import shuffle_xor
 from max.gpu.memory import AddressSpace

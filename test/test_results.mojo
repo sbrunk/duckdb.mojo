@@ -102,25 +102,24 @@ def test_streaming_chunks() raises:
 def _sum_chunks(sql: String) raises DuckDBError -> Int:
     var con = Database().connect()
     var total = 0
-    for chunk in con.execute(sql).chunks():
+    var it = con.execute(sql).chunks()
+    for chunk in it:
         var col = chunk.column[Int64](0)
         for i in range(len(col)):
             total += Int(col[i])
+    it.check()
     return total
 
 
 def test_chunks_for_loop_raises() raises:
-    """A DuckDB error while reading propagates out of a `for` loop over `chunks()`.
-
-    Relies on the `__has_next__` loop protocol (see `ChunkIter`).
-    """
+    """A DuckDB error while reading is captured on `ChunkIter` and raised by `check()`."""
     assert_equal(_sum_chunks("SELECT range FROM range(10)"), 45)
     var error = Optional[DuckDBError]()
     try:
         _ = _sum_chunks("SELECT 1 // (range - 5000) FROM range(10000)")
     except e:
         error = e^
-    assert_true(error, "the error was swallowed by the for loop")
+    assert_true(error, "the error was not captured by ChunkIter")
     assert_true("Division by zero" in error.value().message, error.value().message)
 
 

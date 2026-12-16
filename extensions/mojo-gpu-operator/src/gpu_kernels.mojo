@@ -24,13 +24,11 @@ from max.gpu.primitives import warp
 from max.gpu.memory import AddressSpace
 from gpu_platform import WARP
 from max.gpu.host import DeviceContext, DeviceBuffer, HostBuffer
+from max.gpu.host.info import default_accelerator
 from std.ffi import _Global
-from std.io import RawFileDescriptor
 from std.os import abort, getenv
-from std.sys.info import (
-    num_logical_cores,
-    default_accelerator,
-)
+from std.sys import stderr
+from std.sys.info import num_logical_cores
 from max.gpu.sync import barrier
 from std.math import sqrt, ceildiv, nan
 from std.memory import unsafe_memcpy, stack_allocation
@@ -174,7 +172,7 @@ from std.collections import Dict
 # ParallelSource()==false), and the eager LOAD-time init means the expensive
 # creation happens before any query runs.
 # ---------------------------------------------------------------------------
-def _init_shared_device_context() -> DeviceContext:
+def _init_shared_device_context() -> DeviceContext[]:
     try:
         return DeviceContext()
     except e:
@@ -186,7 +184,7 @@ comptime _shared_ctx = _Global[
 ]
 
 
-def shared_device_context() raises -> DeviceContext:
+def shared_device_context() raises -> DeviceContext[]:
     # Returns a cheap, shared copy of the process-wide DeviceContext, creating
     # the (expensive) underlying context on first call.
     return _shared_ctx.get_or_create_ptr()[]
@@ -281,7 +279,7 @@ def cosine_kernel_warp_f16(
 # Persistent state owned by the opaque handle.
 # ---------------------------------------------------------------------------
 struct CosineState(Movable):
-    var ctx: DeviceContext
+    var ctx: DeviceContext[]
     var in_buf: DeviceBuffer[DType.float32]
     var out_buf: DeviceBuffer[DType.float32]
     var q_buf: DeviceBuffer[DType.float32]
@@ -291,7 +289,7 @@ struct CosineState(Movable):
 
     def __init__(
         out self,
-        var ctx: DeviceContext,
+        var ctx: DeviceContext[],
         var in_buf: DeviceBuffer[DType.float32],
         var out_buf: DeviceBuffer[DType.float32],
         var q_buf: DeviceBuffer[DType.float32],
@@ -406,7 +404,7 @@ def mojo_gpu_cosine_free(
 # the Phase-2 win, exposed via the gpu_cosine() table function.
 # ===-------------------------------------------------------------------===#
 struct PinState(Movable):
-    var ctx: DeviceContext
+    var ctx: DeviceContext[]
     var emb_dev: DeviceBuffer[
         DType.float32
     ]  # resident column: n_rows * K floats
@@ -426,7 +424,7 @@ struct PinState(Movable):
 
     def __init__(
         out self,
-        var ctx: DeviceContext,
+        var ctx: DeviceContext[],
         var emb_dev: DeviceBuffer[DType.float32],
         var q_dev: DeviceBuffer[DType.float32],
         var out_dev: DeviceBuffer[DType.float32],
@@ -649,7 +647,7 @@ def mojo_gpu_colpool_costaware() abi("C") -> Int64:
 # `mojo_gpu_pin_free_f16` (mojo_gpu_pin_free stays the fp32 free, unchanged).
 # ===-------------------------------------------------------------------===#
 struct PinStateF16(Movable):
-    var ctx: DeviceContext
+    var ctx: DeviceContext[]
     var emb_dev: DeviceBuffer[DType.float16]  # resident column: n_rows*K halves
     var q_dev: DeviceBuffer[DType.float32]  # query stays fp32
     var out_dev: DeviceBuffer[DType.float32]  # resident dist scratch: n_rows
@@ -667,7 +665,7 @@ struct PinStateF16(Movable):
 
     def __init__(
         out self,
-        var ctx: DeviceContext,
+        var ctx: DeviceContext[],
         var emb_dev: DeviceBuffer[DType.float16],
         var q_dev: DeviceBuffer[DType.float32],
         var out_dev: DeviceBuffer[DType.float32],
@@ -2809,7 +2807,7 @@ def _colpool_assemble_cols_d(
                 if pin_log:
                     print(
                         "[gpu-op colpool] OMIT-MISS (fallback) col=", col_name,
-                        " n=", n, file=RawFileDescriptor(2),
+                        " n=", n, file=stderr,
                     )
                 # Return early; the caller checks `fail` and bails to CPU.
                 return cols_d^
@@ -2819,7 +2817,7 @@ def _colpool_assemble_cols_d(
             if pin_log:
                 print(
                     "[gpu-op colpool] SKIP-MAT col=", col_name,
-                    " n=", n, file=RawFileDescriptor(2),
+                    " n=", n, file=stderr,
                 )
             continue
 
@@ -2839,7 +2837,7 @@ def _colpool_assemble_cols_d(
                 var tag = "HIT" if er.was_hit else "MISS"
                 print(
                     "[gpu-op colpool] ", tag, " col=", col_name,
-                    " n=", n, file=RawFileDescriptor(2),
+                    " n=", n, file=stderr,
                 )
         else:
             # Not poolable / nothing evictable: upload this slot straight from
@@ -2849,7 +2847,7 @@ def _colpool_assemble_cols_d(
             if pin_log:
                 print(
                     "[gpu-op colpool] FALLBACK col=", col_name,
-                    " n=", n, file=RawFileDescriptor(2),
+                    " n=", n, file=stderr,
                 )
 
     # --- derived slots (gid, pass): H2D straight from the packed host buffer. ---
@@ -2863,7 +2861,7 @@ def _colpool_assemble_cols_d(
         print(
             "[gpu-op colpool] skipped_cols=", skipped_cols,
             " (fact cols sourced from pool, not scanned/fed)",
-            file=RawFileDescriptor(2),
+            file=stderr,
         )
     return cols_d^
 
@@ -2926,7 +2924,7 @@ def _colpool_assemble_col_ptrs(
                 if pin_log:
                     print(
                         "[gpu-op colptr] OMIT-MISS (fallback) col=", col_name,
-                        file=RawFileDescriptor(2),
+                        file=stderr,
                     )
                 return ctx.enqueue_create_buffer[DType.int64](1)
             addr_h[unsafe_offset=slot] = Int64(Int(er.buf.unsafe_ptr()))
@@ -2943,7 +2941,7 @@ def _colpool_assemble_col_ptrs(
             addr_h[unsafe_offset=slot] = Int64(Int(er.buf.unsafe_ptr()))  # pooled buffer ptr
             if pin_log:
                 var tag = "HIT" if er.was_hit else "MISS"
-                print("[gpu-op colptr] ", tag, " col=", col_name, file=RawFileDescriptor(2))
+                print("[gpu-op colptr] ", tag, " col=", col_name, file=stderr)
         else:
             # Not poolable: per-query buffer, H2D from host (kept alive).
             var buf = ctx.enqueue_create_buffer[DType.int64](n if n > 0 else 1)
@@ -2951,7 +2949,7 @@ def _colpool_assemble_col_ptrs(
             addr_h[unsafe_offset=slot] = Int64(Int(buf.unsafe_ptr()))
             out_derived_bufs.append(buf)
             if pin_log:
-                print("[gpu-op colptr] FALLBACK col=", col_name, file=RawFileDescriptor(2))
+                print("[gpu-op colptr] FALLBACK col=", col_name, file=stderr)
 
     # --- derived slots (gid/pass): per-query buffers, H2D from packed host. ---
     for slot in range(n_numeric, n_slots):
@@ -2973,7 +2971,7 @@ def _colpool_assemble_col_ptrs(
         print(
             "[gpu-op colptr] skipped_cols=", skipped_cols,
             " (pooled fact cols read via pointer table, no copy)",
-            file=RawFileDescriptor(2),
+            file=stderr,
         )
     return col_ptrs_d^
 
@@ -4338,12 +4336,12 @@ def mojo_gpu_pin_begin(
             m[key].warm = True
             if pin_log:
                 print(
-                    "[gpu-op pin] WARM sig=", sig, file=RawFileDescriptor(2)
+                    "[gpu-op pin] WARM sig=", sig, file=stderr
                 )
             return 0
         m[key].warm = False
         if pin_log:
-            print("[gpu-op pin] COLD sig=", sig, file=RawFileDescriptor(2))
+            print("[gpu-op pin] COLD sig=", sig, file=stderr)
         return 1
     except:
         return 1
@@ -6387,7 +6385,7 @@ def _pin_finalize_generic(
             "1" if par_on else "0",
             " rows=", n, " numeric_slots=", n_numeric,
             " filters=", n_filters, " us=", dt,
-            file=RawFileDescriptor(2),
+            file=stderr,
         )
 
     # --- metrics: per output aggregate, lower to internal metric program(s) ---
@@ -7519,7 +7517,7 @@ def _pin_finalize_q5(
                     "[gpu-op pin] q5 pack/gather par=",
                     "1" if par_on else "0",
                     " rows=", n, " numeric_slots=", n_numeric, " us=", dt,
-                    file=RawFileDescriptor(2),
+                    file=stderr,
                 )
 
             # --- pass program: none (in-kernel predicate gates rows). ---
@@ -7910,7 +7908,7 @@ def _pin_finalize_q5(
             "[gpu-op pin] q5 pack/gather par=",
             "1" if par_on else "0",
             " rows=", n, " numeric_slots=", n_numeric, " us=", dt,
-            file=RawFileDescriptor(2),
+            file=stderr,
         )
 
     # --- pass program (single-level gathers + OP_EQ + OP_MUL) ---
@@ -8545,7 +8543,7 @@ def _pin_finalize_generic_dims(
             "1" if par_on else "0",
             " rows=", n, " numeric_slots=", n_numeric,
             " filters=", n_filters, " us=", dt,
-            file=RawFileDescriptor(2),
+            file=stderr,
         )
 
     # --- pass program: LOAD_COL(pass_slot), then for each dim pass-flag array

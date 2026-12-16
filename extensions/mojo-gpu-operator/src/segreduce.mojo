@@ -673,8 +673,8 @@ def seg_hash_kernel_f64[
                 var h = Int((UInt64(key) * 0x9E3779B97F4A7C15) >> 33) & mask
                 var slot = h
                 var placed = False
-                var guard = 0
-                while guard <= cap:
+                var probes = 0
+                while probes <= cap:
                     var expected = HASH_EMPTY
                     if Atomic[Int64].compare_exchange(
                         slot_key.unsafe_offset(slot), expected, key
@@ -694,7 +694,7 @@ def seg_hash_kernel_f64[
                             _ = Atomic.fetch_add(slot_facc.unsafe_offset(base + m), v)
                         break
                     slot = (slot + 1) & mask
-                    guard += 1
+                    probes += 1
             i += grid
     else:
         abort("seg_hash_kernel_f64 requires NVIDIA (kernel f64 + atomics)")
@@ -1492,8 +1492,8 @@ def seg_hash_kernel[
                 # linear probe to claim or find the slot for `key`.
                 var slot = h
                 var placed = False
-                var guard = 0
-                while guard <= cap:
+                var probes = 0
+                while probes <= cap:
                     var expected = HASH_EMPTY
                     # Try to claim an empty slot for this key.
                     if Atomic[Int64].compare_exchange(
@@ -1515,7 +1515,7 @@ def seg_hash_kernel[
                             )
                         break
                     slot = (slot + 1) & mask
-                    guard += 1
+                    probes += 1
             i += grid
     else:
         # Apple has no 64-bit atomics; the host never routes here.
@@ -1536,7 +1536,7 @@ def seg_hash_kernel[
 # ---------------------------------------------------------------------------
 @fieldwise_init
 struct SegResident(Movable):
-    var ctx: DeviceContext
+    var ctx: DeviceContext[]
     var cols_d: DeviceBuffer[DType.int64]
     var n_rows: Int
     var n_cols: Int
@@ -1566,7 +1566,7 @@ struct SegResident(Movable):
 # inputs, including the n_dims==0 / n_seg==0 dummy-buffer handling.
 # ---------------------------------------------------------------------------
 def segreduce_upload(
-    ctx: DeviceContext,
+    ctx: DeviceContext[],
     cols_host: Pointer[Scalar[DType.int64], _],
     n_cols: Int,
     n_rows: Int,
@@ -1631,7 +1631,7 @@ def segreduce_upload(
 # `cols_d` ownership transfers in (the caller assembled it and hands it over).
 # ---------------------------------------------------------------------------
 def segreduce_upload_from_packed(
-    ctx: DeviceContext,
+    ctx: DeviceContext[],
     var cols_d: DeviceBuffer[DType.int64],
     n_cols: Int,
     n_rows: Int,
@@ -1685,7 +1685,7 @@ def segreduce_upload_from_packed(
 # table, so results are bit-exact. `derived_bufs` lifetime == this SegResident's.
 # ---------------------------------------------------------------------------
 def segreduce_upload_from_colptr(
-    ctx: DeviceContext,
+    ctx: DeviceContext[],
     var col_ptrs_d: DeviceBuffer[DType.int64],
     var derived_bufs: List[DeviceBuffer[DType.int64]],
     n_cols: Int,
