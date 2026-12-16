@@ -117,12 +117,13 @@ def verify_linkage(ext_path: Path, os_name: str, *, allow_libstdcxx: bool) -> No
             if tok in out:
                 sys.exit(f"ERROR: forbidden dynamic dependency matching {tok!r} in {ext_path}")
     else:
-        out = subprocess.check_output(["ldd", str(ext_path)], text=True)
-        print(out.strip())
-        for tok in forbidden:
-            if tok in out:
-                sys.exit(f"ERROR: forbidden dynamic dependency matching {tok!r} in {ext_path}")
         dyn = subprocess.check_output(["readelf", "-d", str(ext_path)], text=True)
+        needed = [line.strip() for line in dyn.splitlines() if "(NEEDED)" in line]
+        print("\n".join(needed))
+        needed_str = "\n".join(needed)
+        for tok in forbidden:
+            if tok in needed_str:
+                sys.exit(f"ERROR: forbidden dynamic dependency matching {tok!r} in {ext_path}")
         if "RPATH" in dyn or "RUNPATH" in dyn:
             sys.exit(f"ERROR: unexpected RPATH/RUNPATH in {ext_path}")
 
