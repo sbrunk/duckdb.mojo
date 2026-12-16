@@ -140,13 +140,14 @@ jobs:
           echo "demo_mojo result: $res"
           test "$res" = "42"
 
-          # Verify mojo_gpu_knn loads and registers mojo_gpu_cosine_distance
+          # Verify mojo_gpu_knn loads and registers mojo_gpu_pin + mojo_gpu_knn + mojo_gpu_knn_batch
           fn=$(env -i HOME="$CLEAN_HOME" PATH="/usr/bin:/bin" "$DUCKDB_BIN" -unsigned -noheader -csv -c "
             LOAD '$OUT/mojo_gpu_knn.duckdb_extension';
-            SELECT DISTINCT function_name FROM duckdb_functions() WHERE function_name = 'mojo_gpu_cosine_distance';
+            SELECT count(DISTINCT function_name) FROM duckdb_functions()
+            WHERE function_name IN ('mojo_gpu_pin', 'mojo_gpu_knn', 'mojo_gpu_knn_batch');
           ")
-          echo "mojo_gpu_knn registered function: $fn"
-          test "$fn" = "mojo_gpu_cosine_distance"
+          echo "mojo_gpu_knn registered functions: $fn"
+          test "$fn" = "3"
 
           # Verify mojo_gpu_operator loads cleanly into official upstream DuckDB CLI
           res2=$(env -i HOME="$CLEAN_HOME" PATH="/usr/bin:/bin" "$DUCKDB_BIN" -unsigned -noheader -csv -c "
