@@ -13,9 +13,9 @@ jobs:
       matrix:
         include:
           - platform: linux_amd64
-            os: ubuntu-24.04
+            os: ubuntu-22.04
           - platform: osx_arm64
-            os: macos-15
+            os: macos-latest
 
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
