@@ -26,8 +26,8 @@ The Mojo compiler version is pinned in `pixi.toml` (currently `1.3.0` from the
    `build`/`host`/`run`). Otherwise `pixi build` and the published conda
    package will disagree. The CI `conda-recipe` job's
    `-c https://conda.modular.com/max...` channel must match too.
-4. Update the publish-workflow defaults that name the Mojo release:
-   `runtime_release_tag` in `.github/workflows/publish-extensions.yml`, and
+4. Update the extension workflow defaults that name the Mojo release:
+   `runtime_release_tag` in `.github/workflows/build-extensions.yml`, and
    `release_tag` plus `modular_ref` in
    `.github/workflows/build-mojo-runtime.yml`. The runtime archive is
    downloaded as `libmojo_gpu_rt-<release_tag>-<platform>.tar.zst`, so an

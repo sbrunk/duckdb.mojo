@@ -1,24 +1,17 @@
-name: Build & Publish Signed DuckDB Extensions
+name: Publish DuckDB Extensions
 
+# Signs the extensions built by build-extensions.yml and deploys the DuckDB
+# extension repository to GitHub Pages. Give it the run id of a green build.
 on:
   workflow_dispatch:
     inputs:
-      runtime_release_tag:
-        description: "GitHub Release tag containing libmojo_gpu_rt-*.tar.zst"
+      build_run_id:
+        description: "Run id of a green build-extensions run to publish"
         required: true
-        default: "mojo-runtime-1.3.0"
       duckdb_version:
-        description: "DuckDB version (e.g. v2.0.1)"
+        description: "DuckDB version directory in the repository (e.g. v2.0.1)"
         required: true
         default: "v2.0.1"
-      extension_version:
-        description: "Extension version tag (e.g. 0.1.0)"
-        required: true
-        default: "0.1.0"
-      publish_pages:
-        description: "Sign and deploy repository to GitHub Pages (requires release environment secrets)"
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -26,147 +19,8 @@ permissions:
   id-token: write
 
 jobs:
-  build:
-    name: Build & Verify (${{ matrix.platform }})
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - platform: linux_amd64
-            os: ubuntu-22.04
-            duckdb_cli_url: "https://github.com/duckdb/duckdb/releases/download/v2.0.1/duckdb_cli-linux-amd64.zip"
-          - platform: osx_arm64
-            os: macos-latest
-            duckdb_cli_url: "https://github.com/duckdb/duckdb/releases/download/v2.0.1/duckdb_cli-osx-universal.zip"
-
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
-
-    defaults:
-      run:
-        shell: bash
-
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Install zstd (macOS)
-        if: runner.os == 'macOS'
-        run: brew install zstd
-
-      - name: Download prebuilt libmojo_gpu_rt.a
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.runtime_release_tag }}
-          PLATFORM: ${{ matrix.platform }}
-        run: |
-          set -euo pipefail
-          gh release download "$TAG" -p "libmojo_gpu_rt-${TAG}-${PLATFORM}.tar.zst" -D /tmp
-          zstd -dc "/tmp/libmojo_gpu_rt-${TAG}-${PLATFORM}.tar.zst" | tar -C /tmp -xf -
-          ls -lh /tmp/libmojo_gpu_rt.a
-
-      - name: Setup pixi (gpu env)
-        uses: prefix-dev/setup-pixi@v0.9.6
-        with:
-          pixi-version: v0.84.1
-          cache: true
-          environments: gpu
-
-      - name: Ensure Metal Toolchain (macOS)
-        if: runner.os == 'macOS'
-        run: |
-          set -euo pipefail
-          if ! xcrun -sdk macosx metal --version 2>/dev/null; then
-            xcodebuild -downloadComponent MetalToolchain
-          fi
-          xcrun -sdk macosx metal --version
-
-      - name: Build static extensions
-        env:
-          PLATFORM: ${{ matrix.platform }}
-          DUCKDB_VER: ${{ inputs.duckdb_version }}
-          EXT_VER: ${{ inputs.extension_version }}
-        run: |
-          set -euo pipefail
-          OUT="$PWD/dist/$PLATFORM"
-          mkdir -p "$OUT"
-
-          # 1. demo_mojo (V2 C API, CPU)
-          pixi run -e gpu python3 scripts/build_static_extension.py v2 \
-            --name demo_mojo \
-            --src extensions/demo-extension/src/demo_mojo_extension.mojo \
-            --static-rt /tmp/libmojo_gpu_rt.a \
-            --duckdb-version "$DUCKDB_VER" \
-            --extension-version "$EXT_VER" \
-            --out "$OUT/demo_mojo.duckdb_extension"
-
-          # 2. mojo_gpu_knn (V2 C API, GPU warp-level cosine distance from examples/gpu_knn.mojo)
-          pixi run -e gpu python3 scripts/build_static_extension.py v2 \
-            --name mojo_gpu_knn \
-            --src extensions/demo-extension/src/demo_gpu_knn_extension.mojo \
-            --static-rt /tmp/libmojo_gpu_rt.a \
-            --duckdb-version "$DUCKDB_VER" \
-            --extension-version "$EXT_VER" \
-            --gpu \
-            --out "$OUT/mojo_gpu_knn.duckdb_extension"
-
-          # 3. mojo_gpu_operator (CPP ABI, GPU operator + SIMD overrides)
-          pixi run -e gpu python3 scripts/build_static_extension.py gpu-operator \
-            --static-rt /tmp/libmojo_gpu_rt.a \
-            --duckdb-version "$DUCKDB_VER" \
-            --extension-version "$EXT_VER" \
-            --out "$OUT/mojo_gpu_operator.duckdb_extension"
-
-          ls -lh "$OUT"
-
-      - name: Test against official upstream DuckDB CLI (clean env)
-        env:
-          PLATFORM: ${{ matrix.platform }}
-          DUCKDB_CLI_URL: ${{ matrix.duckdb_cli_url }}
-        run: |
-          set -euo pipefail
-          OUT="$PWD/dist/$PLATFORM"
-          curl -fsSL "$DUCKDB_CLI_URL" -o /tmp/duckdb_cli.zip
-          unzip -o /tmp/duckdb_cli.zip -d /tmp/duckdb_cli
-          DUCKDB_BIN=/tmp/duckdb_cli/duckdb
-          chmod +x "$DUCKDB_BIN"
-          "$DUCKDB_BIN" --version
-
-          CLEAN_HOME=$(mktemp -d)
-          res=$(env -i HOME="$CLEAN_HOME" PATH="/usr/bin:/bin" "$DUCKDB_BIN" -unsigned -noheader -csv -c "
-            LOAD '$OUT/demo_mojo.duckdb_extension';
-            SELECT mojo_add_numbers(40, 2);
-          ")
-          echo "demo_mojo result: $res"
-          test "$res" = "42"
-
-          # Verify mojo_gpu_knn loads and registers mojo_gpu_pin + mojo_gpu_knn + mojo_gpu_knn_batch
-          fn=$(env -i HOME="$CLEAN_HOME" PATH="/usr/bin:/bin" "$DUCKDB_BIN" -unsigned -noheader -csv -c "
-            LOAD '$OUT/mojo_gpu_knn.duckdb_extension';
-            SELECT count(DISTINCT function_name) FROM duckdb_functions()
-            WHERE function_name IN ('mojo_gpu_pin', 'mojo_gpu_knn', 'mojo_gpu_knn_batch');
-          ")
-          echo "mojo_gpu_knn registered functions: $fn"
-          test "$fn" = "3"
-
-          # Verify mojo_gpu_operator loads cleanly into official upstream DuckDB CLI
-          res2=$(env -i HOME="$CLEAN_HOME" PATH="/usr/bin:/bin" "$DUCKDB_BIN" -unsigned -noheader -csv -c "
-            LOAD '$OUT/mojo_gpu_operator.duckdb_extension';
-            SELECT round(sqrt(16.0), 4);
-          ")
-          echo "mojo_gpu_operator result: $res2"
-          test "$res2" = "4.0"
-
-      - name: Upload built extensions
-        uses: actions/upload-artifact@v4
-        with:
-          name: extensions-${{ matrix.platform }}
-          path: dist/${{ matrix.platform }}/*.duckdb_extension
-
   sign-and-publish:
     name: Sign & Deploy to duckdb.brunk.io
-    needs: build
-    if: inputs.publish_pages
     runs-on: ubuntu-22.04
     environment:
       name: release
@@ -176,10 +30,13 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Download built extensions
+      - name: Download built extensions from that run
         uses: actions/download-artifact@v4
         with:
+          pattern: extensions-*
           path: dist
+          run-id: ${{ inputs.build_run_id }}
+          github-token: ${{ github.token }}
 
       - name: Sign extensions and build repository layout
         env:
@@ -188,6 +45,13 @@ jobs:
           DUCKDB_VER: ${{ inputs.duckdb_version }}
         run: |
           set -euo pipefail
+          for plat in linux_amd64 osx_arm64; do
+            if ! ls dist/extensions-"${plat}"/*.duckdb_extension >/dev/null 2>&1; then
+              echo "::error::run ${{ inputs.build_run_id }} has no extensions-${plat} artifact"
+              exit 1
+            fi
+          done
+
           REPO_DIR="$PWD/site"
           mkdir -p "$REPO_DIR"
 
