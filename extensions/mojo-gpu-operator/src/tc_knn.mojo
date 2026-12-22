@@ -50,11 +50,11 @@ from std.math import sqrt
 
 
 # ===-------------------------------------------------------------------===#
-# Fused-kernel tile (identical to the reference). BM=128 queries per
-# launch; small BN so the BM x BN fp32 S-tile fits shared (128*64*4 = 32 KB +
-# a/b stages). Each block grid-strides over N in BN-chunks, so the grid dim
-# (NBLOCKS) is fixed and the merge cost (NBLOCKS*k per query) stays bounded as N
-# scales. This is the same streaming shape flash attention uses.
+# Fused-kernel tile. BM=128 queries per launch.
+# Small BN keeps the fp32 S-tile in shared memory: 128*64*4 = 32 KB, on
+# top of the a and b stages.
+# Grid-striding over N in BN-chunks fixes the grid at NBLOCKS, so the
+# stage-2 cost of NBLOCKS*k per query stays bounded as N grows.
 # ===-------------------------------------------------------------------===#
 comptime TC_MMA_M = 16
 comptime TC_MMA_N = 8
@@ -66,36 +66,30 @@ comptime TC_BK = 32
 comptime TC_WM = 64
 comptime TC_WN = 32
 comptime TC_NUM_WARPS = (TC_BM // TC_WM) * (TC_BN // TC_WN)  # 4
-comptime TC_NUM_THREADS = TC_NUM_WARPS * WARP_SIZE  # 128
-comptime TC_QPT = TC_BM // TC_NUM_THREADS  # 1
+comptime TC_NUM_THREADS = TC_NUM_WARPS * WARP_SIZE  # 128, == TC_BM
 comptime TC_NBLOCKS = 256
 
-# Max k the fused register top-k supports (the per-thread bd/bi arrays are
-# TC_QPT * TC_K_CAP wide). Production kNN k is small (<= ~10 in practice); the
-# caller falls back to the scalar path for k beyond this.
+# Max k the fused register top-k supports: the per-thread bd/bi arrays
+# are TC_K_CAP wide. The caller falls back to scalar above this k.
 comptime TC_K_CAP = 64
 
 # ===-------------------------------------------------------------------===#
-# Metric selector. The MMA core (Q.Emb^T dot) is identical for all three; only
-# the per-candidate distance epilogue and the norm-buffer semantics change:
+# Metric selector. The MMA core (Q.Emb^T dot) is the same for all three.
+# The distance epilogue and the norm-buffer semantics differ:
 #   COSINE (0): cd = 1 - dot/(|q|*|e|)         norms = L2 norm (sqrt of sum sq)
 #   L2     (1): cd = |q|^2 + |e|^2 - 2*dot     norms = squared L2 norm (no sqrt)
 #   IP     (2): cd = -dot                       norms = unused
-# In every case top-k is by smallest cd with the same (cd, rowid) tie-break, so
-# only the ~3-line `cd` computation differs. The metric is a comptime parameter
-# of the kernel/driver so the switch is resolved at compile time (no runtime
-# branch in the streaming top-k inner loop); the host entry maps a runtime enum
-# to the comptime instantiation.
+# Top-k is by smallest cd, tie-break on (cd, rowid).
+# `metric` is comptime, so the epilogue has no runtime branch.
 # ===-------------------------------------------------------------------===#
 comptime TC_METRIC_COSINE = 0
 comptime TC_METRIC_L2 = 1
 comptime TC_METRIC_IP = 2
 
 
-# Whether the fused tensor-core path supports this (K, k). K must be one of the
-# comptime-specialized embedding dims (a multiple of TC_BK that we instantiate),
-# k must fit the register top-k cap, and M must be positive. The caller uses this
-# to decide fused-vs-scalar; on a False here it keeps the existing scalar path.
+# Whether the fused tensor-core path supports this (K, k). The listed dims
+# are the comptime-instantiated ones, and k must fit TC_K_CAP.
+# The caller picks fused or scalar from this.
 def tc_knn_supported(K: Int, k: Int) -> Bool:
     if k <= 0 or k > TC_K_CAP:
         return False
@@ -105,10 +99,9 @@ def tc_knn_supported(K: Int, k: Int) -> Bool:
 
 
 # ===-------------------------------------------------------------------===#
-# Stage 1: fused MMA GEMM + per-block per-query streaming top-k over the N-slab.
-# Parameterized over the (comptime) embedding dim KD so KCH = KD // TC_BK is
-# comptime. q is a BM x KD tile (this M-tile's queries), e is the full N x KD
-# resident matrix. Everything here is inside `comptime if is_nvidia_gpu()`.
+# Stage 1: fused MMA GEMM plus a per-block, per-query streaming top-k over
+# the N-slab. KD is comptime, which makes KCH = KD // TC_BK comptime.
+# q is this M-tile's BM x KD query tile, e the full resident N x KD matrix.
 # ===-------------------------------------------------------------------===#
 def tc_fused_knn_kernel[
     KD: Int, metric: Int, QLayout: TensorLayout, ELayout: TensorLayout,
@@ -125,8 +118,8 @@ def tc_fused_knn_kernel[
 ):
     var n_rows = Int(n_rows_dp)
     var k = Int(k_dp)
-    var nblocks = Int(nblocks_dp)
     comptime if is_nvidia_gpu():
+        comptime assert TC_BM == TC_NUM_THREADS  # one query row per thread
         var mma = TensorCore[
             DType.float32, DType.float16,
             Coord(Idx[TC_MMA_M], Idx[TC_MMA_N], Idx[TC_MMA_K]),
@@ -152,11 +145,10 @@ def tc_fused_knn_kernel[
 
         var tid = Int(thread_idx.x)
 
-        var bd = stack_allocation[TC_QPT * TC_K_CAP, Scalar[DType.float32]]()
-        var bi = stack_allocation[TC_QPT * TC_K_CAP, Scalar[DType.int64]]()
-        var bcnt = stack_allocation[TC_QPT, Scalar[DType.int32]]()
-        comptime for p in range(TC_QPT):
-            bcnt[unsafe_offset=p] = 0
+        # Per-thread register top-k for this thread's query row.
+        var bd = stack_allocation[TC_K_CAP, Scalar[DType.float32]]()
+        var bi = stack_allocation[TC_K_CAP, Scalar[DType.int64]]()
+        var cnt = 0
 
         comptime CPW = TC_BK // 4
         comptime CRows = TC_NUM_THREADS // CPW
@@ -207,82 +199,71 @@ def tc_fused_knn_kernel[
                     mma.store_d(S_mma_tile, c_reg_m_n)
             barrier()
 
-            comptime for p in range(TC_QPT):
-                var m = tid + p * TC_NUM_THREADS
-                var qn = qnorm[unsafe_offset=m]
-                var off = p * TC_K_CAP
-                var cnt = Int(bcnt[unsafe_offset=p])
-                for nn in range(TC_BN):
-                    var row = n0 + nn
-                    if row >= n_rows:
-                        break
-                    var dotv = rebind[Scalar[DType.float32]](s_smem[m, nn])
-                    # Distance epilogue: only this varies by metric (comptime
-                    # switch, so no runtime branch). The MMA `dotv` above is
-                    # shared by all three; top-k is by smallest `cd` for each.
-                    var cd: Float32
-                    comptime if metric == TC_METRIC_L2:
-                        # Squared euclidean: |q|^2 + |e|^2 - 2*dot. qn / enorm
-                        # carry squared norms here (host/enorm-kernel skip sqrt
-                        # for L2). Beware of catastrophic cancellation for
-                        # non-normalized data + fp16 dot; see run_tc_knn_batch.
-                        cd = qn + enorm[unsafe_offset=row] - Float32(2) * dotv
-                    elif metric == TC_METRIC_IP:
-                        # Negative inner product (top-k by largest dot = smallest
-                        # -dot). Norms unused.
-                        cd = -dotv
-                    else:
-                        # Cosine (default): 1 - dot/(|q|*|e|). enorm pre-sqrt'd
-                        # on host; byte-for-byte the original epilogue.
-                        var denom = enorm[unsafe_offset=row] * qn
-                        cd = (
-                            Float32(1) - dotv / denom if denom
-                            != 0 else Float32(0)
-                        )
-                    var ci = Int64(row)
-                    var accept = True
-                    if cnt >= k:
-                        var wd = bd[unsafe_offset=off + k - 1]
-                        var wi = bi[unsafe_offset=off + k - 1]
-                        if cd > wd or (cd == wd and ci >= wi):
-                            accept = False
-                    if accept:
-                        var pos = cnt if cnt < k else k - 1
-                        while pos > 0:
-                            var pd = bd[unsafe_offset=off + pos - 1]
-                            var pi = bi[unsafe_offset=off + pos - 1]
-                            if pd > cd or (pd == cd and pi > ci):
-                                bd[unsafe_offset=off + pos] = pd
-                                bi[unsafe_offset=off + pos] = pi
-                                pos -= 1
-                            else:
-                                break
-                        bd[unsafe_offset=off + pos] = cd
-                        bi[unsafe_offset=off + pos] = ci
-                        if cnt < k:
-                            cnt += 1
-                bcnt[unsafe_offset=p] = Int32(cnt)
+            var qn = qnorm[unsafe_offset=tid]
+            for nn in range(TC_BN):
+                var row = n0 + nn
+                if row >= n_rows:
+                    break
+                var dotv = rebind[Scalar[DType.float32]](s_smem[tid, nn])
+                # Distance epilogue: the only part that varies by metric.
+                # Norms follow TC_METRIC_* above.
+                var cd: Float32
+                comptime if metric == TC_METRIC_L2:
+                    # Squared euclidean, with qn and enorm holding squared
+                    # norms. On non-normalized data the subtraction cancels
+                    # against the fp16 dot: see run_tc_knn_batch.
+                    cd = qn + enorm[unsafe_offset=row] - Float32(2) * dotv
+                elif metric == TC_METRIC_IP:
+                    # Negative inner product, so top-k by largest dot.
+                    # Norms unused per TC_METRIC_* above.
+                    cd = -dotv
+                else:
+                    # Cosine (default): 1 - dot/(|q|*|e|). A zero norm
+                    # gives cd = 0 instead of NaN, so such rows rank first.
+                    var denom = enorm[unsafe_offset=row] * qn
+                    cd = (
+                        Float32(1) - dotv / denom if denom
+                        != 0 else Float32(0)
+                    )
+                var ci = Int64(row)
+                var accept = True
+                if cnt >= k:
+                    var wd = bd[unsafe_offset=k - 1]
+                    var wi = bi[unsafe_offset=k - 1]
+                    if cd > wd or (cd == wd and ci >= wi):
+                        accept = False
+                if accept:
+                    var pos = cnt if cnt < k else k - 1
+                    while pos > 0:
+                        var pd = bd[unsafe_offset=pos - 1]
+                        var pi = bi[unsafe_offset=pos - 1]
+                        if pd > cd or (pd == cd and pi > ci):
+                            bd[unsafe_offset=pos] = pd
+                            bi[unsafe_offset=pos] = pi
+                            pos -= 1
+                        else:
+                            break
+                    bd[unsafe_offset=pos] = cd
+                    bi[unsafe_offset=pos] = ci
+                    if cnt < k:
+                        cnt += 1
             barrier()
             n0 += NSTRIDE
 
-        comptime for p in range(TC_QPT):
-            var m = tid + p * TC_NUM_THREADS
-            var off = p * TC_K_CAP
-            var cnt = Int(bcnt[unsafe_offset=p])
-            var out_base = (Int(block_idx.x) * TC_BM + m) * k
-            for j in range(k):
-                if j < cnt:
-                    cand_dist[unsafe_offset=out_base + j] = bd[unsafe_offset=off + j]
-                    cand_id[unsafe_offset=out_base + j] = bi[unsafe_offset=off + j]
-                else:
-                    cand_dist[unsafe_offset=out_base + j] = Float32(3.0e38)
-                    cand_id[unsafe_offset=out_base + j] = Int64(-1)
+        var out_base = (Int(block_idx.x) * TC_BM + tid) * k
+        for j in range(k):
+            if j < cnt:
+                cand_dist[unsafe_offset=out_base + j] = bd[unsafe_offset=j]
+                cand_id[unsafe_offset=out_base + j] = bi[unsafe_offset=j]
+            else:
+                cand_dist[unsafe_offset=out_base + j] = Float32(3.0e38)
+                cand_id[unsafe_offset=out_base + j] = Int64(-1)
 
 
 # ===-------------------------------------------------------------------===#
-# Stage 2: per-query merge of nblocks*k candidates into the final k (one warp/query).
-# Candidate layout is [block*BM*k + m*k + j] (the BM stride matches stage 1's
-# `(block_idx.x*TC_BM + m)*k` emit). NVIDIA-only via the comptime gate.
+# Stage 2: per-query merge of nblocks*k candidates into the final k, one warp
+# per query. The candidate layout [block*BM*k + m*k + j] matches the stage-1
+# emit at `(block_idx.x*TC_BM + tid)*k`.
 # ===-------------------------------------------------------------------===#
 def tc_merge_kernel(
     cand_dist: Pointer[Scalar[DType.float32], MutUntrackedOrigin],
@@ -371,15 +352,13 @@ def tc_merge_kernel(
 
 
 # ===-------------------------------------------------------------------===#
-# Host driver for one supported embedding dim KD (comptime). Tiles over M in
-# BM-chunks; each M-tile launches the fused stage-1 kernel (reads the full N
-# matrix once) + the stage-2 merge, and writes that tile's BM*k results into the
-# caller's row-major M*k output. NVIDIA-only via the comptime gate.
-#
-# emb16 is the resident N x KD fp16 matrix; qs_dev holds the M x KD fp16 queries;
-# qnorm_dev/enorm_dev hold the host-precomputed fp32 norms (qnorm = sqrt(sum
-# q^2); enorm = sqrt(sum (fp16-cast emb)^2), the same denom the scalar f16 path
-# forms). cand_* / merged_* are reused per tile.
+# Host driver for one comptime embedding dim KD. Tiles over M in BM-chunks.
+# Each tile launches the stage-1 kernel, which reads the full N matrix once,
+# and the stage-2 merge, then writes that tile's BM*k results into the
+# caller's row-major M*k output.
+# emb16 is the resident N x KD fp16 matrix and qs_dev the M x KD fp16
+# queries. qnorm_dev and enorm_dev hold the host-precomputed fp32 norms with
+# the semantics of TC_METRIC_* above. cand_* and merged_* are reused per tile.
 # ===-------------------------------------------------------------------===#
 def _run_tc_knn_for_kd[
     KD: Int, metric: Int
@@ -395,10 +374,9 @@ def _run_tc_knn_for_kd[
     out_ids: Pointer[Int64, MutUntrackedOrigin],
     out_dists: Pointer[Float32, MutUntrackedOrigin],
 ) raises:
-    # Host gate: `default_accelerator().is_nvidia_gpu()` (the in-kernel `is_nvidia_gpu()`
-    # is False in host context). On Apple this is comptime-False, so the body
-    # (which instantiates the tensor-core kernels via enqueue_function) never
-    # compiles.
+    # Host gate: `default_accelerator().is_nvidia_gpu()`. The in-kernel
+    # `is_nvidia_gpu()` is always False in host context, so it cannot gate
+    # a host branch.
     comptime if default_accelerator().is_nvidia_gpu():
         var e_layout = row_major(n_rows, Idx[KD])
         var q_layout = row_major[TC_BM, KD]()
@@ -421,20 +399,14 @@ def _run_tc_knn_for_kd[
             TC_BM * k
         )
         var merged_id_dev = ctx.enqueue_create_buffer[DType.int64](TC_BM * k)
-        var merged_dist_h_mem = alloc(MemLayout[Float32](count=TC_BM * k)).into_managed()
-        var merged_dist_h = merged_dist_h_mem.unsafe_ptr()
-        var merged_id_h_mem = alloc(MemLayout[Int64](count=TC_BM * k)).into_managed()
-        var merged_id_h = merged_id_h_mem.unsafe_ptr()
         ctx.synchronize()
 
         comptime fk = tc_fused_knn_kernel[KD, metric, type_of(q_layout), type_of(e_layout)]
 
         var q0 = 0
         while q0 < M:
-            # This tile's query rows [q0, q0+qcount). The kernel always reads BM
-            # query rows from the passed q tile (q.tile[BM,...](0, ..)); the
-            # qs_dev buffer is padded to a multiple of BM rows so a full BM tile
-            # is always in bounds. qcount is the real query count in this tile.
+            # The tile's real query count. The kernel always reads a full
+            # BM rows from the passed q tile.
             var qcount = TC_BM
             if q0 + qcount > M:
                 qcount = M - q0
@@ -454,7 +426,6 @@ def _run_tc_knn_for_kd[
             var q_tensor = TileTensor[
                 DType.float16, type_of(q_layout), MutUntrackedOrigin
             ](q_span, q_layout)
-            # qnorm offset for this tile.
             var qnorm_sub = qnorm_dev.unsafe_ptr().unsafe_offset(q0)
 
             ctx.enqueue_function[fk](
@@ -479,49 +450,71 @@ def _run_tc_knn_for_kd[
                 Int64(k),
                 grid_dim=TC_BM,
                 block_dim=WARP_SIZE)
-            ctx.enqueue_copy(merged_dist_h, merged_dist_dev)
-            ctx.enqueue_copy(merged_id_h, merged_id_dev)
+            # Merged rows [0, qcount) are contiguous and map onto the
+            # caller's row-major M*k output at [q0*k, q0*k + qcount*k). The
+            # merged buffer holds a whole BM*k tile, so only qcount rows copy.
+            var merged_dist_tile = DeviceBuffer(
+                ctx, merged_dist_dev.unsafe_ptr(), qcount * k, owning=False,
+            )
+            var merged_id_tile = DeviceBuffer(
+                ctx, merged_id_dev.unsafe_ptr(), qcount * k, owning=False,
+            )
+            ctx.enqueue_copy(out_dists.unsafe_offset(q0 * k), merged_dist_tile)
+            ctx.enqueue_copy(out_ids.unsafe_offset(q0 * k), merged_id_tile)
             ctx.synchronize()
-
-            for lq in range(qcount):
-                var m = q0 + lq
-                for j in range(k):
-                    out_ids[unsafe_offset=m * k + j] = merged_id_h[unsafe_offset=lq * k + j]
-                    out_dists[unsafe_offset=m * k + j] = merged_dist_h[unsafe_offset=lq * k + j]
             q0 += TC_BM
 
-        deinit(merged_dist_h_mem^)
-        deinit(merged_id_h_mem^)
+
+# Runtime K to the comptime KD specialization. `metric` is already comptime,
+# so one four-arm K chain covers every (KD, metric) pair.
+def _run_tc_knn_for_metric[metric: Int](
+    ctx: DeviceContext,
+    emb16: DeviceBuffer[DType.float16],
+    qs_dev: DeviceBuffer[DType.float16],
+    qnorm_dev: DeviceBuffer[DType.float32],
+    enorm_dev: DeviceBuffer[DType.float32],
+    n_rows: Int,
+    M: Int,
+    k: Int,
+    K: Int,
+    out_ids: Pointer[Int64, MutUntrackedOrigin],
+    out_dists: Pointer[Float32, MutUntrackedOrigin],
+) raises:
+    if K == 768:
+        _run_tc_knn_for_kd[768, metric](
+            ctx, emb16, qs_dev, qnorm_dev, enorm_dev,
+            n_rows, M, k, out_ids, out_dists,
+        )
+    elif K == 384:
+        _run_tc_knn_for_kd[384, metric](
+            ctx, emb16, qs_dev, qnorm_dev, enorm_dev,
+            n_rows, M, k, out_ids, out_dists,
+        )
+    elif K == 1024:
+        _run_tc_knn_for_kd[1024, metric](
+            ctx, emb16, qs_dev, qnorm_dev, enorm_dev,
+            n_rows, M, k, out_ids, out_dists,
+        )
+    elif K == 1536:
+        _run_tc_knn_for_kd[1536, metric](
+            ctx, emb16, qs_dev, qnorm_dev, enorm_dev,
+            n_rows, M, k, out_ids, out_dists,
+        )
+    else:
+        raise Error("tc_knn: unsupported K (guard tc_knn_supported)")
 
 
 # ===-------------------------------------------------------------------===#
-# Top-level fused batched fp16 driver. Builds the fp16 query tile + the fp32
-# query/embedding norms on the host, uploads them once, then dispatches to the
-# comptime-specialized per-(KD, metric) driver. For cosine it returns the same
-# exact (ids, dists) as the scalar batched path for the supported (K, k).
-# NVIDIA-only via the gate; the caller guards with `tc_knn_supported(K, k)` +
-# the env flag.
+# Top-level fused batched fp16 driver. Builds the fp16 query tile and the
+# fp32 norms on the host, uploads once, then dispatches to the comptime
+# (KD, metric) driver. For cosine it returns the same ids and distances as
+# the scalar batched path for the supported (K, k).
 #
-# `metric` (TC_METRIC_*): 0 cosine, 1 L2/squared-euclidean (array_distance),
-# 2 inner-product (array_negative_inner_product, score = -dot). The MMA core is
-# byte-for-byte identical across metrics; only the per-candidate distance
-# epilogue (in tc_fused_knn_kernel) and the norm-buffer contents differ.
-#
-# Numerical note for L2 (validated): the kernel forms squared euclidean as
-# |q|^2 + |e|^2 - 2*dot, where `dot` comes from the MMA with fp16 inputs. For
-# unit-normalized data this is exact (|q|^2 = |e|^2 = 1, the subtraction is
-# well-conditioned and the top-k matches a scalar reference exactly). For
-# non-normalized data with large or similar |q|^2, |e|^2 the subtraction suffers
-# catastrophic cancellation against the lower-precision fp16-product dot, and the
-# ranking degrades (genuine misses). Decision: ship L2 for normalized inputs
-# (the common case for real embeddings, and array_distance over normalized
-# vectors is a monotonic transform of cosine) and document the non-normalized
-# limitation here and in the metric bench. A numerically stable non-normalized
-# L2 would need
-# fp32/tf32 MMA inputs (about 2x the Emb-read bandwidth, which bounds the kernel)
-# or a fused stable form. This is not implemented. Cosine and IP are
-# unaffected (IP is a pure dot; cosine divides by the norm rather than
-# subtracting it).
+# L2 is validated only for normalized data: |q|^2 + |e|^2 - 2*dot is exact
+# when |q|^2 = |e|^2 = 1. On non-normalized data with close norms the
+# subtraction cancels against the lower-precision fp16 dot and the ranking
+# degrades. A stable form needs fp32 or tf32 MMA inputs, which is not
+# implemented. Cosine and IP are unaffected.
 # ===-------------------------------------------------------------------===#
 def run_tc_knn_batch(
     ctx: DeviceContext,
@@ -535,19 +528,11 @@ def run_tc_knn_batch(
     out_ids: Pointer[Int64, MutUntrackedOrigin],
     out_dists: Pointer[Float32, MutUntrackedOrigin],
 ) raises:
-    # Host gate (see `_run_tc_knn_for_kd`): NVIDIA-accelerator-only via the
-    # host-side comptime query; Apple never compiles this body.
-    #
-    # `metric` is a runtime enum here (TC_METRIC_*) dispatched to the comptime
-    # instantiation below. Norm-buffer semantics depend on it:
-    #   COSINE: qnorm/enorm = L2 norm  (sqrt of sum of squares)
-    #   L2    : qnorm/enorm = squared L2 norm (skip the sqrt), because the
-    #           epilogue forms |q|^2 + |e|^2 - 2*dot.
-    #   IP    : norms unused (epilogue is only -dot); we still fill them with a
-    #           harmless value so the kernel's reads are defined.
+    # `metric` is a runtime enum here, mapped onto the comptime instantiation
+    # below. Norm-buffer semantics follow TC_METRIC_* above.
     comptime if default_accelerator().is_nvidia_gpu():
-        # Host: fp16 query tile (padded to a multiple of BM rows so the kernel's
-        # full-BM q tile is always in bounds), fp32 query norms, fp32 emb norms.
+        # Host-side fp16 query tile, padded to a multiple of BM rows so the
+        # kernel's full-BM q tile stays in bounds, plus the fp32 norms.
         var ntile = ((M + TC_BM - 1) // TC_BM) * TC_BM
         var qh16_mem = alloc(MemLayout[Float16](count=ntile * K)).into_managed()
         var qh16 = qh16_mem.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin]()
@@ -560,14 +545,15 @@ def run_tc_knn_batch(
                 var v = qs[unsafe_offset=qoff + i]
                 qh16[unsafe_offset=qoff + i] = v.cast[DType.float16]()
                 s += v * v
-            # Cosine wants the L2 norm; L2/IP want the squared norm (L2) or do
-            # not read it (IP). For L2 we keep s (= |q|^2); for cosine sqrt(s).
+            # Cosine stores sqrt(s), the other metrics store s. IP never
+            # reads it, and it is filled so the kernel's reads are defined.
+            # Norms follow TC_METRIC_* above.
             if metric == TC_METRIC_COSINE:
                 qnorm_h[unsafe_offset=m] = sqrt(s)
             else:
                 qnorm_h[unsafe_offset=m] = s
-        # Pad rows [M, ntile) with zeros (qnorm 1 so the cosine denom != 0;
-        # padded queries' results are discarded by the qcount guard).
+        # Pad rows are zeros with qnorm 1, which keeps the cosine denom
+        # non-zero. Their outputs are dropped by the qcount cut.
         for m in range(M, ntile):
             var qoff = m * K
             for i in range(K):
@@ -584,10 +570,8 @@ def run_tc_knn_batch(
         )
         ctx.enqueue_copy(qnorm_dev, qnorm_imm)
 
-        # Emb norms: for cosine, sqrt(sum of squares of the fp16-stored values),
-        # bit-identical to the scalar f16 path's denom (na += av*av, av =
-        # emb_half.cast[fp32]()). For L2 we want the squared norm (skip the
-        # sqrt). IP does not read enorm. The kernel takes a `squared` flag.
+        # Emb norms, squared or square-rooted per TC_METRIC_* above.
+        # `_tc_enorm_kernel` takes that choice as a flag.
         var enorm_squared = Int(1) if metric != TC_METRIC_COSINE else Int(0)
         ctx.enqueue_function[_tc_enorm_kernel](
             emb16.unsafe_ptr(),
@@ -599,88 +583,32 @@ def run_tc_knn_batch(
             block_dim=WARP_SIZE)
         ctx.synchronize()
 
-        # Dispatch the runtime metric to the comptime kernel instantiation. Each
-        # (K, metric) pair is a separate specialization; only the listed K are
-        # supported (guard with tc_knn_supported in the caller).
+        # Runtime metric to comptime instantiation. Each (K, metric) pair is
+        # a separate specialization.
         if metric == TC_METRIC_L2:
-            if K == 768:
-                _run_tc_knn_for_kd[768, TC_METRIC_L2](
-                    ctx, emb16, qs_dev, qnorm_dev, enorm_dev,
-                    n_rows, M, k, out_ids, out_dists,
-                )
-            elif K == 384:
-                _run_tc_knn_for_kd[384, TC_METRIC_L2](
-                    ctx, emb16, qs_dev, qnorm_dev, enorm_dev,
-                    n_rows, M, k, out_ids, out_dists,
-                )
-            elif K == 1024:
-                _run_tc_knn_for_kd[1024, TC_METRIC_L2](
-                    ctx, emb16, qs_dev, qnorm_dev, enorm_dev,
-                    n_rows, M, k, out_ids, out_dists,
-                )
-            elif K == 1536:
-                _run_tc_knn_for_kd[1536, TC_METRIC_L2](
-                    ctx, emb16, qs_dev, qnorm_dev, enorm_dev,
-                    n_rows, M, k, out_ids, out_dists,
-                )
-            else:
-                raise Error("tc_knn: unsupported K (guard tc_knn_supported)")
+            _run_tc_knn_for_metric[TC_METRIC_L2](
+                ctx, emb16, qs_dev, qnorm_dev, enorm_dev,
+                n_rows, M, k, K, out_ids, out_dists,
+            )
         elif metric == TC_METRIC_IP:
-            if K == 768:
-                _run_tc_knn_for_kd[768, TC_METRIC_IP](
-                    ctx, emb16, qs_dev, qnorm_dev, enorm_dev,
-                    n_rows, M, k, out_ids, out_dists,
-                )
-            elif K == 384:
-                _run_tc_knn_for_kd[384, TC_METRIC_IP](
-                    ctx, emb16, qs_dev, qnorm_dev, enorm_dev,
-                    n_rows, M, k, out_ids, out_dists,
-                )
-            elif K == 1024:
-                _run_tc_knn_for_kd[1024, TC_METRIC_IP](
-                    ctx, emb16, qs_dev, qnorm_dev, enorm_dev,
-                    n_rows, M, k, out_ids, out_dists,
-                )
-            elif K == 1536:
-                _run_tc_knn_for_kd[1536, TC_METRIC_IP](
-                    ctx, emb16, qs_dev, qnorm_dev, enorm_dev,
-                    n_rows, M, k, out_ids, out_dists,
-                )
-            else:
-                raise Error("tc_knn: unsupported K (guard tc_knn_supported)")
+            _run_tc_knn_for_metric[TC_METRIC_IP](
+                ctx, emb16, qs_dev, qnorm_dev, enorm_dev,
+                n_rows, M, k, K, out_ids, out_dists,
+            )
         else:
-            if K == 768:
-                _run_tc_knn_for_kd[768, TC_METRIC_COSINE](
-                    ctx, emb16, qs_dev, qnorm_dev, enorm_dev,
-                    n_rows, M, k, out_ids, out_dists,
-                )
-            elif K == 384:
-                _run_tc_knn_for_kd[384, TC_METRIC_COSINE](
-                    ctx, emb16, qs_dev, qnorm_dev, enorm_dev,
-                    n_rows, M, k, out_ids, out_dists,
-                )
-            elif K == 1024:
-                _run_tc_knn_for_kd[1024, TC_METRIC_COSINE](
-                    ctx, emb16, qs_dev, qnorm_dev, enorm_dev,
-                    n_rows, M, k, out_ids, out_dists,
-                )
-            elif K == 1536:
-                _run_tc_knn_for_kd[1536, TC_METRIC_COSINE](
-                    ctx, emb16, qs_dev, qnorm_dev, enorm_dev,
-                    n_rows, M, k, out_ids, out_dists,
-                )
-            else:
-                raise Error("tc_knn: unsupported K (guard tc_knn_supported)")
+            _run_tc_knn_for_metric[TC_METRIC_COSINE](
+                ctx, emb16, qs_dev, qnorm_dev, enorm_dev,
+                n_rows, M, k, K, out_ids, out_dists,
+            )
 
         deinit(qh16_mem^)
         deinit(qnorm_h_mem^)
 
 
-# Per-row norm of the fp16-resident matrix (one warp per row, warp-strided).
-# `squared == 0` returns the L2 norm (sqrt of sum of (fp16-cast-to-fp32)^2),
-# matching the scalar f16 cosine denom exactly. `squared != 0` returns the
-# squared norm (sum of squares, no sqrt) for the L2-distance epilogue.
-# NVIDIA-only via the comptime gate.
+# Per-row norm of the fp16 matrix, one warp per row. `squared == 0` returns
+# the square root, else the sum of squares. Squares are taken on the fp16
+# values widened to fp32, so the cosine denom matches the scalar f16 path
+# bit for bit.
 def _tc_enorm_kernel(
     emb: Pointer[Scalar[DType.float16], MutUntrackedOrigin],
     enorm: Pointer[Scalar[DType.float32], MutUntrackedOrigin],
