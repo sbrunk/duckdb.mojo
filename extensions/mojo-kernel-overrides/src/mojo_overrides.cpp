@@ -751,7 +751,7 @@ static unique_ptr<Expression> BuildFusedAgg(const std::string &fname, bool is_av
 		auto repl = make_uniq<BoundAggregateExpression>(BoundAggregateFunction(std::move(fused)), std::move(nch),      \
 		                                                nullptr, nullptr, AggregateType::NON_DISTINCT);                \
 		repl->SetAlias(Identifier(alias));                                                                             \
-		return repl;                                                                                                  \
+		return std::move(repl);    \
 	}
 	MOJO_FUSE_CASE("sqrt", mojo_fsum_sqrt_f64, mojo_fsum_sqrt_f64_masked, sf_sqrt)
 	MOJO_FUSE_CASE("sin", mojo_fsum_sin_f64, mojo_fsum_sin_f64_masked, sf_sin)
