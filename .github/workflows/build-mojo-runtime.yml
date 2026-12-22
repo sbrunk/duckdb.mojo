@@ -28,7 +28,7 @@ jobs:
             os: macos-latest
 
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    timeout-minutes: 120
 
     defaults:
       run:
@@ -77,8 +77,12 @@ jobs:
           EOF
 
           cd /tmp/modular
+          # The generated wrapper.bazelrc turns on modular's public bazel cache.
+          # Its anonymous API key is rejected now, so clear the remote flags.
           ./bazelw build \
-            --config=public-cache-readonly \
+            --remote_cache= \
+            --remote_downloader= \
+            --bes_backend= \
             --compilation_mode=opt \
             --check_visibility=false \
             //_duckdb_static_rt:mojo_gpu_rt
