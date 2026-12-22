@@ -26,9 +26,17 @@ The Mojo compiler version is pinned in `pixi.toml` (currently `1.3.0` from the
    `build`/`host`/`run`). Otherwise `pixi build` and the published conda
    package will disagree. The CI `conda-recipe` job's
    `-c https://conda.modular.com/max...` channel must match too.
-4. Run `pixi install` to update the lockfile.
-5. Run `pixi run test-library` to verify compatibility.
-6. Releases can have breaking changes, so check the release notes. If a
+4. Update the publish-workflow defaults that name the Mojo release:
+   `runtime_release_tag` in `.github/workflows/publish-extensions.yml`, and
+   `release_tag` plus `modular_ref` in
+   `.github/workflows/build-mojo-runtime.yml`. The runtime archive is
+   downloaded as `libmojo_gpu_rt-<release_tag>-<platform>.tar.zst`, so an
+   extension linked against an rc runtime uses a different compiler than the
+   pin. `modular_ref` is the `modular/modular` tag built from, e.g.
+   `mojo/v1.3.0`.
+5. Run `pixi install` to update the lockfile.
+6. Run `pixi run test-library` to verify compatibility.
+7. Releases can have breaking changes, so check the release notes. If a
    nightly fails, try earlier nightlies.
 
 ## DuckDB
