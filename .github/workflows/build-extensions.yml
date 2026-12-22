@@ -143,13 +143,6 @@ jobs:
             --gpu \
             --out "$OUT/mojo_gpu_knn.duckdb_extension"
 
-          # 3. mojo_gpu_operator (CPP ABI, GPU operator + SIMD overrides)
-          pixi run -e gpu python3 scripts/build_static_extension.py gpu-operator \
-            --static-rt "$RT" \
-            --duckdb-version "$DUCKDB_VER" \
-            --extension-version "$EXT_VER" \
-            --out "$OUT/mojo_gpu_operator.duckdb_extension"
-
           ls -lh "$OUT"
 
       - name: Test against official upstream DuckDB CLI (clean env)
@@ -184,14 +177,6 @@ jobs:
           ")
           echo "mojo_gpu_knn registered functions: $fn"
           test "$fn" = "3"
-
-          # Verify mojo_gpu_operator loads cleanly into official upstream DuckDB CLI
-          res2=$(env -i HOME="$CLEAN_HOME" PATH="/usr/bin:/bin" "$DUCKDB_BIN" -unsigned -noheader -csv -c "
-            LOAD '$OUT/mojo_gpu_operator.duckdb_extension';
-            SELECT round(sqrt(16.0), 4);
-          ")
-          echo "mojo_gpu_operator result: $res2"
-          test "$res2" = "4.0"
 
       - name: Upload built extensions
         uses: actions/upload-artifact@v4
