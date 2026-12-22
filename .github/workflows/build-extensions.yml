@@ -55,10 +55,10 @@ jobs:
         include:
           - platform: linux_amd64
             os: ubuntu-22.04
-            duckdb_cli_url: "https://github.com/duckdb/duckdb/releases/download/v2.0.1/duckdb_cli-linux-amd64.zip"
+            duckdb_cli_url: "https://github.com/duckdb/duckdb/releases/download/v2.0.1/duckdb-cli-linux-amd64.tar.gz"
           - platform: osx_arm64
             os: macos-latest
-            duckdb_cli_url: "https://github.com/duckdb/duckdb/releases/download/v2.0.1/duckdb_cli-osx-universal.zip"
+            duckdb_cli_url: "https://github.com/duckdb/duckdb/releases/download/v2.0.1/duckdb-cli-osx-arm64.tar.gz"
 
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
@@ -159,8 +159,9 @@ jobs:
         run: |
           set -euo pipefail
           OUT="$PWD/dist/$PLATFORM"
-          curl -fsSL "$DUCKDB_CLI_URL" -o /tmp/duckdb_cli.zip
-          unzip -o /tmp/duckdb_cli.zip -d /tmp/duckdb_cli
+          curl -fsSL "$DUCKDB_CLI_URL" -o /tmp/duckdb_cli.tar.gz
+          mkdir -p /tmp/duckdb_cli
+          tar -xzf /tmp/duckdb_cli.tar.gz -C /tmp/duckdb_cli
           DUCKDB_BIN=/tmp/duckdb_cli/duckdb
           chmod +x "$DUCKDB_BIN"
           "$DUCKDB_BIN" --version
