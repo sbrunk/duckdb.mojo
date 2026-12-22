@@ -512,8 +512,8 @@ def main() raises:
 
 
 def _parse_order(sql: String) raises -> List[String]:
-    var start = sql.find(String("SELECT ")) + 7
-    var stop = sql.find(String(" FROM "))
+    var start = sql.find(String("SELECT ")).value() + 7
+    var stop = sql.find(String(" FROM ")).value()
     var bytes = sql.as_bytes()
     var cols: List[String] = []
     var cur = String("")

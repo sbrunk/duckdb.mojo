@@ -1,6 +1,7 @@
 [workspace]
 authors = ["Sören Brunk <soeren@brunk.io>"]
-channels = ["https://prefix.dev/conda-forge", "https://conda.modular.com/max/"]
+channels = ["https://prefix.dev/conda-forge", "https://conda.modular.com/max/",
+           "https://prefix.dev/modular-community"]
 description = "DuckDB bindings for Mojo"
 name = "duckdb.mojo"
 platforms = ["osx-arm64", "linux-64", "linux-aarch64"]
@@ -8,14 +9,14 @@ preview = ["pixi-build"]
 
 [package]
 name = "duckdb.mojo"
-version = "0.1.0"
+version = "0.2.0"
 
 # see https://prefix-dev.github.io/pixi-build-backends/backends/pixi-build-mojo/
 [package.host-dependencies]
-mojo-compiler = "==1.2.0"
+mojo-compiler = "==1.3.0"
 
 [package.build-dependencies]
-mojo-compiler = "==1.2.0"
+mojo-compiler = "==1.3.0"
 
 [package.build.backend]
 name = "pixi-build-mojo"
@@ -97,10 +98,9 @@ compile-check = { cmd = "bash scripts/compile_check.sh benchmark examples" }
 libduckdb-devel = "=2.0.1"
 duckdb-cli = "=2.0.1"
 pyyaml = "*"
-mojo = "==1.2.0"
-# Serde framework behind the V2 type mapping (docs/design/v2-high-level-api.md, "Substrate: emberserde").
-# Not on modular-community at this version yet, so a git dependency.
-emberserde = { git = "https://github.com/bgreni/EmberSerde.git", tag = "0.2.0" }
+mojo = "==1.3.0"
+# Nested-type serde framework. Exact pin: duckdb.mojoc is built against it.
+emberserde = "==0.2.1"
 #mojodoc = { git = "https://github.com/ehsanmok/mojodoc.git", branch = "main" }
 
 # Make mojo find the duckdb package from source without building a mojopkg.
@@ -118,7 +118,7 @@ MODULAR_MOJO_MAX_IMPORT_PATH = "$CONDA_PREFIX/lib/mojo,$PIXI_PROJECT_ROOT"
 [feature.operator-replacement.dependencies]
 duckdb-from-source = { path = "duckdb-from-source" }
 duckdb-operator-replacement = { path = "extensions/operator-replacement" }
-mojo = "==1.2.0"
+mojo = "==1.3.0"
 
 # The `full` environment sets no-default-feature = true, so the top-level
 # [activation.env] above does not apply. Re-declare the import path here so
@@ -134,7 +134,7 @@ MODULAR_MOJO_MAX_IMPORT_PATH = "$CONDA_PREFIX/lib/mojo,$PIXI_PROJECT_ROOT"
 # the GPU kernels import. It pins mojo-compiler exactly, so its version has to move in
 # lockstep with the `mojo` pin above.
 [feature.gpu.dependencies]
-max-core = "==26.7.0"
+max-core = "==26.8.0"
 
 [feature.gpu.activation.env]
 MODULAR_MOJO_MAX_IMPORT_PATH = "$CONDA_PREFIX/lib/mojo,$PIXI_PROJECT_ROOT"

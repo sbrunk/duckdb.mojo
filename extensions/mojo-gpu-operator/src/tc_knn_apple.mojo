@@ -19,65 +19,52 @@ Apple support, so `_mma8x8` calls the LLVM intrinsic directly.
 """
 
 from std.sys import llvm_intrinsic
-from std.sys.info import is_apple_gpu, default_accelerator
+from std.sys.info import is_apple_gpu
+from max.gpu.host.info import default_accelerator
 from max.gpu import lane_id, block_idx, thread_idx
 from max.gpu.primitives.warp import shuffle_xor
 from max.gpu.memory import AddressSpace
 from max.gpu.sync import barrier
 from max.gpu.host import DeviceContext, DeviceBuffer
-from std.memory import stack_allocation
+from std.memory import stack_allocation, unsafe_memcpy
 from std.memory.alloc import alloc, Layout
 from std.math import sqrt
 
 
 # ===-------------------------------------------------------------------===#
-# 8x8 simdgroup-matrix primitives, following Modular's
-# `.repos/modular/.../apple/matmul_8x8.mojo` (`_frag8_layout`, `_mma8x8`).
-# bench/apple_tc_knn_test.mojo checks them against a scalar reference.
+# 8x8 simdgroup-matrix primitives: `_mma8x8` calls the Air MMA intrinsic.
+# bench/apple_tc_knn_test.mojo checks the fused kernel against a scalar top-k.
 # ===-------------------------------------------------------------------===#
 comptime AP_MMA = 8  # 8x8x8 simdgroup-matrix shape
 comptime FRAG8 = 2  # 8x8 = 64 elems / 32 lanes = 2 per lane
 
-# Query-tile amortization: each 8-row Emb chunk is loaded once and multiplied
-# against qsub blocks of 8 queries (up to AP_QSUB = 16, AP_MM = 128). The fp32
-# accumulator holds one FRAG8 vector per query block.
+# Each 8-row Emb chunk is loaded once and multiplied against qsub blocks of 8
+# queries, so AP_MM queries share one Emb-chunk read.
 comptime AP_QSUB = 16  # query blocks of 8 per Emb pass (largest tile)
 comptime AP_MM = AP_QSUB * AP_MMA  # 128 queries per M-tile (largest tile)
 comptime AP_MN = 8  # embedding rows per MMA step / N-chunk
-# Grid-stride blocks over N, one simdgroup each. Stage 2 merges nblocks*k
-# candidates per query, so more blocks mean more merge traffic at fixed k, and
-# stage 1 is unaffected.
+# Grid-stride blocks over N, one simdgroup each. More blocks mean more merge
+# traffic in stage 2, and no extra stage-1 traffic.
 comptime AP_NBLOCKS = 1024  # measured better than 2048 on M3
 comptime AP_THREADS = 32  # one simdgroup per block
-# Largest k the per-query shared top-k supports. The shared footprint grows with
-# the tile height and the largest tile has to fit Apple's ~32 KB threadgroup:
-#   sd    AP_MM*AP_K_CAP*4 = 8 KB
-#   si    AP_MM*AP_K_CAP*4 = 8 KB
-#   scnt  AP_MM*4          = 0.5 KB   => ~16.5 KB total
+# Largest k the per-query shared top-k supports. The largest tile's shared
+# footprint has to fit Apple's ~32 KB threadgroup:
+#   sd/si   2*AP_MM*AP_K_CAP*4 = 16 KB
+#   scnt    AP_MM*4            = 0.5 KB   => ~16.5 KB
 comptime AP_K_CAP = 16
 
 
-# Whether the Apple fused path supports this (K, k). K must be a multiple of the
-# 8x8 MMA K dim, and the tested dispatch uses K%16==0, so this requires
-# K%16==0. k must fit the shared top-k cap.
+# Whether the Apple fused path supports this (K, k). K must be a multiple of
+# 16, the largest tested dispatch. k must fit AP_K_CAP.
 def tc_knn_apple_supported(K: Int, k: Int) -> Bool:
     if k <= 0 or k > AP_K_CAP:
         return False
     if K <= 0 or K % 16 != 0:
         return False
-    # Match tc_knn's supported embedding dims so the routing is symmetric.
+    # Match tc_knn's dims so the routing is symmetric.
     if K == 768 or K == 384 or K == 1024 or K == 1536:
         return True
     return False
-
-
-def _frag8_layout(lane: Int) -> Tuple[Int, Int]:
-    """Apple 8x8 simdgroup-matrix per-lane layout (checked against Metal
-    `thread_elements()`). Lane owns (row, col_base) and (row, col_base+1)."""
-    return (
-        ((lane & 6) >> 1) + ((lane & 16) >> 2),
-        ((lane & 1) << 1) + ((lane & 8) >> 1),
-    )
 
 
 def _mma8x8[
@@ -94,8 +81,8 @@ def _mma8x8[
     ](a, b, c)
 
 
-# Sentinels for unused stage-1 top-k slots: SENT_D is below any real score
-# (|dot * renorm| <= ~1e3) and SENT_I is larger than every row id.
+# Sentinels for unused stage-1 top-k slots. SENT_D is below any real score
+# (|dot * renorm| <= ~1e3). SENT_I exceeds every row id.
 comptime SENT_D = -1.0e30
 comptime SENT_I = 2147483647
 
@@ -111,15 +98,14 @@ def _selvi(b: Bool, t: Int32, f: Int32) -> Int32:
 
 
 # ===-------------------------------------------------------------------===#
-# Stage 1: one pass over the embedding matrix (fused 8x8 MMA Q.Emb^T) that folds
-# each score into a per-query candidate list as it is produced.
+# Stage 1: one pass over the embedding matrix, fused 8x8 MMA Q.Emb^T, that
+# folds each score into a per-query candidate list.
 #
-# q: MM x K fp16 tile (MM = qsub * 8), padded to MM rows on the host.
+# q: MM x K fp16 tile padded to MM rows. `qsub` counts the 8-row query blocks
+# per Emb pass.
 # e: full N x K fp16 matrix on device.
-# qrecip/renorm: fp32 reciprocal L2 norms (1/||q||, 1/||emb||), so scores are
-# dot * renorm without division in the inner loop.
-# Candidates are written row-major as [block*MM*k + m*k + j], matching the
-# NVIDIA emit and stage-2 merge, with distance 1 - score * qrecip.
+# qrecip/renorm: fp32 reciprocal L2 norms, so a score is dot * renorm.
+# Candidates are row-major [block*MM*k + m*k + j], distance 1 - score * qrecip.
 # ===-------------------------------------------------------------------===#
 def tc_apple_fused_knn_kernel[qsub: Int](
     q: Pointer[Scalar[DType.float16], MutUntrackedOrigin],
@@ -140,16 +126,14 @@ def tc_apple_fused_knn_kernel[qsub: Int](
     var mm = qsub * AP_MMA  # query rows per tile (qsub is comptime)
     comptime if is_apple_gpu():
         var lane = Int(lane_id())
-        # This lane's two elements of the 8x8 fragment: (frow, fcol) and
-        # (frow, fcol+1).
+        # The lane's two fragment elements: (frow, fcol) and (frow, fcol+1).
         var frow = ((lane & 6) >> 1) + ((lane & 16) >> 2)
         var fcol = ((lane & 1) << 1) + ((lane & 8) >> 1)
         var pos = (lane & 1) + ((lane & 8) >> 2)
 
-        # Per-query top-k lists: sd[q*k + slot] is the score, si[...] the row
-        # id, ordered by score descending then id ascending, and scnt[q] is the
-        # list length. Row m = qb*8 + frow belongs to the lane with pos == qb&3
-        # and frow == m&7, so each list has exactly one writer.
+        # Per-query top-k lists: sd scores, si row ids, scnt length, score
+        # descending then id ascending. Row m = qb*8+frow has one writer: the
+        # lane with pos == qb&3 and frow == m&7.
         var sd = stack_allocation[
             qsub * AP_MMA * AP_K_CAP,
             Scalar[DType.float32],
@@ -165,15 +149,13 @@ def tc_apple_fused_knn_kernel[qsub: Int](
             Scalar[DType.int32],
             address_space = AddressSpace.SHARED,
         ]()
-        # Init the lists this lane owns (rows qb*8+frow for qb = pos+4h): count 0
-        # and sentinels in every slot. The insert writes all 16 slots, which keeps
-        # that state consistent for the rest of the kernel.
+        # Init the lists this lane owns: count 0, sentinels in every slot. The
+        # insert rewrites all AP_K_CAP slots.
         var ci0 = lane
         while ci0 < mm:
             scnt[unsafe_offset=ci0] = 0
             ci0 += 32
-        # ceil(qsub/4) half-rounds. The runtime `qb < qsub` guard skips the rounds
-        # past the tile when qsub < 16.
+        # ceil(qsub/4) rounds. The `qb < qsub` guard skips rounds past the tile.
         comptime for h0 in range((qsub + 3) >> 2):
             var qb0 = pos + 4 * h0
             if qb0 < qsub:
@@ -182,21 +164,16 @@ def tc_apple_fused_knn_kernel[qsub: Int](
                     sd[unsafe_offset=mi0 + s0] = Float32(SENT_D)
                     si[unsafe_offset=mi0 + s0] = Int32(SENT_I)
 
-        # Start of each query block for this lane (row qb*8+frow). Keeping
-        # these outside the k-loop leaves the loop body with plain adds.
+        # Per-lane start offsets of each query block, hoisted out of the k-loop.
         var qoffs = Array[Int, qsub](fill=Int(0))
         comptime for qb0 in range(qsub):
             qoffs[qb0] = (qb0 * AP_MMA + frow) * K + fcol
 
-        # Walk N in chunks of MN=8 rows, each block taking every nblocks-th
-        # chunk.
         var nstride = nblocks * AP_MN
         var n0 = Int(block_idx.x) * AP_MN
         while n0 < n_rows:
             # --- MMA of this 8-row Emb chunk against all qsub query blocks.
-            # B is the transposed chunk: its slot s differs in the N index
-            # (n0+fcol+s) and the K coordinate is frow. Rows past n_rows read
-            # as zero. ---
+            # B is transposed: N index n0+fcol+s, K coordinate frow. ---
             var acc = Array[SIMD[DType.float32, FRAG8], qsub](
                 fill=SIMD[DType.float32, FRAG8](0)
             )
@@ -214,9 +191,8 @@ def tc_apple_fused_knn_kernel[qsub: Int](
                 b1 = ebase1[unsafe_offset=0]
             var ks = 0
             while ks < K:
-                # Load the B pair for the next k-step before the MMAs that consume
-                # the current one, which hides the load behind MMA issue. A step
-                # past K repeats the current offset and the extra load is dropped.
+                # Prefetch the B pair of the next k-step, hiding the load behind
+                # MMA issue. A step past K clamps to `ks`.
                 var kn = ks + AP_MMA
                 if kn >= K:
                     kn = ks
@@ -234,11 +210,9 @@ def tc_apple_fused_knn_kernel[qsub: Int](
                     acc[qb] = _mma8x8[DType.float16, DType.float16](af, bf, acc[qb])
                 ks += AP_MMA
 
-            # For each query block, six single element fp32 shuffles
-            # move that row's 8 emb-column scores to one lane. Lanes l, l^1, l^8
-            # and l^9 share frow and hold two columns each. The owner lane merges
-            # all 8 into the list, and no other lane writes that list. The
-            # merge needs no barrier and no shared S-tile.
+            # Six fp32 shuffles bring a row's 8 emb-column scores from lanes
+            # l, l^1, l^8 and l^9 (same frow) to one lane. That lane alone
+            # writes the list, so no barrier is needed.
             var nv = n_rows - n0
             if nv > AP_MMA:
                 nv = AP_MMA
@@ -282,18 +256,16 @@ def tc_apple_fused_knn_kernel[qsub: Int](
                     var okm = cis.lt(SIMD[DType.int32, 8](Int32(n_rows)))
                     cds = okm.select(cds, SIMD[DType.float32, 8](Float32(SENT_D)))
                     cis = okm.select(cis, SIMD[DType.int32, 8](Int32(SENT_I)))
-                    # Skip the insert when the list is full and all 8 candidates
-                    # rank below its last slot.
+                    # Skip the insert when a full list outranks all 8 candidates.
                     var acc = cnt < k
                     if not acc:
                         comptime for j in range(8):
                             if (cds[j] > wd) or ((cds[j] == wd) and (cis[j] < wi)):
                                 acc = True
                     if acc:
-                        # Insert by compare-and-select: each candidate moves through
-                        # the 16 slots and swaps with every slot it out-ranks.
-                        # Out-of-range rows already carry sentinels, and every slot
-                        # is written back.
+                        # Insert by compare-and-select: a candidate swaps with
+                        # every slot it out-ranks. Out-of-range rows already
+                        # carry sentinels.
                         var ld = Array[Float32, AP_K_CAP](fill=Float32(SENT_D))
                         var li = Array[Int32, AP_K_CAP](fill=Int32(SENT_I))
                         comptime for s in range(AP_K_CAP):
@@ -325,10 +297,8 @@ def tc_apple_fused_knn_kernel[qsub: Int](
                     scnt[unsafe_offset=m] = Int32(cnt)
             n0 += nstride
 
-        # emit: each lane writes the rows it owns (qb = pos+4h), k candidates
-        # each, and turns a score into a cosine distance. Output layout is
-        # [(block*MM + m)*k + j]. The `qb < qsub` guard leaves the rows past the
-        # tile, which exist when qsub < 16, untouched.
+        # emit: each lane writes its rows (qb = pos+4h), k candidates each, as
+        # cosine distances.
         comptime for h in range((qsub + 3) >> 2):
             var qb = pos + 4 * h
             if qb < qsub:
@@ -351,22 +321,52 @@ def tc_apple_fused_knn_kernel[qsub: Int](
 
 
 # ===-------------------------------------------------------------------===#
-# Stage 2: reduce each query's nblocks*k candidates to its final k. One
-# simdgroup (one block) per query. Candidate layout [(block*MM + m)*k + j]
-# matches stage 1's emit.
-#
-# Merge across the warp instead of on one lane:
-#   * Lane l scans the stride-32 stripe c = l, l+32, ... (coalesced reads),
-#     skipping sentinels (id < 0, dist 3e38), and keeps that stripe's top-k in
-#     registers by (dist asc, id asc). Every global top-k item is beaten by
-#     < k items overall, so also by < k in its stripe.
-#   * The 32 stripe lists go to threadgroup memory (32*AP_K_CAP fp32 scores and
-#     int32 ids, 4 KB), then a barrier, and lane 0 merges the 32*k partials with
-#     the (dist asc, id asc) insert logic the NVIDIA merge uses and writes the
-#     final k.
-# The candidate distances are cosine distances, so ascending is better. Stage 1
-# keeps its internal lists score-descending and converts them at emit.
+# Stage 2: reduce each query's nblocks*k candidates to its final k. One block
+# per query, and the candidate layout matches stage 1's emit.
+#   * Lane l scans the stride-32 stripe c = l, l+32, ... (coalesced reads) and
+#     keeps its top-k in registers by (dist asc, id asc), skipping sentinels
+#     (id < 0, dist 3e38). A global top-k item is beaten by fewer than k items
+#     overall, so by fewer than k in its own stripe.
+#   * Lane 0 merges the 32 stripe lists in threadgroup memory (4 KB) after a
+#     barrier and writes the final k.
+# Distances are cosine distances, so ascending is better.
 # ===-------------------------------------------------------------------===#
+
+# The ascending (distance, id) insert both merge phases use. A candidate is
+# dropped only when it cannot out-rank a full list's last slot. Returns the
+# new length.
+@inline(.always)
+def _insert_asc(
+    mut dist: Array[Float32, AP_K_CAP],
+    mut ids: Array[Int32, AP_K_CAP],
+    mut count: Int,
+    cd: Float32,
+    cid: Int32,
+    k: Int,
+) -> Int:
+    var accept = True
+    if count >= k:
+        if cd > dist[count - 1] or (
+            (cd == dist[count - 1]) and (cid >= ids[count - 1])
+        ):
+            accept = False
+    if accept:
+        var pos = count if count < k else k - 1
+        while pos > 0:
+            if dist[pos - 1] > cd or (
+                (dist[pos - 1] == cd) and (ids[pos - 1] > cid)
+            ):
+                dist[pos] = dist[pos - 1]
+                ids[pos] = ids[pos - 1]
+                pos -= 1
+            else:
+                break
+        dist[pos] = cd
+        ids[pos] = cid
+        if count < k:
+            count += 1
+    return count
+
 def tc_apple_merge_kernel(
     cand_dist: Pointer[Scalar[DType.float32], MutUntrackedOrigin],
     cand_id: Pointer[Scalar[DType.int64], MutUntrackedOrigin],
@@ -380,8 +380,7 @@ def tc_apple_merge_kernel(
     var nblocks = Int(nblocks_dp)
     var k = Int(k_dp)
     comptime if is_apple_gpu():
-        # Stripe partials (lane l owns [l*CAP, l*CAP+CAP)) and, after the
-        # barrier, lane 0's merge reads them through these same buffers.
+        # Stripe partials: lane l owns [l*AP_K_CAP, (l+1)*AP_K_CAP).
         var sd = stack_allocation[
             AP_K_CAP * 32, Scalar[DType.float32],
             address_space = AddressSpace.SHARED,
@@ -406,31 +405,10 @@ def tc_apple_merge_kernel(
             var idx = ((c // k) * Mq + mq) * k + (c % k)
             var cid64 = cand_id[unsafe_offset=idx]
             if cid64 >= 0:
-                # Stripe lists keep int32 ids: the pinned matrix has fewer than
-                # 2^31 rows and stage 1 emits int32 ids.
-                var cid = Int32(cid64)
-                var cd = cand_dist[unsafe_offset=idx]
-                var accept = True
-                if pcnt >= k:
-                    if cd > pd[pcnt - 1] or (
-                        (cd == pd[pcnt - 1]) and (cid >= pi[pcnt - 1])
-                    ):
-                        accept = False
-                if accept:
-                    var pos = pcnt if pcnt < k else k - 1
-                    while pos > 0:
-                        if pd[pos - 1] > cd or (
-                            (pd[pos - 1] == cd) and (pi[pos - 1] > cid)
-                        ):
-                            pd[pos] = pd[pos - 1]
-                            pi[pos] = pi[pos - 1]
-                            pos -= 1
-                        else:
-                            break
-                    pd[pos] = cd
-                    pi[pos] = cid
-                    if pcnt < k:
-                        pcnt += 1
+                # Stripe ids stay int32: the matrix has under 2^31 rows.
+                pcnt = _insert_asc(
+                    pd, pi, pcnt, cand_dist[unsafe_offset=idx], Int32(cid64), k
+                )
             c += 32
 
         # --- publish this lane's stripe top-k (sentinel-filled past pcnt). ---
@@ -450,28 +428,7 @@ def tc_apple_merge_kernel(
                 var eid = si[unsafe_offset=e]
                 if eid == Int32(SENT_I):
                     continue
-                var ed = sd[unsafe_offset=e]
-                var accept = True
-                if fcnt >= k:
-                    if ed > fd[fcnt - 1] or (
-                        (ed == fd[fcnt - 1]) and (eid >= fi[fcnt - 1])
-                    ):
-                        accept = False
-                if accept:
-                    var pos = fcnt if fcnt < k else k - 1
-                    while pos > 0:
-                        if fd[pos - 1] > ed or (
-                            (fd[pos - 1] == ed) and (fi[pos - 1] > eid)
-                        ):
-                            fd[pos] = fd[pos - 1]
-                            fi[pos] = fi[pos - 1]
-                            pos -= 1
-                        else:
-                            break
-                    fd[pos] = ed
-                    fi[pos] = eid
-                    if fcnt < k:
-                        fcnt += 1
+                fcnt = _insert_asc(fd, fi, fcnt, sd[unsafe_offset=e], eid, k)
 
             for j in range(k):
                 if j < fcnt:
@@ -482,8 +439,8 @@ def tc_apple_merge_kernel(
                     out_id[unsafe_offset=mq * k + j] = Int64(-1)
 
 
-# renorm[row] = 1 / L2 norm of row `row` of the fp16 matrix (0 for zero rows).
-# One simdgroup per row, summing squares across lanes.
+# renorm[row] = 1 / L2 norm of fp16 row `row` (0 for zero rows). One simdgroup
+# per row, summing squares across lanes.
 def _tc_apple_enorm_kernel(
     emb: Pointer[Scalar[DType.float16], MutUntrackedOrigin],
     renorm: Pointer[Scalar[DType.float32], MutUntrackedOrigin],
@@ -497,8 +454,6 @@ def _tc_apple_enorm_kernel(
         if row >= n_rows:
             return
         var lane = Int(lane_id())
-        # Each lane sums a strided part of the row, and the partials are combined
-        # in shared memory.
         var part = stack_allocation[
             AP_THREADS, Scalar[DType.float32],
             address_space = AddressSpace.SHARED,
@@ -519,11 +474,42 @@ def _tc_apple_enorm_kernel(
             renorm[unsafe_offset=row] = Float32(1) / rt if rt != 0 else Float32(0)
 
 
+# One stage-1 launch. `qsub` is comptime, so a host branch picks the
+# instantiation.
+def _launch_apple_stage1[qsub: Int](
+    ctx: DeviceContext,
+    q: Pointer[Scalar[DType.float16], _],
+    e: Pointer[Scalar[DType.float16], _],
+    qrecip: Pointer[Scalar[DType.float32], _],
+    renorm: Pointer[Scalar[DType.float32], _],
+    cand_dist: Pointer[Scalar[DType.float32], _],
+    cand_id: Pointer[Scalar[DType.int64], _],
+    n_rows: Int,
+    K: Int,
+    k: Int,
+    nblocks: Int,
+) raises:
+    comptime fk = tc_apple_fused_knn_kernel[qsub]
+    ctx.enqueue_function[fk](
+        q,
+        e,
+        qrecip,
+        renorm,
+        cand_dist,
+        cand_id,
+        Int64(n_rows),
+        Int64(K),
+        Int64(k),
+        Int64(nblocks),
+        grid_dim=nblocks,
+        block_dim=AP_THREADS)
+
+
 # ===-------------------------------------------------------------------===#
 # Host driver (Apple cosine path). Builds and uploads the fp16 query tile and
 # fp32 query reciprocal norms, then processes M in MM-chunks via stage 1 and
-# stage 2 into the row-major M*k output. `renorm`/`renorm_ready` hold the
-# per-pin embedding norm cache (PinStateF16 in gpu_kernels.mojo).
+# stage 2 into the row-major M*k output. `renorm`/`renorm_ready` are the
+# caller's per-pin norm cache.
 # ===-------------------------------------------------------------------===#
 def run_tc_knn_apple_batch(
     ctx: DeviceContext,
@@ -552,14 +538,16 @@ def run_tc_knn_apple_batch(
             mm = 32
             nblocks = 2048
 
-        # Host side: the fp16 query tile, padded to a whole mm multiple so the
-        # kernel reads a full tile, and the fp32 query reciprocal norms
-        # (1/||q||, 0 for a zero query).
+        # fp16 query tile padded to a whole mm multiple, plus fp32 query norms.
         var ntile = ((M + mm - 1) // mm) * mm
         var qh16_mem = alloc(Layout[Float16](count=ntile * K)).into_managed()
         var qh16 = qh16_mem.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin]()
         var qrecip_h_mem = alloc(Layout[Float32](count=ntile)).into_managed()
         var qrecip_h = qrecip_h_mem.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin]()
+        for i in range(ntile * K):
+            qh16[unsafe_offset=i] = Float16(0)  # the rows past M stay zero
+        for m in range(ntile):
+            qrecip_h[unsafe_offset=m] = Float32(0)  # dropped by the qcount guard
         for m in range(M):
             var qoff = m * K
             var s = Float32(0)
@@ -569,11 +557,6 @@ def run_tc_knn_apple_batch(
                 s += v * v
             var rq = sqrt(s)
             qrecip_h[unsafe_offset=m] = Float32(1) / rq if rq != 0 else Float32(0)
-        for m in range(M, ntile):
-            var qoff = m * K
-            for i in range(K):
-                qh16[unsafe_offset=qoff + i] = Float16(0)
-            qrecip_h[unsafe_offset=m] = Float32(0)  # dropped by the qcount guard
 
         var qs_dev = ctx.enqueue_create_buffer[DType.float16](ntile * K)
         var qrecip_dev = ctx.enqueue_create_buffer[DType.float32](ntile)
@@ -620,61 +603,35 @@ def run_tc_knn_apple_batch(
         var merged_id_h = merged_id_h_mem.unsafe_ptr()
         ctx.synchronize()
 
+        var emb_ptr = emb16.unsafe_ptr().unsafe_mut_cast[True]()
+        var cand_dist_ptr = cand_dist_dev.unsafe_ptr().unsafe_mut_cast[True]()
+        var cand_id_ptr = cand_id_dev.unsafe_ptr().unsafe_mut_cast[True]()
+
         var q0 = 0
         while q0 < M:
             var qcount = mm
             if q0 + qcount > M:
                 qcount = M - q0
 
-            var q_ptr = qs_dev.unsafe_ptr().unsafe_offset(q0 * K)
-            var qnorm_ptr = qrecip_dev.unsafe_ptr().unsafe_offset(q0)
+            var qoff = q0 * K
+            var q_ptr = qs_dev.unsafe_ptr().unsafe_offset(qoff).unsafe_mut_cast[True]()
+            var qnorm_ptr = qrecip_dev.unsafe_ptr().unsafe_offset(q0).unsafe_mut_cast[True]()
 
-            # Dispatch comptime qsub variant.
             if qsub == 2:
-                ctx.enqueue_function[tc_apple_fused_knn_kernel[2]](
-                    q_ptr.unsafe_mut_cast[True](),
-                    emb16.unsafe_ptr().unsafe_mut_cast[True](),
-                    qnorm_ptr.unsafe_mut_cast[True](),
-                    renorm_ptr,
-                    cand_dist_dev.unsafe_ptr().unsafe_mut_cast[True](),
-                    cand_id_dev.unsafe_ptr().unsafe_mut_cast[True](),
-                    Int64(n_rows),
-                    Int64(K),
-                    Int64(k),
-                    Int64(nblocks),
-                    grid_dim=nblocks,
-                    block_dim=AP_THREADS)
+                _launch_apple_stage1[2](
+                    ctx, q_ptr, emb_ptr, qnorm_ptr, renorm_ptr, cand_dist_ptr,
+                    cand_id_ptr, n_rows, K, k, nblocks)
             elif qsub == 4:
-                ctx.enqueue_function[tc_apple_fused_knn_kernel[4]](
-                    q_ptr.unsafe_mut_cast[True](),
-                    emb16.unsafe_ptr().unsafe_mut_cast[True](),
-                    qnorm_ptr.unsafe_mut_cast[True](),
-                    renorm_ptr,
-                    cand_dist_dev.unsafe_ptr().unsafe_mut_cast[True](),
-                    cand_id_dev.unsafe_ptr().unsafe_mut_cast[True](),
-                    Int64(n_rows),
-                    Int64(K),
-                    Int64(k),
-                    Int64(nblocks),
-                    grid_dim=nblocks,
-                    block_dim=AP_THREADS)
+                _launch_apple_stage1[4](
+                    ctx, q_ptr, emb_ptr, qnorm_ptr, renorm_ptr, cand_dist_ptr,
+                    cand_id_ptr, n_rows, K, k, nblocks)
             else:
-                ctx.enqueue_function[tc_apple_fused_knn_kernel[16]](
-                    q_ptr.unsafe_mut_cast[True](),
-                    emb16.unsafe_ptr().unsafe_mut_cast[True](),
-                    qnorm_ptr.unsafe_mut_cast[True](),
-                    renorm_ptr,
-                    cand_dist_dev.unsafe_ptr().unsafe_mut_cast[True](),
-                    cand_id_dev.unsafe_ptr().unsafe_mut_cast[True](),
-                    Int64(n_rows),
-                    Int64(K),
-                    Int64(k),
-                    Int64(nblocks),
-                    grid_dim=nblocks,
-                    block_dim=AP_THREADS)
+                _launch_apple_stage1[16](
+                    ctx, q_ptr, emb_ptr, qnorm_ptr, renorm_ptr, cand_dist_ptr,
+                    cand_id_ptr, n_rows, K, k, nblocks)
             ctx.enqueue_function[tc_apple_merge_kernel](
-                cand_dist_dev.unsafe_ptr().unsafe_mut_cast[True](),
-                cand_id_dev.unsafe_ptr().unsafe_mut_cast[True](),
+                cand_dist_ptr,
+                cand_id_ptr,
                 merged_dist_dev.unsafe_ptr().unsafe_mut_cast[True](),
                 merged_id_dev.unsafe_ptr().unsafe_mut_cast[True](),
                 Int64(mm),
@@ -686,11 +643,12 @@ def run_tc_knn_apple_batch(
             ctx.enqueue_copy(merged_id_h, merged_id_dev)
             ctx.synchronize()
 
-            for lq in range(qcount):
-                var m = q0 + lq
-                for j in range(k):
-                    out_ids[unsafe_offset=m * k + j] = merged_id_h[unsafe_offset=lq * k + j]
-                    out_dists[unsafe_offset=m * k + j] = merged_dist_h[unsafe_offset=lq * k + j]
+            # Rows 0..qcount of the merged tile are one contiguous k-wide block.
+            var nmerge = qcount * k
+            unsafe_memcpy(dest=out_ids.unsafe_offset(q0 * k), src=merged_id_h,
+                          count=nmerge)
+            unsafe_memcpy(dest=out_dists.unsafe_offset(q0 * k),
+                          src=merged_dist_h, count=nmerge)
             q0 += mm
 
         deinit(qh16_mem^)

@@ -412,7 +412,8 @@ struct Result(Movable):
     def chunks(var self) -> ChunkIter:
         """Iterate over the remaining chunks (consumes the result).
 
-        A DuckDB error while reading is raised out of the `for` loop.
+        Stops on a DuckDB reading error and stores it on the iterator; call
+        `check()` after the loop (or use `try_chunks()`) to surface errors.
         """
         return ChunkIter(self^)
 
@@ -465,43 +466,51 @@ struct Result(Movable):
         print(self^.render(max_rows, max_width, max_col_width), end="")
 
 
-struct ChunkIter(Copyable):
-    """Iterates over the chunks of a `Result`; `for` loops raise DuckDB errors.
+struct ChunkIter(Copyable, Iterable, Iterator):
+    """Iterates over the chunks of a `Result` (a standard `Iterator`).
 
-    A streaming result can fail while it is read (a runtime error such as a
-    division by zero). Mojo's `Iterator` protocol only lets `__next__` raise
-    `StopIteration`, which a `for` loop swallows. This type uses the other
-    protocol the compiler accepts: `__has_next__()` fetches the next chunk and
-    raises `DuckDBError` on failure, which propagates out of the loop, and a
-    non-raising `__next__()` hands the chunk out.
-
-    That protocol is no longer part of the documented `Iterator` trait (Mojo
-    0.26.1), so this type does not conform to `Iterator` and does not work
-    with adapters such as `enumerate`; use `Result.try_chunks()` for those.
-    `test_chunks_for_loop_raises` pins the behavior.
+    Mojo's `Iterator` protocol only lets `__next__` raise `StopIteration`, so a
+    streaming `DuckDBError` ends iteration and is stored on the iterator. Call
+    `check()` (or inspect `error()`) after the loop, or use `Result.try_chunks()`
+    to receive errors inline as `ChunkResult` elements.
     """
+
+    comptime Element = Chunk
+    comptime IteratorType[o: Origin] = Self
 
     # Shared, because a `for` loop takes the iterable by reference and needs
     # an iterator value from it.
     var _result: ArcPointer[Result]
-    var _next: ArcPointer[Optional[Chunk]]
+    var _error: ArcPointer[Optional[DuckDBError]]
 
     def __init__(out self, var result: Result):
         self._result = ArcPointer(result^)
-        self._next = ArcPointer(Optional[Chunk]())
+        self._error = ArcPointer(Optional[DuckDBError]())
 
     def __iter__(ref self) -> Self:
         return self.copy()
 
-    def __has_next__(mut self) raises DuckDBError -> Bool:
-        var chunk = self._result[].fetch_chunk()
+    def __next__(mut self) raises StopIteration -> Chunk:
+        if self._error[]:
+            raise StopIteration()
+        var chunk: Optional[Chunk]
+        try:
+            chunk = self._result[].fetch_chunk()
+        except e:
+            self._error[] = e^
+            raise StopIteration()
         if not chunk:
-            return False
-        self._next[] = chunk^
-        return True
+            raise StopIteration()
+        return chunk.take()
 
-    def __next__(mut self) -> Chunk:
-        return self._next[].take()
+    def error(self) -> Optional[DuckDBError]:
+        """The error that ended iteration, if any."""
+        return self._error[].copy()
+
+    def check(self) raises DuckDBError:
+        """Raise the error that ended iteration, if any."""
+        if self._error[]:
+            raise self._error[].value().copy()
 
 
 struct ChunkResult(Movable):

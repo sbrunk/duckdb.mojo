@@ -996,9 +996,9 @@ def _release_array(p: Pointer[ArrowArray, MutUntrackedOrigin]) abi("C"):
         dict.unsafe_free()
     var bufs = a.buffers
     for i in range(Int(a.n_buffers)):
-        var buf = _mutp(bufs[unsafe_offset=i])
-        if Int(buf) != 0:
-            buf.unsafe_free()
+        var raw = bufs[unsafe_offset=i]
+        if Int(raw) != 0:
+            _mutp(raw).unsafe_free()
     if Int(a.buffers) != 0:
         a.buffers.unsafe_free()
     Pointer(to=a.release).unsafe_bitcast[Int64]()[unsafe_offset=0] = 0

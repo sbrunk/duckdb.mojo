@@ -266,8 +266,8 @@ def _strip(s: String) -> String:
 
 
 def _parse_order(sql: String) raises -> List[String]:
-    var start = sql.find(String("SELECT ")) + 7
-    var stop = sql.find(String(" FROM "))
+    var start = sql.find(String("SELECT ")).value() + 7
+    var stop = sql.find(String(" FROM ")).value()
     var bytes = sql.as_bytes()
     var cols: List[String] = []
     var cur = String("")
@@ -284,7 +284,7 @@ def _parse_order(sql: String) raises -> List[String]:
 
 
 def _table_of(sql: String) raises -> String:
-    var start = sql.find(String(" FROM ")) + 6
+    var start = sql.find(String(" FROM ")).value() + 6
     var bytes = sql.as_bytes()
     var t = String("")
     for i in range(start, sql.byte_length()):

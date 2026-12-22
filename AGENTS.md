@@ -123,8 +123,7 @@ pixi run bench-knn            # Mojo vector-search harness: stock/cpu-simd/vss-H
 - Nested types go through emberserde in `duckdb/serde.mojo`: `_Cursor` and
   `_Writer` check `is_mapped[T]()` first and handle scalars in their storage
   layout, everything else goes to emberserde. A struct read from DuckDB must be
-  `Defaultable` when it has non-trivial fields. emberserde is a git dependency
-  (tag `0.2.0`).
+  `Defaultable` when it has non-trivial fields.
 - Every V2 aggregate needs bind data that tells it apart (`_identity_bind`):
   DuckDB merges aggregate calls whose C++ callbacks match, and all C API
   aggregates share them.

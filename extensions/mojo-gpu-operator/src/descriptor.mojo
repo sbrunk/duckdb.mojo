@@ -15,9 +15,7 @@ Exercised directly by `bench/raw_plan_roundtrip_test.mojo` and the Stage-2
 shuttle test `bench/q6_shuttle_test.mojo`.
 """
 
-from std.sys.info import (
-    default_accelerator,
-)
+from max.gpu.host.info import default_accelerator
 from std.os import getenv
 from raw_plan_tags import (
     RP_MAGIC,

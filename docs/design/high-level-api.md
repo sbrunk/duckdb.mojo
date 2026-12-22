@@ -258,8 +258,7 @@ cast and produces DuckDB's error on failure.
 
 Structs and nested containers are serialized with
 [emberserde](https://github.com/bgreni/EmberSerde), a Mojo serialization
-framework in the style of Rust's serde. It is a git dependency pinned to
-the `0.2.0` tag, built for Mojo 1.2.
+framework in the style of Rust's serde, pinned as `emberserde ==0.2.1`.
 
 **How emberserde works.** A type that wants to be serialized is described
 by a sequence of events rather than by bytes: "struct begins", "field
@@ -761,10 +760,6 @@ than by a DuckDB call per value. The relevant benchmarks are
 The single list of open work. Update it when something is done or found.
 
 **Before the release**
-- **Packaging:** emberserde 0.2.0 must be released on modular-community
-  (only 0.1.0, for Mojo 1.1, is there). A conda build cannot fetch a git
-  dependency, so the recipes and the CI `conda-recipe` job fail until then.
-  Every compiler bump also needs an emberserde rebuild in the chain before ours works again.
 - **Upstream reports:** (1) DuckDB merges different C API aggregates with
   the same signature over the same arguments, because they share C++
   callbacks (see "Aggregate functions"); the `_identity_bind` workaround

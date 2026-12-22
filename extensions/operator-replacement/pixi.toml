@@ -11,7 +11,7 @@ duckdb-from-source = { path = "../../duckdb-from-source" }
 
 # Testing dependencies
 [dependencies] 
-mojo = "==1.2.0"
+mojo = "==1.3.0"
 
 [tasks]
 test = "./test_operator_replacement"
