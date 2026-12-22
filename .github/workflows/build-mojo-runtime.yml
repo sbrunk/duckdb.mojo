@@ -1,0 +1,122 @@
+name: Build Mojo Static Runtime
+
+on:
+  workflow_dispatch:
+    inputs:
+      modular_ref:
+        description: "modular/modular git ref or tag (e.g. mojo/v1.3.0 or main)"
+        required: true
+        default: "main"
+      release_tag:
+        description: "GitHub Release tag for the runtime archive (e.g. mojo-runtime-1.3.0)"
+        required: true
+        default: "mojo-runtime-1.3.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-runtime:
+    name: Build libmojo_gpu_rt.a (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux_amd64
+            os: ubuntu-22.04
+          - platform: osx_arm64
+            os: macos-latest
+
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Free disk space (Linux)
+        if: runner.os == 'Linux'
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: true
+
+      - name: Install zstd (macOS)
+        if: runner.os == 'macOS'
+        run: brew install zstd
+
+      - name: Clone modular/modular and build libmojo_gpu_rt.a
+        env:
+          MODULAR_REF: ${{ inputs.modular_ref }}
+          PLATFORM: ${{ matrix.platform }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch "$MODULAR_REF" https://github.com/modular/modular.git /tmp/modular \
+            || (git clone --depth 1 https://github.com/modular/modular.git /tmp/modular && git -C /tmp/modular fetch --depth 1 origin "$MODULAR_REF" && git -C /tmp/modular checkout FETCH_HEAD)
+
+          mkdir -p /tmp/modular/_duckdb_static_rt
+          cat > /tmp/modular/_duckdb_static_rt/BUILD.bazel << 'EOF'
+          load("@rules_cc//cc:cc_static_library.bzl", "cc_static_library")
+
+          cc_static_library(
+              name = "mojo_gpu_rt",
+              deps = [
+                  "//Support:Globals.static",
+                  "//AsyncRT:RuntimeGlobals.static",
+                  "//Mojo:CompilerRT.static",
+                  "//MLRT:Driver/DeviceContext.static",
+                  "//MLRT:Driver/AsyncRTMojoBindings",
+              ],
+          )
+          EOF
+
+          cd /tmp/modular
+          ./bazelw build \
+            --config=public-cache-readonly \
+            --compilation_mode=opt \
+            --check_visibility=false \
+            //_duckdb_static_rt:mojo_gpu_rt
+
+          mkdir -p /tmp/out
+          cp bazel-bin/_duckdb_static_rt/libmojo_gpu_rt.a /tmp/out/libmojo_gpu_rt.a
+          tar -C /tmp/out -cf - libmojo_gpu_rt.a | zstd -19 -o "/tmp/libmojo_gpu_rt-${RELEASE_TAG}-${PLATFORM}.tar.zst"
+          ls -lh "/tmp/libmojo_gpu_rt-${RELEASE_TAG}-${PLATFORM}.tar.zst"
+
+      - name: Upload runtime artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: libmojo_gpu_rt-${{ matrix.platform }}
+          path: /tmp/libmojo_gpu_rt-${{ inputs.release_tag }}-${{ matrix.platform }}.tar.zst
+
+  publish-release:
+    name: Publish Runtime Release
+    needs: build-runtime
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          MODULAR_REF: ${{ inputs.modular_ref }}
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" artifacts/*.tar.zst --clobber
+          else
+            gh release create "$RELEASE_TAG" artifacts/*.tar.zst \
+              --title "$RELEASE_TAG" \
+              --notes "Prebuilt static Mojo CPU+GPU runtime archive from modular/modular ($MODULAR_REF)." \
+              --prerelease
+          fi
