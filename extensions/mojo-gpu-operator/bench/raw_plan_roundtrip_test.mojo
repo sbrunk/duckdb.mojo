@@ -45,7 +45,7 @@ from raw_plan_tags import (
     IDX_NONE,
 )
 from std.memory.alloc import unsafe_alloc
-from std.sys.info import default_accelerator
+from max.gpu.host.info import default_accelerator
 from std.testing import assert_equal, assert_true
 
 

@@ -5,7 +5,7 @@ either, update every file the checklist names; CI fails if they disagree.
 
 ## Mojo
 
-The Mojo compiler version is pinned in `pixi.toml` (currently `1.2.0` from the
+The Mojo compiler version is pinned in `pixi.toml` (currently `1.3.0` from the
 `https://conda.modular.com/max/` stable channel, set in
 `package.host-dependencies`, `package.build-dependencies`, the `[dependencies]`
 `mojo`, and the `operator-replacement` feature's `mojo`) and also in
@@ -20,7 +20,8 @@ The Mojo compiler version is pinned in `pixi.toml` (currently `1.2.0` from the
 2. Update the version pin in `pixi.toml` (both `host-dependencies` and
    `build-dependencies`). When moving between stable and nightly also update
    the channel in `[workspace] channels` (stable = `.../max/`, nightly =
-   `.../max-nightly/`).
+   `.../max-nightly/`). `emberserde` is built per compiler version, so check
+   that a build for the new Mojo exists (`0.2.1` matches `1.3.0`).
 3. Update the same pin in both `conda.recipe/recipe*.yaml` (all three of
    `build`/`host`/`run`). Otherwise `pixi build` and the published conda
    package will disagree. The CI `conda-recipe` job's

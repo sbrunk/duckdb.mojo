@@ -12,13 +12,8 @@ Run: pixi run mojo run extensions/mojo-gpu-operator/bench/platform_probe.mojo
 from max.gpu import WARP_SIZE, thread_idx, block_idx
 from max.gpu.host import DeviceContext
 from std.sys import has_accelerator
-from std.sys.info import (
-    is_gpu,
-    is_nvidia_gpu,
-    is_amd_gpu,
-    is_apple_gpu,
-    default_accelerator,
-)
+from std.sys.info import is_gpu, is_nvidia_gpu, is_amd_gpu, is_apple_gpu
+from max.gpu.host.info import default_accelerator
 
 
 # In-kernel target dispatch: is_* reflects the GPU we are compiled for.

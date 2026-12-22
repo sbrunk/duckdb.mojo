@@ -153,8 +153,8 @@ def build_q6_tape(
 # Parse the comma-separated projection between "SELECT " and " FROM ".
 def _projection_cols(sql: String) raises -> List[String]:
     var sb = sql.as_bytes()
-    var start = sql.find(String("SELECT ")) + 7
-    var stop = sql.find(String(" FROM "))
+    var start = sql.find(String("SELECT ")).value() + 7
+    var stop = sql.find(String(" FROM ")).value()
     var cols: List[String] = []
     var cur = String("")
     for i in range(start, stop):

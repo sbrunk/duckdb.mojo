@@ -2541,7 +2541,7 @@ def segreduce_run_hash_f64(
 #                      placeholder for dims_host / dim_offsets_host in that case.
 # ---------------------------------------------------------------------------
 def run_segreduce(
-    ctx: DeviceContext,
+    ctx: DeviceContext[],
     mode: Int64,
     n_rows: Int,
     cols_host: Pointer[Scalar[DType.int64], MutUntrackedOrigin],

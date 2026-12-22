@@ -13,7 +13,8 @@ Both of these build a conda package of the bindings. Keep their pins in sync
   Their CI runs `rattler-build` on it. `mojo-compiler` is pinned exactly in
   `run`: a precompiled `.mojoc` only loads under the compiler that built it,
   and `pin_compatible` would accept a newer one. `libduckdb` is a `run`
-  dependency because the bindings `dlopen` it.
+  dependency because the bindings `dlopen` it. `emberserde` is a `host` and
+  `run` dependency: the build precompiles against it and user code links it.
 
 Check a release locally with `conda.recipe/recipe.local.yaml`. It builds from
 the working tree instead of a pushed git SHA:

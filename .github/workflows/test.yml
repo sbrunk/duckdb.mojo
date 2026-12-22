@@ -140,34 +140,6 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      # emberserde 0.2.0 is not on a channel yet. Build it from the 0.2.0 tag
-      # (the commit pixi.lock pins) and pass it to rattler-build as a local
-      # channel.
-      - name: Setup pixi
-        uses: prefix-dev/setup-pixi@v0.9.6
-        with:
-          pixi-version: v0.84.1
-          cache: false
-          run-install: false
-
-      - name: Build emberserde from git
-        run: |
-          source $HOME/.bash_profile
-          git clone --depth 1 --no-checkout --branch main \
-            https://github.com/bgreni/EmberSerde.git "$RUNNER_TEMP/emberserde"
-          git -C "$RUNNER_TEMP/emberserde" checkout \
-            065afa7ddf94a6d64814a57f44ed9d4b1ffbe549
-          # pixi writes artifacts flat, rattler-build reads packages only from
-          # <channel>/<platform>/, so build into that subdir.
-          (cd "$RUNNER_TEMP/emberserde" && pixi build \
-            -o "$RUNNER_TEMP/emberserde-channel/${{ matrix.target }}")
-
-      # pixi writes no repodata and rattler-build needs one: index the channel.
-      - name: Index emberserde channel
-        run: |
-          source $HOME/.bash_profile
-          pixi exec -s rattler-index -- rattler-index fs "$RUNNER_TEMP/emberserde-channel"
-
       - name: Build and test conda recipe
         uses: prefix-dev/rattler-build-action@v0.2.38
         with:
@@ -175,11 +147,8 @@ jobs:
           # The action default v0.65.0 panics on local channels. 0.80.0 does
           # not.
           rattler-build-version: v0.80.0
-          # Channels to resolve from. emberserde comes from the local channel
-          # built above until it is published.
           build-args: >-
-            -c ${{ runner.temp }}/emberserde-channel
             -c conda-forge
-            -c https://conda.modular.com/max-nightly
+            -c https://conda.modular.com/max
             -c https://repo.prefix.dev/modular-community
           upload-artifact: false

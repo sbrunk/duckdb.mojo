@@ -1,5 +1,5 @@
 context:
-  version: "0.1.0"
+  version: "0.2.0"
 
 package:
   name: duckdb-mojo
@@ -16,26 +16,25 @@ build:
   script:
     # The Mojo compiler only searches MODULAR_MOJO_MAX_IMPORT_PATH. pixi sets
     # it on activation, a conda build does not, so the build script sets it to
-    # the host prefix, where emberserde.mojoc is installed.
+    # the host prefix, where emberserde.mojoc and the stdlib live.
     - MODULAR_MOJO_MAX_IMPORT_PATH="${{ PREFIX }}/lib/mojo" mojo precompile duckdb -o ${{ PREFIX }}/lib/mojo/duckdb.mojoc
 
 requirements:
   build:
-    - mojo-compiler ==1.3.0rc1
+    - mojo-compiler ==1.3.0
   host:
-    - mojo-compiler ==1.3.0rc1
-    - emberserde ==0.2.0
+    - mojo-compiler ==1.3.0
+    # The build precompiles duckdb against the emberserde package.
+    - emberserde ==0.2.1
   run:
     # Exact pin, not pin_compatible: a precompiled .mojoc only loads under the
     # exact compiler it was built with. pin_compatible would allow a newer
     # release at install time, which fails with a version-mismatch error.
-    - mojo-compiler ==1.3.0rc1
+    - mojo-compiler ==1.3.0
     # Exact pin: every function of DuckDB's V2 C API is still unstable.
     - libduckdb ==2.0.1
-    # User code compiles the generic type mapping against emberserde. 0.2.0 is
-    # not on a channel yet, so the conda-recipe CI job builds it from git and
-    # passes it as a local channel.
-    - emberserde ==0.2.0
+    # duckdb.mojoc links emberserde.mojoc, so user code needs it too.
+    - emberserde ==0.2.1
 
 tests:
   - script:
