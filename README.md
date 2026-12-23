@@ -29,38 +29,8 @@ Requirements:
 
 ## Quick start
 
-To try duckdb.mojo from source, [install Pixi](https://pixi.sh/latest/installation/), then run:
-
-```shell
-git clone https://github.com/sbrunk/duckdb.mojo
-cd duckdb.mojo
-pixi run mojo run examples/example.mojo
-```
-
-Minimal local example:
-
-```mojo
-import duckdb
-
-var con = duckdb.connect()
-_ = con.execute("CREATE TABLE t AS SELECT * FROM range(5) r(i)")
-con.execute("SELECT * FROM t").show()
-```
-
-[`examples/example.mojo`](examples/example.mojo) shows HTTP input and result
-decoding. More examples are in [`examples/`](examples/).
-
-## Installation
-
-### From source
-
-Follow [Quick start](#quick-start) for Pixi setup and source commands.
-
-### Package installation
-
-To install `duckdb-mojo` from the
-[modular-community](https://prefix.dev/channels/modular-community) channel, add the
-channels to your project's `pixi.toml`:
+[Install Pixi](https://pixi.sh/latest/installation/) if needed, then add the
+Modular community channel to your project's `pixi.toml`:
 
 ```toml title="pixi.toml"
 [workspace]
@@ -71,9 +41,46 @@ channels = [
 ]
 ```
 
+Install duckdb.mojo:
+
 ```shell
 pixi add duckdb-mojo
 ```
+
+Save this example as `example.mojo`:
+
+```mojo
+import duckdb
+
+var con = duckdb.connect()
+_ = con.execute("CREATE TABLE t AS SELECT * FROM range(5) r(i)")
+con.execute("SELECT * FROM t").show()
+```
+
+Run it:
+
+```shell
+pixi run mojo run example.mojo
+```
+
+[`examples/example.mojo`](examples/example.mojo) shows HTTP input and result
+decoding. More examples are in [`examples/`](examples/).
+
+## Installation
+
+### From source
+
+Clone the repository and run an example:
+
+```shell
+git clone https://github.com/sbrunk/duckdb.mojo
+cd duckdb.mojo
+pixi run mojo run examples/example.mojo
+```
+
+### Package installation
+
+See [Quick start](#quick-start) for Pixi package installation.
 
 `libduckdb` is installed as a package dependency.
 
