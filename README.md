@@ -7,20 +7,20 @@
 [![Run tests](https://github.com/sbrunk/duckdb.mojo/actions/workflows/test.yml/badge.svg)](https://github.com/sbrunk/duckdb.mojo/actions/workflows/test.yml)
 [![CodeQL](https://github.com/sbrunk/duckdb.mojo/actions/workflows/codeql.yml/badge.svg)](https://github.com/sbrunk/duckdb.mojo/actions/workflows/codeql.yml)
 
-[Mojo](https://mojolang.org/) bindings for [DuckDB](https://duckdb.org/).
+Query [DuckDB](https://duckdb.org/) from [Mojo](https://mojolang.org/), with optional GPU acceleration.
 
-You can use duckdb.mojo to:
+Use duckdb.mojo to:
 
 1. Query DuckDB from Mojo, decode results into Mojo types, and register
    scalar, aggregate and table functions written in Mojo.
 2. Write DuckDB extensions in Mojo that load with `LOAD`.
-3. Speed up DuckDB with Mojo kernels (experimental): SIMD versions of
-   built-in functions, and GPU execution of aggregations and vector search,
-   without changing the SQL.
+3. Accelerate queries with Mojo kernels, including SIMD functions and GPU
+   execution without CUDA.
 
-Requirements: Mojo 1.3.0 and DuckDB 2.0.1, on Linux (x86_64, aarch64) and macOS
-(Apple silicon). Writing extensions and the acceleration extensions are
-experimental.
+Requirements:
+- Mojo 1.3.0
+- DuckDB 2.0.1
+- Linux (x86_64, aarch64) or macOS (Apple silicon)
 
 <div align="center">
   <a href="https://www.youtube.com/watch?v=6huytcgQgk8&t=788"><img src="https://img.youtube.com/vi/6huytcgQgk8/0.jpg" alt="10 minute duckdb.mojo presentation at the MAX & Mojo community meeting"></a>
@@ -29,8 +29,7 @@ experimental.
 
 ## Quick start
 
-duckdb.mojo is not published as a package yet (see [Installation](#installation)).
-To try it from source, [install Pixi](https://pixi.sh/latest/installation/), then:
+To try duckdb.mojo from source, [install Pixi](https://pixi.sh/latest/installation/), then run:
 
 ```shell
 git clone https://github.com/sbrunk/duckdb.mojo
@@ -38,86 +37,104 @@ cd duckdb.mojo
 pixi run mojo run examples/example.mojo
 ```
 
-[`examples/example.mojo`](examples/example.mojo) loads a CSV file over HTTP and
-queries it:
+Minimal local example:
 
 ```mojo
 import duckdb
 
-
-# Rows map to struct fields by column name.
-@fieldwise_init
-struct StationCount(Copyable, Defaultable, Movable, Writable):
-    var station: String
-    var num_services: Int64
-
-    def __init__(out self):
-        self.station = ""
-        self.num_services = 0
-
-
-def main() raises:
-    var con = duckdb.connect()
-    # httpfs reads files over HTTP. Installed explicitly: autoinstall fails
-    # with the conda-forge libduckdb 2.0.1 build.
-    _ = con.execute("""
-    INSTALL httpfs;
-    LOAD httpfs;
-
-    CREATE TABLE train_services AS
-    FROM 'https://blobs.duckdb.org/nl-railway/services-2025-03.csv.gz';
-    """)
-
-    var query = """
-    -- Get the top-3 busiest train stations
-    SELECT "Stop:Station name" AS station, count(*) AS num_services
-    FROM train_services
-    GROUP BY ALL
-    ORDER BY num_services DESC
-    LIMIT 3;
-    """
-
-    # Print the result as a table
-    con.execute(query).show()
-
-    # Read all rows, then access cells by column and row
-    var result = con.execute(query).fetchall()
-    for row in result.rows():
-        print(row.get[String](0), " ", row.get[Int64](1))
-
-    # Stream chunks and read columns
-    for chunk in con.execute(query).chunks():
-        var names = chunk.column[String](0)
-        for i in range(len(chunk)):
-            print(names.get(i).value())
-
-    # Rows as tuples
-    for t in con.execute(query).get[Tuple[String, Int64]]():
-        print(t[0], ": ", t[1])
-
-    # Rows as structs
-    for s in con.execute(query).get[StationCount]():
-        print(s)
+var con = duckdb.connect()
+_ = con.execute("CREATE TABLE t AS SELECT * FROM range(5) r(i)")
+con.execute("SELECT * FROM t").show()
 ```
 
-More examples are in [`examples/`](examples/).
+[`examples/example.mojo`](examples/example.mojo) shows HTTP input and result
+decoding. More examples are in [`examples/`](examples/).
+
+## Installation
+
+### From source
+
+Follow [Quick start](#quick-start) for Pixi setup and source commands.
+
+### Package installation
+
+To install `duckdb-mojo` from the
+[modular-community](https://prefix.dev/channels/modular-community) channel, add the
+channels to your project's `pixi.toml`:
+
+```toml title="pixi.toml"
+[workspace]
+channels = [
+  "https://conda.modular.com/max",
+  "https://repo.prefix.dev/modular-community",
+  "conda-forge",
+]
+```
+
+```shell
+pixi add duckdb-mojo
+```
+
+`libduckdb` is installed as a package dependency.
+
+The package has no GPU code and does not depend on MAX. To write GPU code
+alongside it, such as [`examples/gpu_knn.mojo`](examples/gpu_knn.mojo), also
+run `pixi add max-core`. The matching version is selected automatically,
+because both packages pin the same Mojo compiler. Note that MAX has different
+license terms than Mojo: Mojo is licensed under Apache 2.0 with LLVM
+exceptions, while most of MAX is under the
+[Modular MAX Community License](https://www.modular.com/legal/community).
 
 ## Client API
 
-The bindings are built on DuckDB's V2 C API. One type mapping is used in both
-directions: for results, parameters, values, the appender and function
-signatures. It covers Mojo scalars, `String`, `Optional` (NULL), `List`,
-`Dict`, `Tuple`, `Variant`, structs and the value types `Date`, `Time`,
-`Timestamp`, `Interval`, `Decimal`, `UUID` and `Bit`, including nested
-`LIST`, `ARRAY`, `STRUCT`, `MAP` and `UNION` columns. Structs map to columns
-and `STRUCT` fields by name (case-insensitive), tuples by position. A struct
-read from DuckDB must be `Defaultable` when it has fields such as `String` or
-`List`.
+The bindings are built on DuckDB's V2 C API. Results, parameters, values, the
+appender, and function signatures use the same type mapping.
 
-`execute` returns a streaming `Result`. Read it with `get[T]()` (all rows),
-`fetchone[T]()`, `fetchmany[T](n)`, `chunks()`, `fetchall()` (all chunks in
-memory) or `show()`. Errors are `DuckDBError`s with a `code` (`ErrorCode`)
-and a message.
+Supported types include Mojo scalars, `String`, `Optional` (NULL), `List`,
+`Dict`, `Tuple`, `Variant`, structs, and the value types `Date`, `Time`,
+`Timestamp`, `Interval`, `Decimal`, `UUID` and `Bit`. Nested `LIST`, `ARRAY`,
+`STRUCT`, `MAP` and `UNION` columns are supported.
+
+Structs map to columns and `STRUCT` fields by name, case-insensitively. Tuples
+map by position. A struct read from DuckDB must be `Defaultable` when it has
+fields such as `String` or `List`.
+
+### Queries and results
+
+`execute` returns a streaming `Result`:
+
+- `get[T]()` reads all rows.
+- `fetchone[T]()` and `fetchmany[T](n)` read individual rows or batches.
+- `chunks()` streams result chunks.
+- `fetchall()` reads all chunks into memory.
+- `show()` prints the result.
+
+Errors are `DuckDBError`s with a `code` (`ErrorCode`) and a message.
+
+### Parameters and prepared statements
+
+Bind parameters by position (`?`, `$1`) or by name (`$name`). You can use any
+supported type as a parameter, including lists and structs. `None` binds NULL:
+
+```mojo
+import duckdb
+from duckdb import Params
+
+var con = duckdb.connect()
+_ = con.execute("CREATE TABLE t (id INTEGER, name VARCHAR, tags VARCHAR[])")
+
+# Positional parameters
+_ = con.execute("INSERT INTO t VALUES (?, ?, ?)", Int32(1), String("Mark"), [String("a"), String("b")])
+
+# Named parameters, from a builder or from a struct's fields
+var p = Params()
+p.set("id", Int32(1))
+var names = con.execute("SELECT name FROM t WHERE id = $id", params=p^).get[String]()
+
+# Prepare once, run many times
+var stmt = con.prepare("SELECT $1 + $2")
+var sum = stmt.execute(Int32(40), Int32(2)).get[Int32]()[0]
+```
 
 ### Relation API (lazy, composable)
 
@@ -175,46 +192,6 @@ except e:
         print("no such table:", e)
 ```
 
-### Parameters and prepared statements
-
-Bind parameters by position (`?`, `$1`) or by name (`$name`). Any mapped
-type works as a parameter, including lists and structs; `None` binds NULL:
-
-```mojo
-import duckdb
-from duckdb import Params
-
-var con = duckdb.connect()
-_ = con.execute("CREATE TABLE t (id INTEGER, name VARCHAR, tags VARCHAR[])")
-
-# Positional parameters
-_ = con.execute("INSERT INTO t VALUES (?, ?, ?)", Int32(1), String("Mark"), [String("a"), String("b")])
-
-# Named parameters, from a builder or from a struct's fields
-var p = Params()
-p.set("id", Int32(1))
-var names = con.execute("SELECT name FROM t WHERE id = $id", params=p^).get[String]()
-
-# Prepare once, run many times
-var stmt = con.prepare("SELECT $1 + $2")
-var sum = stmt.execute(Int32(40), Int32(2)).get[Int32]()[0]
-```
-
-### Module-level API
-
-A Python-style top-level API runs on a process-wide in-memory connection,
-created on first use:
-
-```mojo
-import duckdb
-
-_ = duckdb.execute("CREATE TABLE t AS SELECT * FROM range(5) r(i)")
-duckdb.sql("SELECT * FROM t").show()
-var csv = duckdb.read_csv("data.csv").fetchall()
-
-var con = duckdb.connect("my.db", read_only=True)   # a separate database
-```
-
 ### Appender
 
 The Appender loads rows faster than `INSERT` statements. Rows can be structs
@@ -232,13 +209,31 @@ It flushes every 204,800 rows and on `close()`. `on_conflict=` turns the
 inserts into `INSERT OR IGNORE` / `OR REPLACE`, and `append_default` uses a
 column's default value.
 
-### More
+### Module-level API
 
-`Connection` also gives access to settings (`con.settings()`), the file
-system (`con.file_system()`), profiling (`con.enable_profiling()`,
-`con.query_metrics()`), logging, Arrow import and export
-(`con.execute_arrow`, `ArrowResult.fetch_batch()`, `con.arrow_scan`) and
-non-blocking execution (`result.step()`).
+The top-level API uses a shared in-memory connection, created on first use:
+
+```mojo
+import duckdb
+
+_ = duckdb.execute("CREATE TABLE t AS SELECT * FROM range(5) r(i)")
+duckdb.sql("SELECT * FROM t").show()
+var csv = duckdb.read_csv("data.csv").fetchall()
+
+var con = duckdb.connect("my.db", read_only=True)   # a separate database
+```
+
+### Additional connection APIs
+
+`Connection` also provides:
+
+- Settings: `con.settings()`
+- File system access: `con.file_system()`
+- Profiling and metrics: `con.enable_profiling()`, `con.query_metrics()`
+- Logging
+- Arrow import and export: `con.execute_arrow`, `ArrowResult.fetch_batch()`,
+  `con.arrow_scan`
+- Non-blocking execution: `result.step()`
 
 ## User-defined functions
 
@@ -326,9 +321,9 @@ con.register(AggregateFunction.from_state["my_avg", Avg.update]())
 
 A table function is a struct: `bind` reads the arguments and declares the
 output columns, `init` creates the state of one scan, and `scan` fills an
-output chunk and returns its row count (0 ends the scan). Columns the query
-doesn't use are skipped (`out.wants(col)`), scans can run in parallel, and
-filters can be pushed down. See
+output chunk and returns its row count (0 ends the scan). Unused columns are
+skipped (`out.wants(col)`). Scans can run in parallel. Filters can be pushed
+down. See
 [`examples/table_function.mojo`](examples/table_function.mojo), which
 registers `squares(n)`:
 
@@ -391,7 +386,7 @@ hooking the optimizer, have to use the C++ API instead; see
 
 ## Accelerating DuckDB
 
-There are multiple ways to run Mojo kernels inside DuckDB.
+Three ways to accelerate DuckDB:
 
 ### 1. Named SIMD functions (part of the package)
 
@@ -423,8 +418,8 @@ without changes:
 - `sum`/`avg` of `sqrt`, `exp`, `ln` and so on, rewritten into one fused pass
 - `mojo_knn(...)`, a table function for batched brute-force top-k vector search
 
-Anything it doesn't handle falls back to the stock implementation. The
-extension is a single self-contained `.so` that is built with
+Unsupported functions use DuckDB's built-in implementation. The extension is a
+single self-contained `.so` that is built with
 `pixi run overrides-build` and loaded with `LOAD`.
 
 ### 3. GPU execution
@@ -449,6 +444,23 @@ Apple silicon, with the same results:
 pixi run -e gpu mojo run examples/gpu_knn.mojo
 ```
 
+## Development
+
+```shell
+pixi run test                 # library and extension tests
+pixi run compile-check        # compile the benchmarks and examples
+pixi run overrides-test       # build and test mojo-kernel-overrides
+pixi run -e gpu gpu-op-test   # build and test mojo-gpu-operator (needs a GPU)
+```
+
+The low-level bindings in `duckdb/_libduckdb.mojo` and
+`duckdb/_libduckdb_v2.mojo` are generated from DuckDB's API spec in the
+`third_party/duckdb` submodule. Regenerate them with `pixi run generate-api`
+after updating DuckDB.
+
+`pixi build` builds a conda package of the bindings, and
+`conda.recipe/recipe.yaml` is the recipe submitted to modular-community.
+
 ## Benchmarks
 
 The [benchmark harness](benchmark/README.md) compares stock DuckDB with the
@@ -468,49 +480,3 @@ values and appending them:
 ```shell
 pixi run mojo run benchmark/math_benchmark.mojo
 ```
-
-## Installation
-
-duckdb.mojo will be published as `duckdb-mojo` on the
-[modular-community](https://prefix.dev/channels/modular-community) channel.
-Once it is, add the channels to your project's `pixi.toml` and install it:
-
-```toml title="pixi.toml"
-[workspace]
-channels = [
-  "https://conda.modular.com/max",
-  "https://repo.prefix.dev/modular-community",
-  "conda-forge",
-]
-```
-
-```shell
-pixi add duckdb-mojo
-```
-
-The `libduckdb` runtime library comes with it as a dependency.
-
-The package has no GPU code and doesn't depend on MAX. To write GPU code
-alongside it, such as [`examples/gpu_knn.mojo`](examples/gpu_knn.mojo), also
-run `pixi add max-core`. The matching version is selected automatically,
-because both packages pin the same Mojo compiler. Note that MAX has different
-license terms than Mojo: Mojo is licensed under Apache 2.0 with LLVM
-exceptions, while most of MAX is under the
-[Modular MAX Community License](https://www.modular.com/legal/community).
-
-## Development
-
-```shell
-pixi run test                 # library and extension tests
-pixi run compile-check        # compile the benchmarks and examples
-pixi run overrides-test       # build and test mojo-kernel-overrides
-pixi run -e gpu gpu-op-test   # build and test mojo-gpu-operator (needs a GPU)
-```
-
-The low-level bindings in `duckdb/_libduckdb.mojo` and
-`duckdb/_libduckdb_v2.mojo` are generated from DuckDB's API spec in the
-`third_party/duckdb` submodule. Regenerate them with
-`pixi run generate-api` after updating DuckDB.
-
-`pixi build` builds a conda package of the bindings, and
-`conda.recipe/recipe.yaml` is the recipe submitted to modular-community.
