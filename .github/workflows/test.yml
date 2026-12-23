@@ -14,23 +14,22 @@ jobs:
       run:
         shell: bash
     steps:
-      - name: Checkout repo
+      - name: Check out repo
         uses: actions/checkout@v4
         with:
           # check-generated-api regenerates the bindings from the DuckDB source,
           # which lives in the third_party/duckdb submodule (pinned, shallow).
           submodules: recursive
 
-      - name: Setup pixi
+      - name: Set up Pixi
         uses: prefix-dev/setup-pixi@v0.9.6
         with:
           pixi-version: v0.84.1
           cache: true
           environments: default
 
-      # The generator reads the DuckDB version from `git describe` in the
-      # submodule. The shallow checkout has no tags, so describe returns the
-      # commit hash. Fetch the tag the submodule is pinned to.
+      # The shallow submodule has no tags. Fetch the pinned DuckDB tag so
+      # git describe returns the version.
       - name: Fetch DuckDB release tag
         run: |
           git -C third_party/duckdb fetch --depth 1 --no-tags origin tag v2.0.1
@@ -59,7 +58,7 @@ jobs:
         shell: bash
 
     steps:
-      - name: Checkout repo
+      - name: Check out repo
         uses: actions/checkout@v4
 
       - name: Add swap space
@@ -68,16 +67,15 @@ jobs:
         with:
           swap-size-gb: 10
 
-      - name: Setup pixi
+      - name: Set up Pixi
         uses: prefix-dev/setup-pixi@v0.9.6
         with:
           pixi-version: v0.84.1
           cache: true
           environments: default
 
-      # The Mojo cache holds machine code compiled for the host CPU, and runners
-      # of the same OS have different CPUs (some without AVX-512). Key the cache
-      # on the CPU features so code is never restored onto a CPU that can't run it.
+      # Mojo caches native code. Include CPU features in the key so runners do
+      # not reuse incompatible binaries.
       - name: CPU features key
         id: cpu
         run: |
@@ -104,48 +102,28 @@ jobs:
           source $HOME/.bash_profile
           pixi run test
 
-      - name: Run example (smoke test, needs network)
+      - name: Run example (network required)
         if: always()
         run: |
           source $HOME/.bash_profile
           pixi run mojo run examples/example.mojo
 
-      - name: Compile-check benchmarks and examples to guard against API/stdlib drift
+      - name: Compile benchmarks and examples
         if: always()
         run: |
           source $HOME/.bash_profile
           pixi run compile-check
 
-  # Verify the rattler-build recipe still builds and its in-package smoke test
-  # passes. Builds recipe.local.yaml (which uses the working tree as source) so
-  # it tests this commit. recipe.yaml pins a fixed SHA and is only used for the
-  # actual modular-community publish. Keep the mojo-compiler pin in the recipe in sync
-  # with pixi.toml or this job will fail to resolve.
-  conda-recipe:
-    strategy:
-      matrix:
-        include:
-          - { target: linux-64, os: ubuntu-24.04 }
-          - { target: osx-arm64, os: macos-15 }
-      fail-fast: false
-
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
-
-    defaults:
-      run:
-        shell: bash
-
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
+      # Build the local recipe and run its package test. The local recipe uses
+      # the working tree. The publish recipe pins a fixed commit.
+      # Keep the Mojo compiler pin aligned with pixi.toml.
       - name: Build and test conda recipe
+        if: always()
         uses: prefix-dev/rattler-build-action@v0.2.38
         with:
           recipe-path: conda.recipe/recipe.local.yaml
-          # The action default v0.65.0 panics on local channels. 0.80.0 does
-          # not.
+          # The default rattler-build version fails on local channels.
+          # Use 0.80.0.
           rattler-build-version: v0.80.0
           build-args: >-
             -c conda-forge
