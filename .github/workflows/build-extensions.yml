@@ -57,7 +57,9 @@ jobs:
             os: ubuntu-22.04
             duckdb_cli_url: "https://github.com/duckdb/duckdb/releases/download/v2.0.1/duckdb-cli-linux-amd64.tar.gz"
           - platform: osx_arm64
-            os: macos-15
+            # The Mojo GPU runtime calls the Metal 4 tensor API, so the link needs
+            # the macOS 26 SDK. Keep this image in step with build-mojo-runtime.yml.
+            os: macos-26
             duckdb_cli_url: "https://github.com/duckdb/duckdb/releases/download/v2.0.1/duckdb-cli-osx-arm64.tar.gz"
 
     runs-on: ${{ matrix.os }}

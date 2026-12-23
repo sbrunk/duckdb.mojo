@@ -25,7 +25,9 @@ jobs:
           - platform: linux_amd64
             os: ubuntu-22.04
           - platform: osx_arm64
-            os: macos-15
+            # The runtime archive links the Metal 4 tensor API. Extensions must be
+            # linked on an image with the same SDK.
+            os: macos-26
 
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
