@@ -4,6 +4,7 @@ name: Build DuckDB Extensions
 # Signing and Pages deployment live in publish-extensions.yml.
 on:
   push:
+    branches: ["**"]
     tags: ["ext-*"]
     paths:
       - "duckdb/**"
