@@ -176,13 +176,13 @@ CALLBACK_TYPES: dict[str, str] = {
     "duckdb_aggregate_update_t": 'def(duckdb_function_info, duckdb_data_chunk, Pointer[duckdb_aggregate_state, MutUntrackedOrigin]) thin abi("C") -> NoneType',
     "duckdb_aggregate_combine_t": 'def(duckdb_function_info, Pointer[duckdb_aggregate_state, MutUntrackedOrigin], Pointer[duckdb_aggregate_state, MutUntrackedOrigin], idx_t) thin abi("C") -> NoneType',
     "duckdb_aggregate_finalize_t": 'def(duckdb_function_info, Pointer[duckdb_aggregate_state, MutUntrackedOrigin], duckdb_vector, idx_t, idx_t) thin abi("C") -> NoneType',
-    "duckdb_replacement_callback_t": 'def(duckdb_replacement_scan_info, Pointer[c_char, ImmutAnyOrigin], Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType',
+    "duckdb_replacement_callback_t": 'def(duckdb_replacement_scan_info, Pointer[c_char, ImmAnyOrigin], Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType',
     "duckdb_cast_function_t": 'def(duckdb_function_info, idx_t, duckdb_vector, duckdb_vector) thin abi("C") -> Bool',
     "duckdb_copy_function_bind_t": 'def(duckdb_copy_function_bind_info) thin abi("C") -> NoneType',
     "duckdb_copy_function_global_init_t": 'def(duckdb_copy_function_global_init_info) thin abi("C") -> NoneType',
     "duckdb_copy_function_sink_t": 'def(duckdb_copy_function_sink_info, duckdb_data_chunk) thin abi("C") -> NoneType',
     "duckdb_copy_function_finalize_t": 'def(duckdb_copy_function_finalize_info) thin abi("C") -> NoneType',
-    "duckdb_logger_write_log_entry_t": 'def(Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_timestamp, MutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType',
+    "duckdb_logger_write_log_entry_t": 'def(Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_timestamp, MutAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType',
 }
 
 # Scalar / small struct C-types whose Mojo equivalents differ.
@@ -274,7 +274,7 @@ def _strip(s: str) -> str:
 # wrapper is generic over.
 ERASED_ORIGINS = {
     "MutAnyOrigin": "MutOrigin",
-    "ImmutAnyOrigin": "ImmOrigin",
+    "ImmAnyOrigin": "ImmOrigin",
 }
 
 
@@ -336,18 +336,18 @@ def c_type_to_mojo(c_type: str, *, is_return: bool = False) -> str:
     # ---- const pointer patterns -------------------------------------------
     # const char *
     if t == "const char *":
-        return "Pointer[c_char, ImmutAnyOrigin]"
+        return "Pointer[c_char, ImmAnyOrigin]"
     # const char **
     if t == "const char **":
-        return "Pointer[Pointer[c_char, ImmutAnyOrigin], MutAnyOrigin]"
+        return "Pointer[Pointer[c_char, ImmAnyOrigin], MutAnyOrigin]"
     # const uint8_t *
     if t == "const uint8_t *":
-        return "Pointer[UInt8, ImmutAnyOrigin]"
+        return "Pointer[UInt8, ImmAnyOrigin]"
 
     # ---- opaque handle pointers  e.g. "duckdb_database *" -----------------
     for h in OPAQUE_HANDLE_TYPES:
         if t == f"{h} *":
-            return f"Pointer[{h}, ImmutAnyOrigin]"
+            return f"Pointer[{h}, ImmAnyOrigin]"
 
     # ---- misc pointer patterns -------------------------------------------
     # Plain void *
@@ -366,7 +366,7 @@ def c_type_to_mojo(c_type: str, *, is_return: bool = False) -> str:
 
     # duckdb_logical_type *  (arrays of logical types)
     if t == "duckdb_logical_type *":
-        return "Pointer[duckdb_logical_type, ImmutAnyOrigin]"
+        return "Pointer[duckdb_logical_type, ImmAnyOrigin]"
 
     # duckdb_value * (arrays of values)
     if t == "duckdb_value *":
@@ -374,7 +374,7 @@ def c_type_to_mojo(c_type: str, *, is_return: bool = False) -> str:
 
     # duckdb_result *
     if t == "duckdb_result *":
-        return "Pointer[duckdb_result, ImmutAnyOrigin]"
+        return "Pointer[duckdb_result, ImmAnyOrigin]"
 
     # duckdb_string_t *
     if t == "duckdb_string_t *":
@@ -392,7 +392,7 @@ def c_type_to_mojo(c_type: str, *, is_return: bool = False) -> str:
         base = m.group(2)
         mojo_base = SIMPLE_TYPE_MAP.get(base, base)
         if m.group(1):  # const
-            return f"Pointer[{mojo_base}, ImmutAnyOrigin]"
+            return f"Pointer[{mojo_base}, ImmAnyOrigin]"
         if is_return:
             return f"Pointer[{mojo_base}, MutUntrackedOrigin]"
         return f"Pointer[{mojo_base}, MutAnyOrigin]"

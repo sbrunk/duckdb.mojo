@@ -617,7 +617,7 @@ struct _duckdb_replacement_scan_info:
     var internal_ptr: Pointer[NoneType, MutUntrackedOrigin]
 comptime duckdb_replacement_scan_info = Pointer[_duckdb_replacement_scan_info, MutUntrackedOrigin]
 
-comptime duckdb_replacement_callback_t = def(duckdb_replacement_scan_info, Pointer[c_char, ImmutAnyOrigin], Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType
+comptime duckdb_replacement_callback_t = def(duckdb_replacement_scan_info, Pointer[c_char, ImmAnyOrigin], Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType
 
 # ===--------------------------------------------------------------------===#
 # Cast function types
@@ -722,7 +722,7 @@ struct _duckdb_log_storage:
     var internal_ptr: Pointer[NoneType, MutUntrackedOrigin]
 comptime duckdb_log_storage = Pointer[_duckdb_log_storage, MutUntrackedOrigin]
 
-comptime duckdb_logger_write_log_entry_t = def(Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_timestamp, MutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+comptime duckdb_logger_write_log_entry_t = def(Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_timestamp, MutAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 
 comptime duckdb_task_state = Pointer[NoneType, MutUntrackedOrigin]
 
@@ -745,36 +745,36 @@ struct duckdb_ext_api_v1:
     """
 
     # --- v1.2.0 ---
-    var duckdb_open: def(Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_database, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_open_ext: def(Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_database, ImmutAnyOrigin], duckdb_config, Pointer[Pointer[c_char, MutAnyOrigin], MutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_close: def(Pointer[duckdb_database, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_connect: def(duckdb_database, Pointer[duckdb_connection, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_open: def(Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_database, ImmAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_open_ext: def(Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_database, ImmAnyOrigin], duckdb_config, Pointer[Pointer[c_char, MutAnyOrigin], MutAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_close: def(Pointer[duckdb_database, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_connect: def(duckdb_database, Pointer[duckdb_connection, ImmAnyOrigin]) thin abi("C") -> duckdb_state
     var duckdb_interrupt: def(duckdb_connection) thin abi("C") -> NoneType
     var duckdb_query_progress: def(duckdb_connection) thin abi("C") -> duckdb_query_progress_type
-    var duckdb_disconnect: def(Pointer[duckdb_connection, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_library_version: def() thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
-    var duckdb_create_config: def(Pointer[duckdb_config, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_disconnect: def(Pointer[duckdb_connection, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_library_version: def() thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
+    var duckdb_create_config: def(Pointer[duckdb_config, ImmAnyOrigin]) thin abi("C") -> duckdb_state
     var duckdb_config_count: def() thin abi("C") -> UInt
-    var duckdb_get_config_flag: def(UInt, Pointer[Pointer[c_char, ImmutAnyOrigin], MutAnyOrigin], Pointer[Pointer[c_char, ImmutAnyOrigin], MutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_set_config: def(duckdb_config, Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_destroy_config: def(Pointer[duckdb_config, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_query: def(duckdb_connection, Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_result, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_destroy_result: def(Pointer[duckdb_result, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_column_name: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
-    var duckdb_column_type: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_type
+    var duckdb_get_config_flag: def(UInt, Pointer[Pointer[c_char, ImmAnyOrigin], MutAnyOrigin], Pointer[Pointer[c_char, ImmAnyOrigin], MutAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_set_config: def(duckdb_config, Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_destroy_config: def(Pointer[duckdb_config, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_query: def(duckdb_connection, Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_result, ImmAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_destroy_result: def(Pointer[duckdb_result, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_column_name: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
+    var duckdb_column_type: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_type
     var duckdb_result_statement_type: def(duckdb_result) thin abi("C") -> duckdb_statement_type
-    var duckdb_column_logical_type: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_logical_type
-    var duckdb_column_count: def(Pointer[duckdb_result, ImmutAnyOrigin]) thin abi("C") -> idx_t
-    var duckdb_rows_changed: def(Pointer[duckdb_result, ImmutAnyOrigin]) thin abi("C") -> idx_t
-    var duckdb_result_error: def(Pointer[duckdb_result, ImmutAnyOrigin]) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
-    var duckdb_result_error_type: def(Pointer[duckdb_result, ImmutAnyOrigin]) thin abi("C") -> duckdb_error_type
+    var duckdb_column_logical_type: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_logical_type
+    var duckdb_column_count: def(Pointer[duckdb_result, ImmAnyOrigin]) thin abi("C") -> idx_t
+    var duckdb_rows_changed: def(Pointer[duckdb_result, ImmAnyOrigin]) thin abi("C") -> idx_t
+    var duckdb_result_error: def(Pointer[duckdb_result, ImmAnyOrigin]) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
+    var duckdb_result_error_type: def(Pointer[duckdb_result, ImmAnyOrigin]) thin abi("C") -> duckdb_error_type
     var duckdb_result_return_type: def(duckdb_result) thin abi("C") -> duckdb_result_type
     var duckdb_malloc: def(UInt) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
     var duckdb_free: def(Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_vector_size: def() thin abi("C") -> idx_t
     var duckdb_string_is_inlined: def(duckdb_string_t) thin abi("C") -> Bool
     var duckdb_string_t_length: def(duckdb_string_t) thin abi("C") -> UInt32
-    var duckdb_string_t_data: def(Pointer[duckdb_string_t, MutAnyOrigin]) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    var duckdb_string_t_data: def(Pointer[duckdb_string_t, MutAnyOrigin]) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
     var duckdb_from_date: def(duckdb_date) thin abi("C") -> duckdb_date_struct
     var duckdb_to_date: def(duckdb_date_struct) thin abi("C") -> duckdb_date
     var duckdb_is_finite_date: def(duckdb_date) thin abi("C") -> Bool
@@ -791,17 +791,17 @@ struct duckdb_ext_api_v1:
     var duckdb_double_to_uhugeint: def(Float64) thin abi("C") -> duckdb_uhugeint
     var duckdb_double_to_decimal: def(Float64, UInt8, UInt8) thin abi("C") -> duckdb_decimal
     var duckdb_decimal_to_double: def(duckdb_decimal) thin abi("C") -> Float64
-    var duckdb_prepare: def(duckdb_connection, Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_prepared_statement, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_destroy_prepare: def(Pointer[duckdb_prepared_statement, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_prepare_error: def(duckdb_prepared_statement) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    var duckdb_prepare: def(duckdb_connection, Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_prepared_statement, ImmAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_destroy_prepare: def(Pointer[duckdb_prepared_statement, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_prepare_error: def(duckdb_prepared_statement) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
     var duckdb_nparams: def(duckdb_prepared_statement) thin abi("C") -> idx_t
-    var duckdb_parameter_name: def(duckdb_prepared_statement, idx_t) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    var duckdb_parameter_name: def(duckdb_prepared_statement, idx_t) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
     var duckdb_param_type: def(duckdb_prepared_statement, idx_t) thin abi("C") -> duckdb_type
     var duckdb_param_logical_type: def(duckdb_prepared_statement, idx_t) thin abi("C") -> duckdb_logical_type
     var duckdb_clear_bindings: def(duckdb_prepared_statement) thin abi("C") -> duckdb_state
     var duckdb_prepared_statement_type: def(duckdb_prepared_statement) thin abi("C") -> duckdb_statement_type
     var duckdb_bind_value: def(duckdb_prepared_statement, idx_t, duckdb_value) thin abi("C") -> duckdb_state
-    var duckdb_bind_parameter_index: def(duckdb_prepared_statement, Pointer[idx_t, MutAnyOrigin], Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_bind_parameter_index: def(duckdb_prepared_statement, Pointer[idx_t, MutAnyOrigin], Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_state
     var duckdb_bind_boolean: def(duckdb_prepared_statement, idx_t, Bool) thin abi("C") -> duckdb_state
     var duckdb_bind_int8: def(duckdb_prepared_statement, idx_t, Int8) thin abi("C") -> duckdb_state
     var duckdb_bind_int16: def(duckdb_prepared_statement, idx_t, Int16) thin abi("C") -> duckdb_state
@@ -821,25 +821,25 @@ struct duckdb_ext_api_v1:
     var duckdb_bind_timestamp: def(duckdb_prepared_statement, idx_t, duckdb_timestamp) thin abi("C") -> duckdb_state
     var duckdb_bind_timestamp_tz: def(duckdb_prepared_statement, idx_t, duckdb_timestamp) thin abi("C") -> duckdb_state
     var duckdb_bind_interval: def(duckdb_prepared_statement, idx_t, duckdb_interval) thin abi("C") -> duckdb_state
-    var duckdb_bind_varchar: def(duckdb_prepared_statement, idx_t, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_bind_varchar_length: def(duckdb_prepared_statement, idx_t, Pointer[c_char, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_state
-    var duckdb_bind_blob: def(duckdb_prepared_statement, idx_t, Pointer[NoneType, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_state
+    var duckdb_bind_varchar: def(duckdb_prepared_statement, idx_t, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_bind_varchar_length: def(duckdb_prepared_statement, idx_t, Pointer[c_char, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_state
+    var duckdb_bind_blob: def(duckdb_prepared_statement, idx_t, Pointer[NoneType, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_state
     var duckdb_bind_null: def(duckdb_prepared_statement, idx_t) thin abi("C") -> duckdb_state
-    var duckdb_execute_prepared: def(duckdb_prepared_statement, Pointer[duckdb_result, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_extract_statements: def(duckdb_connection, Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_extracted_statements, ImmutAnyOrigin]) thin abi("C") -> idx_t
-    var duckdb_prepare_extracted_statement: def(duckdb_connection, duckdb_extracted_statements, idx_t, Pointer[duckdb_prepared_statement, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_extract_statements_error: def(duckdb_extracted_statements) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
-    var duckdb_destroy_extracted: def(Pointer[duckdb_extracted_statements, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_pending_prepared: def(duckdb_prepared_statement, Pointer[duckdb_pending_result, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_destroy_pending: def(Pointer[duckdb_pending_result, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_pending_error: def(duckdb_pending_result) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    var duckdb_execute_prepared: def(duckdb_prepared_statement, Pointer[duckdb_result, ImmAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_extract_statements: def(duckdb_connection, Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_extracted_statements, ImmAnyOrigin]) thin abi("C") -> idx_t
+    var duckdb_prepare_extracted_statement: def(duckdb_connection, duckdb_extracted_statements, idx_t, Pointer[duckdb_prepared_statement, ImmAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_extract_statements_error: def(duckdb_extracted_statements) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
+    var duckdb_destroy_extracted: def(Pointer[duckdb_extracted_statements, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_pending_prepared: def(duckdb_prepared_statement, Pointer[duckdb_pending_result, ImmAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_destroy_pending: def(Pointer[duckdb_pending_result, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_pending_error: def(duckdb_pending_result) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
     var duckdb_pending_execute_task: def(duckdb_pending_result) thin abi("C") -> duckdb_pending_state
     var duckdb_pending_execute_check_state: def(duckdb_pending_result) thin abi("C") -> duckdb_pending_state
-    var duckdb_execute_pending: def(duckdb_pending_result, Pointer[duckdb_result, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_execute_pending: def(duckdb_pending_result, Pointer[duckdb_result, ImmAnyOrigin]) thin abi("C") -> duckdb_state
     var duckdb_pending_execution_is_finished: def(duckdb_pending_state) thin abi("C") -> Bool
-    var duckdb_destroy_value: def(Pointer[duckdb_value, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_create_varchar: def(Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_value
-    var duckdb_create_varchar_length: def(Pointer[c_char, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_value
+    var duckdb_destroy_value: def(Pointer[duckdb_value, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_create_varchar: def(Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_value
+    var duckdb_create_varchar_length: def(Pointer[c_char, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_value
     var duckdb_create_bool: def(Bool) thin abi("C") -> duckdb_value
     var duckdb_create_int8: def(Int8) thin abi("C") -> duckdb_value
     var duckdb_create_uint8: def(UInt8) thin abi("C") -> duckdb_value
@@ -858,7 +858,7 @@ struct duckdb_ext_api_v1:
     var duckdb_create_time_tz_value: def(duckdb_time_tz) thin abi("C") -> duckdb_value
     var duckdb_create_timestamp: def(duckdb_timestamp) thin abi("C") -> duckdb_value
     var duckdb_create_interval: def(duckdb_interval) thin abi("C") -> duckdb_value
-    var duckdb_create_blob: def(Pointer[UInt8, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_value
+    var duckdb_create_blob: def(Pointer[UInt8, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_value
     var duckdb_create_bignum: def(duckdb_bignum) thin abi("C") -> duckdb_value
     var duckdb_create_decimal: def(duckdb_decimal) thin abi("C") -> duckdb_value
     var duckdb_create_bit: def(duckdb_bit) thin abi("C") -> duckdb_value
@@ -888,9 +888,9 @@ struct duckdb_ext_api_v1:
     var duckdb_get_bit: def(duckdb_value) thin abi("C") -> duckdb_bit
     var duckdb_get_uuid: def(duckdb_value) thin abi("C") -> duckdb_uhugeint
     var duckdb_get_varchar: def(duckdb_value) thin abi("C") -> Pointer[c_char, MutUntrackedOrigin]
-    var duckdb_create_struct_value: def(duckdb_logical_type, Pointer[duckdb_value, ImmutAnyOrigin]) thin abi("C") -> duckdb_value
-    var duckdb_create_list_value: def(duckdb_logical_type, Pointer[duckdb_value, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_value
-    var duckdb_create_array_value: def(duckdb_logical_type, Pointer[duckdb_value, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_value
+    var duckdb_create_struct_value: def(duckdb_logical_type, Pointer[duckdb_value, ImmAnyOrigin]) thin abi("C") -> duckdb_value
+    var duckdb_create_list_value: def(duckdb_logical_type, Pointer[duckdb_value, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_value
+    var duckdb_create_array_value: def(duckdb_logical_type, Pointer[duckdb_value, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_value
     var duckdb_get_map_size: def(duckdb_value) thin abi("C") -> idx_t
     var duckdb_get_map_key: def(duckdb_value, idx_t) thin abi("C") -> duckdb_value
     var duckdb_get_map_value: def(duckdb_value, idx_t) thin abi("C") -> duckdb_value
@@ -903,13 +903,13 @@ struct duckdb_ext_api_v1:
     var duckdb_get_struct_child: def(duckdb_value, idx_t) thin abi("C") -> duckdb_value
     var duckdb_create_logical_type: def(duckdb_type) thin abi("C") -> duckdb_logical_type
     var duckdb_logical_type_get_alias: def(duckdb_logical_type) thin abi("C") -> Pointer[c_char, MutUntrackedOrigin]
-    var duckdb_logical_type_set_alias: def(duckdb_logical_type, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_logical_type_set_alias: def(duckdb_logical_type, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_create_list_type: def(duckdb_logical_type) thin abi("C") -> duckdb_logical_type
     var duckdb_create_array_type: def(duckdb_logical_type, idx_t) thin abi("C") -> duckdb_logical_type
     var duckdb_create_map_type: def(duckdb_logical_type, duckdb_logical_type) thin abi("C") -> duckdb_logical_type
-    var duckdb_create_union_type: def(Pointer[duckdb_logical_type, ImmutAnyOrigin], Pointer[Pointer[c_char, ImmutAnyOrigin], MutAnyOrigin], idx_t) thin abi("C") -> duckdb_logical_type
-    var duckdb_create_struct_type: def(Pointer[duckdb_logical_type, ImmutAnyOrigin], Pointer[Pointer[c_char, ImmutAnyOrigin], MutAnyOrigin], idx_t) thin abi("C") -> duckdb_logical_type
-    var duckdb_create_enum_type: def(Pointer[Pointer[c_char, ImmutAnyOrigin], MutAnyOrigin], idx_t) thin abi("C") -> duckdb_logical_type
+    var duckdb_create_union_type: def(Pointer[duckdb_logical_type, ImmAnyOrigin], Pointer[Pointer[c_char, ImmAnyOrigin], MutAnyOrigin], idx_t) thin abi("C") -> duckdb_logical_type
+    var duckdb_create_struct_type: def(Pointer[duckdb_logical_type, ImmAnyOrigin], Pointer[Pointer[c_char, ImmAnyOrigin], MutAnyOrigin], idx_t) thin abi("C") -> duckdb_logical_type
+    var duckdb_create_enum_type: def(Pointer[Pointer[c_char, ImmAnyOrigin], MutAnyOrigin], idx_t) thin abi("C") -> duckdb_logical_type
     var duckdb_create_decimal_type: def(UInt8, UInt8) thin abi("C") -> duckdb_logical_type
     var duckdb_get_type_id: def(duckdb_logical_type) thin abi("C") -> duckdb_type
     var duckdb_decimal_width: def(duckdb_logical_type) thin abi("C") -> UInt8
@@ -929,10 +929,10 @@ struct duckdb_ext_api_v1:
     var duckdb_union_type_member_count: def(duckdb_logical_type) thin abi("C") -> idx_t
     var duckdb_union_type_member_name: def(duckdb_logical_type, idx_t) thin abi("C") -> Pointer[c_char, MutUntrackedOrigin]
     var duckdb_union_type_member_type: def(duckdb_logical_type, idx_t) thin abi("C") -> duckdb_logical_type
-    var duckdb_destroy_logical_type: def(Pointer[duckdb_logical_type, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_destroy_logical_type: def(Pointer[duckdb_logical_type, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_register_logical_type: def(duckdb_connection, duckdb_logical_type, duckdb_create_type_info) thin abi("C") -> duckdb_state
-    var duckdb_create_data_chunk: def(Pointer[duckdb_logical_type, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_data_chunk
-    var duckdb_destroy_data_chunk: def(Pointer[duckdb_data_chunk, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_create_data_chunk: def(Pointer[duckdb_logical_type, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_data_chunk
+    var duckdb_destroy_data_chunk: def(Pointer[duckdb_data_chunk, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_data_chunk_reset: def(duckdb_data_chunk) thin abi("C") -> NoneType
     var duckdb_data_chunk_get_column_count: def(duckdb_data_chunk) thin abi("C") -> idx_t
     var duckdb_data_chunk_get_vector: def(duckdb_data_chunk, idx_t) thin abi("C") -> duckdb_vector
@@ -942,8 +942,8 @@ struct duckdb_ext_api_v1:
     var duckdb_vector_get_data: def(duckdb_vector) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
     var duckdb_vector_get_validity: def(duckdb_vector) thin abi("C") -> Pointer[UInt64, MutUntrackedOrigin]
     var duckdb_vector_ensure_validity_writable: def(duckdb_vector) thin abi("C") -> NoneType
-    var duckdb_vector_assign_string_element: def(duckdb_vector, idx_t, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_vector_assign_string_element_len: def(duckdb_vector, idx_t, Pointer[c_char, ImmutAnyOrigin], idx_t) thin abi("C") -> NoneType
+    var duckdb_vector_assign_string_element: def(duckdb_vector, idx_t, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_vector_assign_string_element_len: def(duckdb_vector, idx_t, Pointer[c_char, ImmAnyOrigin], idx_t) thin abi("C") -> NoneType
     var duckdb_list_vector_get_child: def(duckdb_vector) thin abi("C") -> duckdb_vector
     var duckdb_list_vector_get_size: def(duckdb_vector) thin abi("C") -> idx_t
     var duckdb_list_vector_set_size: def(duckdb_vector, idx_t) thin abi("C") -> duckdb_state
@@ -955,8 +955,8 @@ struct duckdb_ext_api_v1:
     var duckdb_validity_set_row_invalid: def(Pointer[UInt64, MutUntrackedOrigin], idx_t) thin abi("C") -> NoneType
     var duckdb_validity_set_row_valid: def(Pointer[UInt64, MutUntrackedOrigin], idx_t) thin abi("C") -> NoneType
     var duckdb_create_scalar_function: def() thin abi("C") -> duckdb_scalar_function
-    var duckdb_destroy_scalar_function: def(Pointer[duckdb_scalar_function, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_scalar_function_set_name: def(duckdb_scalar_function, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_destroy_scalar_function: def(Pointer[duckdb_scalar_function, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_scalar_function_set_name: def(duckdb_scalar_function, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_scalar_function_set_varargs: def(duckdb_scalar_function, duckdb_logical_type) thin abi("C") -> NoneType
     var duckdb_scalar_function_set_special_handling: def(duckdb_scalar_function) thin abi("C") -> NoneType
     var duckdb_scalar_function_set_volatile: def(duckdb_scalar_function) thin abi("C") -> NoneType
@@ -966,14 +966,14 @@ struct duckdb_ext_api_v1:
     var duckdb_scalar_function_set_function: def(duckdb_scalar_function, def(duckdb_function_info, duckdb_data_chunk, duckdb_vector) thin abi("C") -> NoneType) thin abi("C") -> NoneType
     var duckdb_register_scalar_function: def(duckdb_connection, duckdb_scalar_function) thin abi("C") -> duckdb_state
     var duckdb_scalar_function_get_extra_info: def(duckdb_function_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
-    var duckdb_scalar_function_set_error: def(duckdb_function_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_create_scalar_function_set: def(Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_scalar_function_set
-    var duckdb_destroy_scalar_function_set: def(Pointer[duckdb_scalar_function_set, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_scalar_function_set_error: def(duckdb_function_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_create_scalar_function_set: def(Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_scalar_function_set
+    var duckdb_destroy_scalar_function_set: def(Pointer[duckdb_scalar_function_set, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_add_scalar_function_to_set: def(duckdb_scalar_function_set, duckdb_scalar_function) thin abi("C") -> duckdb_state
     var duckdb_register_scalar_function_set: def(duckdb_connection, duckdb_scalar_function_set) thin abi("C") -> duckdb_state
     var duckdb_create_aggregate_function: def() thin abi("C") -> duckdb_aggregate_function
-    var duckdb_destroy_aggregate_function: def(Pointer[duckdb_aggregate_function, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_aggregate_function_set_name: def(duckdb_aggregate_function, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_destroy_aggregate_function: def(Pointer[duckdb_aggregate_function, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_aggregate_function_set_name: def(duckdb_aggregate_function, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_aggregate_function_add_parameter: def(duckdb_aggregate_function, duckdb_logical_type) thin abi("C") -> NoneType
     var duckdb_aggregate_function_set_return_type: def(duckdb_aggregate_function, duckdb_logical_type) thin abi("C") -> NoneType
     var duckdb_aggregate_function_set_functions: def(duckdb_aggregate_function, def(duckdb_function_info) thin abi("C") -> idx_t, def(duckdb_function_info, duckdb_aggregate_state) thin abi("C") -> NoneType, def(duckdb_function_info, duckdb_data_chunk, Pointer[duckdb_aggregate_state, MutUntrackedOrigin]) thin abi("C") -> NoneType, def(duckdb_function_info, Pointer[duckdb_aggregate_state, MutUntrackedOrigin], Pointer[duckdb_aggregate_state, MutUntrackedOrigin], idx_t) thin abi("C") -> NoneType, def(duckdb_function_info, Pointer[duckdb_aggregate_state, MutUntrackedOrigin], duckdb_vector, idx_t, idx_t) thin abi("C") -> NoneType) thin abi("C") -> NoneType
@@ -982,16 +982,16 @@ struct duckdb_ext_api_v1:
     var duckdb_aggregate_function_set_special_handling: def(duckdb_aggregate_function) thin abi("C") -> NoneType
     var duckdb_aggregate_function_set_extra_info: def(duckdb_aggregate_function, Pointer[NoneType, MutAnyOrigin], def(Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType) thin abi("C") -> NoneType
     var duckdb_aggregate_function_get_extra_info: def(duckdb_function_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
-    var duckdb_aggregate_function_set_error: def(duckdb_function_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_create_aggregate_function_set: def(Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_aggregate_function_set
-    var duckdb_destroy_aggregate_function_set: def(Pointer[duckdb_aggregate_function_set, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_aggregate_function_set_error: def(duckdb_function_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_create_aggregate_function_set: def(Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_aggregate_function_set
+    var duckdb_destroy_aggregate_function_set: def(Pointer[duckdb_aggregate_function_set, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_add_aggregate_function_to_set: def(duckdb_aggregate_function_set, duckdb_aggregate_function) thin abi("C") -> duckdb_state
     var duckdb_register_aggregate_function_set: def(duckdb_connection, duckdb_aggregate_function_set) thin abi("C") -> duckdb_state
     var duckdb_create_table_function: def() thin abi("C") -> duckdb_table_function
-    var duckdb_destroy_table_function: def(Pointer[duckdb_table_function, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_table_function_set_name: def(duckdb_table_function, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_destroy_table_function: def(Pointer[duckdb_table_function, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_table_function_set_name: def(duckdb_table_function, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_table_function_add_parameter: def(duckdb_table_function, duckdb_logical_type) thin abi("C") -> NoneType
-    var duckdb_table_function_add_named_parameter: def(duckdb_table_function, Pointer[c_char, ImmutAnyOrigin], duckdb_logical_type) thin abi("C") -> NoneType
+    var duckdb_table_function_add_named_parameter: def(duckdb_table_function, Pointer[c_char, ImmAnyOrigin], duckdb_logical_type) thin abi("C") -> NoneType
     var duckdb_table_function_set_extra_info: def(duckdb_table_function, Pointer[NoneType, MutAnyOrigin], def(Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType) thin abi("C") -> NoneType
     var duckdb_table_function_set_bind: def(duckdb_table_function, def(duckdb_bind_info) thin abi("C") -> NoneType) thin abi("C") -> NoneType
     var duckdb_table_function_set_init: def(duckdb_table_function, def(duckdb_init_info) thin abi("C") -> NoneType) thin abi("C") -> NoneType
@@ -1000,47 +1000,47 @@ struct duckdb_ext_api_v1:
     var duckdb_table_function_supports_projection_pushdown: def(duckdb_table_function, Bool) thin abi("C") -> NoneType
     var duckdb_register_table_function: def(duckdb_connection, duckdb_table_function) thin abi("C") -> duckdb_state
     var duckdb_bind_get_extra_info: def(duckdb_bind_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
-    var duckdb_bind_add_result_column: def(duckdb_bind_info, Pointer[c_char, ImmutAnyOrigin], duckdb_logical_type) thin abi("C") -> NoneType
+    var duckdb_bind_add_result_column: def(duckdb_bind_info, Pointer[c_char, ImmAnyOrigin], duckdb_logical_type) thin abi("C") -> NoneType
     var duckdb_bind_get_parameter_count: def(duckdb_bind_info) thin abi("C") -> idx_t
     var duckdb_bind_get_parameter: def(duckdb_bind_info, idx_t) thin abi("C") -> duckdb_value
-    var duckdb_bind_get_named_parameter: def(duckdb_bind_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_value
+    var duckdb_bind_get_named_parameter: def(duckdb_bind_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_value
     var duckdb_bind_set_bind_data: def(duckdb_bind_info, Pointer[NoneType, MutAnyOrigin], def(Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType) thin abi("C") -> NoneType
     var duckdb_bind_set_cardinality: def(duckdb_bind_info, idx_t, Bool) thin abi("C") -> NoneType
-    var duckdb_bind_set_error: def(duckdb_bind_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_bind_set_error: def(duckdb_bind_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_init_get_extra_info: def(duckdb_init_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
     var duckdb_init_get_bind_data: def(duckdb_init_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
     var duckdb_init_set_init_data: def(duckdb_init_info, Pointer[NoneType, MutAnyOrigin], def(Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType) thin abi("C") -> NoneType
     var duckdb_init_get_column_count: def(duckdb_init_info) thin abi("C") -> idx_t
     var duckdb_init_get_column_index: def(duckdb_init_info, idx_t) thin abi("C") -> idx_t
     var duckdb_init_set_max_threads: def(duckdb_init_info, idx_t) thin abi("C") -> NoneType
-    var duckdb_init_set_error: def(duckdb_init_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_init_set_error: def(duckdb_init_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_function_get_extra_info: def(duckdb_function_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
     var duckdb_function_get_bind_data: def(duckdb_function_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
     var duckdb_function_get_init_data: def(duckdb_function_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
     var duckdb_function_get_local_init_data: def(duckdb_function_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
-    var duckdb_function_set_error: def(duckdb_function_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_add_replacement_scan: def(duckdb_database, def(duckdb_replacement_scan_info, Pointer[c_char, ImmutAnyOrigin], Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType, Pointer[NoneType, MutAnyOrigin], def(Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType) thin abi("C") -> NoneType
-    var duckdb_replacement_scan_set_function_name: def(duckdb_replacement_scan_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_function_set_error: def(duckdb_function_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_add_replacement_scan: def(duckdb_database, def(duckdb_replacement_scan_info, Pointer[c_char, ImmAnyOrigin], Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType, Pointer[NoneType, MutAnyOrigin], def(Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType) thin abi("C") -> NoneType
+    var duckdb_replacement_scan_set_function_name: def(duckdb_replacement_scan_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_replacement_scan_add_parameter: def(duckdb_replacement_scan_info, duckdb_value) thin abi("C") -> NoneType
-    var duckdb_replacement_scan_set_error: def(duckdb_replacement_scan_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_replacement_scan_set_error: def(duckdb_replacement_scan_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_profiling_info_get_metrics: def(duckdb_profiling_info) thin abi("C") -> duckdb_value
     var duckdb_profiling_info_get_child_count: def(duckdb_profiling_info) thin abi("C") -> idx_t
     var duckdb_profiling_info_get_child: def(duckdb_profiling_info, idx_t) thin abi("C") -> duckdb_profiling_info
-    var duckdb_appender_create: def(duckdb_connection, Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_appender, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_appender_create_ext: def(duckdb_connection, Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_appender, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_appender_create: def(duckdb_connection, Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_appender, ImmAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_appender_create_ext: def(duckdb_connection, Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_appender, ImmAnyOrigin]) thin abi("C") -> duckdb_state
     var duckdb_appender_column_count: def(duckdb_appender) thin abi("C") -> idx_t
     var duckdb_appender_column_type: def(duckdb_appender, idx_t) thin abi("C") -> duckdb_logical_type
-    var duckdb_appender_error: def(duckdb_appender) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    var duckdb_appender_error: def(duckdb_appender) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
     var duckdb_appender_flush: def(duckdb_appender) thin abi("C") -> duckdb_state
     var duckdb_appender_close: def(duckdb_appender) thin abi("C") -> duckdb_state
-    var duckdb_appender_destroy: def(Pointer[duckdb_appender, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_appender_add_column: def(duckdb_appender, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_appender_destroy: def(Pointer[duckdb_appender, ImmAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_appender_add_column: def(duckdb_appender, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_state
     var duckdb_appender_clear_columns: def(duckdb_appender) thin abi("C") -> duckdb_state
     var duckdb_append_data_chunk: def(duckdb_appender, duckdb_data_chunk) thin abi("C") -> duckdb_state
-    var duckdb_table_description_create: def(duckdb_connection, Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_table_description, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_table_description_create_ext: def(duckdb_connection, Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_table_description, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_table_description_destroy: def(Pointer[duckdb_table_description, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_table_description_error: def(duckdb_table_description) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    var duckdb_table_description_create: def(duckdb_connection, Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_table_description, ImmAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_table_description_create_ext: def(duckdb_connection, Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_table_description, ImmAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_table_description_destroy: def(Pointer[duckdb_table_description, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_table_description_error: def(duckdb_table_description) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
     var duckdb_column_has_default: def(duckdb_table_description, idx_t, Pointer[Bool, MutUntrackedOrigin]) thin abi("C") -> duckdb_state
     var duckdb_table_description_get_column_name: def(duckdb_table_description, idx_t) thin abi("C") -> Pointer[c_char, MutUntrackedOrigin]
     var duckdb_execute_tasks: def(duckdb_database, idx_t) thin abi("C") -> NoneType
@@ -1060,10 +1060,10 @@ struct duckdb_ext_api_v1:
     var duckdb_cast_function_set_extra_info: def(duckdb_cast_function, Pointer[NoneType, MutAnyOrigin], def(Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType) thin abi("C") -> NoneType
     var duckdb_cast_function_get_extra_info: def(duckdb_function_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
     var duckdb_cast_function_get_cast_mode: def(duckdb_function_info) thin abi("C") -> duckdb_cast_mode
-    var duckdb_cast_function_set_error: def(duckdb_function_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_cast_function_set_row_error: def(duckdb_function_info, Pointer[c_char, ImmutAnyOrigin], idx_t, duckdb_vector) thin abi("C") -> NoneType
+    var duckdb_cast_function_set_error: def(duckdb_function_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_cast_function_set_row_error: def(duckdb_function_info, Pointer[c_char, ImmAnyOrigin], idx_t, duckdb_vector) thin abi("C") -> NoneType
     var duckdb_register_cast_function: def(duckdb_connection, duckdb_cast_function) thin abi("C") -> duckdb_state
-    var duckdb_destroy_cast_function: def(Pointer[duckdb_cast_function, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_destroy_cast_function: def(Pointer[duckdb_cast_function, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_is_finite_timestamp_s: def(duckdb_timestamp_s) thin abi("C") -> Bool
     var duckdb_is_finite_timestamp_ms: def(duckdb_timestamp_ms) thin abi("C") -> Bool
     var duckdb_is_finite_timestamp_ns: def(duckdb_timestamp_ns) thin abi("C") -> Bool
@@ -1077,7 +1077,7 @@ struct duckdb_ext_api_v1:
     var duckdb_get_timestamp_ns: def(duckdb_value) thin abi("C") -> duckdb_timestamp_ns
     var duckdb_append_value: def(duckdb_appender, duckdb_value) thin abi("C") -> duckdb_state
     var duckdb_get_profiling_info: def(duckdb_connection) thin abi("C") -> duckdb_profiling_info
-    var duckdb_profiling_info_get_value: def(duckdb_profiling_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_value
+    var duckdb_profiling_info_get_value: def(duckdb_profiling_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_value
     var duckdb_appender_begin_row: def(duckdb_appender) thin abi("C") -> duckdb_state
     var duckdb_appender_end_row: def(duckdb_appender) thin abi("C") -> duckdb_state
     var duckdb_append_default: def(duckdb_appender) thin abi("C") -> duckdb_state
@@ -1098,94 +1098,94 @@ struct duckdb_ext_api_v1:
     var duckdb_append_time: def(duckdb_appender, duckdb_time) thin abi("C") -> duckdb_state
     var duckdb_append_timestamp: def(duckdb_appender, duckdb_timestamp) thin abi("C") -> duckdb_state
     var duckdb_append_interval: def(duckdb_appender, duckdb_interval) thin abi("C") -> duckdb_state
-    var duckdb_append_varchar: def(duckdb_appender, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_append_varchar_length: def(duckdb_appender, Pointer[c_char, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_state
-    var duckdb_append_blob: def(duckdb_appender, Pointer[NoneType, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_state
+    var duckdb_append_varchar: def(duckdb_appender, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_append_varchar_length: def(duckdb_appender, Pointer[c_char, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_state
+    var duckdb_append_blob: def(duckdb_appender, Pointer[NoneType, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_state
     var duckdb_append_null: def(duckdb_appender) thin abi("C") -> duckdb_state
-    var duckdb_row_count: def(Pointer[duckdb_result, ImmutAnyOrigin]) thin abi("C") -> idx_t
-    var duckdb_column_data: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
-    var duckdb_nullmask_data: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t) thin abi("C") -> Pointer[Bool, MutUntrackedOrigin]
+    var duckdb_row_count: def(Pointer[duckdb_result, ImmAnyOrigin]) thin abi("C") -> idx_t
+    var duckdb_column_data: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
+    var duckdb_nullmask_data: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t) thin abi("C") -> Pointer[Bool, MutUntrackedOrigin]
     var duckdb_result_get_chunk: def(duckdb_result, idx_t) thin abi("C") -> duckdb_data_chunk
     var duckdb_result_is_streaming: def(duckdb_result) thin abi("C") -> Bool
     var duckdb_result_chunk_count: def(duckdb_result) thin abi("C") -> idx_t
-    var duckdb_value_boolean: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> Bool
-    var duckdb_value_int8: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> Int8
-    var duckdb_value_int16: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> Int16
-    var duckdb_value_int32: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> Int32
-    var duckdb_value_int64: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> Int64
-    var duckdb_value_hugeint: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> duckdb_hugeint
-    var duckdb_value_uhugeint: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> duckdb_uhugeint
-    var duckdb_value_decimal: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> duckdb_decimal
-    var duckdb_value_uint8: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> UInt8
-    var duckdb_value_uint16: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> UInt16
-    var duckdb_value_uint32: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> UInt32
-    var duckdb_value_uint64: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> UInt64
-    var duckdb_value_float: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> Float32
-    var duckdb_value_double: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> Float64
-    var duckdb_value_date: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> duckdb_date
-    var duckdb_value_time: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> duckdb_time
-    var duckdb_value_timestamp: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> duckdb_timestamp
-    var duckdb_value_interval: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> duckdb_interval
-    var duckdb_value_varchar: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> Pointer[c_char, MutUntrackedOrigin]
-    var duckdb_value_string: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> duckdb_string
-    var duckdb_value_varchar_internal: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> Pointer[c_char, MutUntrackedOrigin]
-    var duckdb_value_string_internal: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> duckdb_string
-    var duckdb_value_blob: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> duckdb_blob
-    var duckdb_value_is_null: def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t, idx_t) thin abi("C") -> Bool
-    var duckdb_execute_prepared_streaming: def(duckdb_prepared_statement, Pointer[duckdb_result, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_pending_prepared_streaming: def(duckdb_prepared_statement, Pointer[duckdb_pending_result, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_query_arrow: def(duckdb_connection, Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_arrow, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_query_arrow_schema: def(duckdb_arrow, Pointer[duckdb_arrow_schema, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_prepared_arrow_schema: def(duckdb_prepared_statement, Pointer[duckdb_arrow_schema, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_result_arrow_array: def(duckdb_result, duckdb_data_chunk, Pointer[duckdb_arrow_array, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_query_arrow_array: def(duckdb_arrow, Pointer[duckdb_arrow_array, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_value_boolean: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> Bool
+    var duckdb_value_int8: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> Int8
+    var duckdb_value_int16: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> Int16
+    var duckdb_value_int32: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> Int32
+    var duckdb_value_int64: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> Int64
+    var duckdb_value_hugeint: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> duckdb_hugeint
+    var duckdb_value_uhugeint: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> duckdb_uhugeint
+    var duckdb_value_decimal: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> duckdb_decimal
+    var duckdb_value_uint8: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> UInt8
+    var duckdb_value_uint16: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> UInt16
+    var duckdb_value_uint32: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> UInt32
+    var duckdb_value_uint64: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> UInt64
+    var duckdb_value_float: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> Float32
+    var duckdb_value_double: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> Float64
+    var duckdb_value_date: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> duckdb_date
+    var duckdb_value_time: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> duckdb_time
+    var duckdb_value_timestamp: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> duckdb_timestamp
+    var duckdb_value_interval: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> duckdb_interval
+    var duckdb_value_varchar: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> Pointer[c_char, MutUntrackedOrigin]
+    var duckdb_value_string: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> duckdb_string
+    var duckdb_value_varchar_internal: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> Pointer[c_char, MutUntrackedOrigin]
+    var duckdb_value_string_internal: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> duckdb_string
+    var duckdb_value_blob: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> duckdb_blob
+    var duckdb_value_is_null: def(Pointer[duckdb_result, ImmAnyOrigin], idx_t, idx_t) thin abi("C") -> Bool
+    var duckdb_execute_prepared_streaming: def(duckdb_prepared_statement, Pointer[duckdb_result, ImmAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_pending_prepared_streaming: def(duckdb_prepared_statement, Pointer[duckdb_pending_result, ImmAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_query_arrow: def(duckdb_connection, Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_arrow, ImmAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_query_arrow_schema: def(duckdb_arrow, Pointer[duckdb_arrow_schema, ImmAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_prepared_arrow_schema: def(duckdb_prepared_statement, Pointer[duckdb_arrow_schema, ImmAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_result_arrow_array: def(duckdb_result, duckdb_data_chunk, Pointer[duckdb_arrow_array, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_query_arrow_array: def(duckdb_arrow, Pointer[duckdb_arrow_array, ImmAnyOrigin]) thin abi("C") -> duckdb_state
     var duckdb_arrow_column_count: def(duckdb_arrow) thin abi("C") -> idx_t
     var duckdb_arrow_row_count: def(duckdb_arrow) thin abi("C") -> idx_t
     var duckdb_arrow_rows_changed: def(duckdb_arrow) thin abi("C") -> idx_t
-    var duckdb_query_arrow_error: def(duckdb_arrow) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
-    var duckdb_destroy_arrow: def(Pointer[duckdb_arrow, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_destroy_arrow_stream: def(Pointer[duckdb_arrow_stream, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_execute_prepared_arrow: def(duckdb_prepared_statement, Pointer[duckdb_arrow, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_arrow_scan: def(duckdb_connection, Pointer[c_char, ImmutAnyOrigin], duckdb_arrow_stream) thin abi("C") -> duckdb_state
-    var duckdb_arrow_array_scan: def(duckdb_connection, Pointer[c_char, ImmutAnyOrigin], duckdb_arrow_schema, duckdb_arrow_array, Pointer[duckdb_arrow_stream, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_query_arrow_error: def(duckdb_arrow) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
+    var duckdb_destroy_arrow: def(Pointer[duckdb_arrow, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_destroy_arrow_stream: def(Pointer[duckdb_arrow_stream, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_execute_prepared_arrow: def(duckdb_prepared_statement, Pointer[duckdb_arrow, ImmAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_arrow_scan: def(duckdb_connection, Pointer[c_char, ImmAnyOrigin], duckdb_arrow_stream) thin abi("C") -> duckdb_state
+    var duckdb_arrow_array_scan: def(duckdb_connection, Pointer[c_char, ImmAnyOrigin], duckdb_arrow_schema, duckdb_arrow_array, Pointer[duckdb_arrow_stream, ImmAnyOrigin]) thin abi("C") -> duckdb_state
     var duckdb_stream_fetch_chunk: def(duckdb_result) thin abi("C") -> duckdb_data_chunk
 
     # --- v1.5.6 ---
     var duckdb_create_instance_cache: def() thin abi("C") -> duckdb_instance_cache
-    var duckdb_get_or_create_from_cache: def(duckdb_instance_cache, Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_database, ImmutAnyOrigin], duckdb_config, Pointer[Pointer[c_char, MutAnyOrigin], MutAnyOrigin]) thin abi("C") -> duckdb_state
-    var duckdb_destroy_instance_cache: def(Pointer[duckdb_instance_cache, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_get_or_create_from_cache: def(duckdb_instance_cache, Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_database, ImmAnyOrigin], duckdb_config, Pointer[Pointer[c_char, MutAnyOrigin], MutAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_destroy_instance_cache: def(Pointer[duckdb_instance_cache, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_append_default_to_chunk: def(duckdb_appender, duckdb_data_chunk, idx_t, idx_t) thin abi("C") -> duckdb_state
     var duckdb_appender_error_data: def(duckdb_appender) thin abi("C") -> duckdb_error_data
-    var duckdb_appender_create_query: def(duckdb_connection, Pointer[c_char, ImmutAnyOrigin], idx_t, Pointer[duckdb_logical_type, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[Pointer[c_char, ImmutAnyOrigin], MutAnyOrigin], Pointer[duckdb_appender, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_appender_create_query: def(duckdb_connection, Pointer[c_char, ImmAnyOrigin], idx_t, Pointer[duckdb_logical_type, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[Pointer[c_char, ImmAnyOrigin], MutAnyOrigin], Pointer[duckdb_appender, ImmAnyOrigin]) thin abi("C") -> duckdb_state
     var duckdb_appender_clear: def(duckdb_appender) thin abi("C") -> duckdb_state
-    var duckdb_to_arrow_schema: def(duckdb_arrow_options, Pointer[duckdb_logical_type, ImmutAnyOrigin], Pointer[Pointer[c_char, ImmutAnyOrigin], MutAnyOrigin], idx_t, Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> duckdb_error_data
+    var duckdb_to_arrow_schema: def(duckdb_arrow_options, Pointer[duckdb_logical_type, ImmAnyOrigin], Pointer[Pointer[c_char, ImmAnyOrigin], MutAnyOrigin], idx_t, Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> duckdb_error_data
     var duckdb_data_chunk_to_arrow: def(duckdb_arrow_options, duckdb_data_chunk, Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> duckdb_error_data
-    var duckdb_schema_from_arrow: def(duckdb_connection, Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_arrow_converted_schema, ImmutAnyOrigin]) thin abi("C") -> duckdb_error_data
-    var duckdb_data_chunk_from_arrow: def(duckdb_connection, Pointer[NoneType, MutAnyOrigin], duckdb_arrow_converted_schema, Pointer[duckdb_data_chunk, ImmutAnyOrigin]) thin abi("C") -> duckdb_error_data
-    var duckdb_destroy_arrow_converted_schema: def(Pointer[duckdb_arrow_converted_schema, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_client_context_get_catalog: def(duckdb_client_context, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_catalog
-    var duckdb_catalog_get_type_name: def(duckdb_catalog) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
-    var duckdb_catalog_get_entry: def(duckdb_catalog, duckdb_client_context, duckdb_catalog_entry_type, Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_catalog_entry
-    var duckdb_destroy_catalog: def(Pointer[duckdb_catalog, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_schema_from_arrow: def(duckdb_connection, Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_arrow_converted_schema, ImmAnyOrigin]) thin abi("C") -> duckdb_error_data
+    var duckdb_data_chunk_from_arrow: def(duckdb_connection, Pointer[NoneType, MutAnyOrigin], duckdb_arrow_converted_schema, Pointer[duckdb_data_chunk, ImmAnyOrigin]) thin abi("C") -> duckdb_error_data
+    var duckdb_destroy_arrow_converted_schema: def(Pointer[duckdb_arrow_converted_schema, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_client_context_get_catalog: def(duckdb_client_context, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_catalog
+    var duckdb_catalog_get_type_name: def(duckdb_catalog) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
+    var duckdb_catalog_get_entry: def(duckdb_catalog, duckdb_client_context, duckdb_catalog_entry_type, Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_catalog_entry
+    var duckdb_destroy_catalog: def(Pointer[duckdb_catalog, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_catalog_entry_get_type: def(duckdb_catalog_entry) thin abi("C") -> duckdb_catalog_entry_type
-    var duckdb_catalog_entry_get_name: def(duckdb_catalog_entry) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
-    var duckdb_destroy_catalog_entry: def(Pointer[duckdb_catalog_entry, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_catalog_entry_get_name: def(duckdb_catalog_entry) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
+    var duckdb_destroy_catalog_entry: def(Pointer[duckdb_catalog_entry, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_create_config_option: def() thin abi("C") -> duckdb_config_option
-    var duckdb_destroy_config_option: def(Pointer[duckdb_config_option, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_config_option_set_name: def(duckdb_config_option, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_destroy_config_option: def(Pointer[duckdb_config_option, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_config_option_set_name: def(duckdb_config_option, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_config_option_set_type: def(duckdb_config_option, duckdb_logical_type) thin abi("C") -> NoneType
     var duckdb_config_option_set_default_value: def(duckdb_config_option, duckdb_value) thin abi("C") -> NoneType
     var duckdb_config_option_set_default_scope: def(duckdb_config_option, duckdb_config_option_scope) thin abi("C") -> NoneType
-    var duckdb_config_option_set_description: def(duckdb_config_option, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_config_option_set_description: def(duckdb_config_option, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_register_config_option: def(duckdb_connection, duckdb_config_option) thin abi("C") -> duckdb_state
-    var duckdb_client_context_get_config_option: def(duckdb_client_context, Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_config_option_scope, MutAnyOrigin]) thin abi("C") -> duckdb_value
+    var duckdb_client_context_get_config_option: def(duckdb_client_context, Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_config_option_scope, MutAnyOrigin]) thin abi("C") -> duckdb_value
     var duckdb_create_copy_function: def() thin abi("C") -> duckdb_copy_function
-    var duckdb_copy_function_set_name: def(duckdb_copy_function, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_copy_function_set_name: def(duckdb_copy_function, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_copy_function_set_extra_info: def(duckdb_copy_function, Pointer[NoneType, MutAnyOrigin], def(Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType) thin abi("C") -> NoneType
     var duckdb_register_copy_function: def(duckdb_connection, duckdb_copy_function) thin abi("C") -> duckdb_state
-    var duckdb_destroy_copy_function: def(Pointer[duckdb_copy_function, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_destroy_copy_function: def(Pointer[duckdb_copy_function, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_copy_function_set_bind: def(duckdb_copy_function, def(duckdb_copy_function_bind_info) thin abi("C") -> NoneType) thin abi("C") -> NoneType
-    var duckdb_copy_function_bind_set_error: def(duckdb_copy_function_bind_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_copy_function_bind_set_error: def(duckdb_copy_function_bind_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_copy_function_bind_get_extra_info: def(duckdb_copy_function_bind_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
     var duckdb_copy_function_bind_get_client_context: def(duckdb_copy_function_bind_info) thin abi("C") -> duckdb_client_context
     var duckdb_copy_function_bind_get_column_count: def(duckdb_copy_function_bind_info) thin abi("C") -> idx_t
@@ -1193,74 +1193,74 @@ struct duckdb_ext_api_v1:
     var duckdb_copy_function_bind_get_options: def(duckdb_copy_function_bind_info) thin abi("C") -> duckdb_value
     var duckdb_copy_function_bind_set_bind_data: def(duckdb_copy_function_bind_info, Pointer[NoneType, MutAnyOrigin], def(Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType) thin abi("C") -> NoneType
     var duckdb_copy_function_set_global_init: def(duckdb_copy_function, def(duckdb_copy_function_global_init_info) thin abi("C") -> NoneType) thin abi("C") -> NoneType
-    var duckdb_copy_function_global_init_set_error: def(duckdb_copy_function_global_init_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_copy_function_global_init_set_error: def(duckdb_copy_function_global_init_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_copy_function_global_init_get_extra_info: def(duckdb_copy_function_global_init_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
     var duckdb_copy_function_global_init_get_client_context: def(duckdb_copy_function_global_init_info) thin abi("C") -> duckdb_client_context
     var duckdb_copy_function_global_init_get_bind_data: def(duckdb_copy_function_global_init_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
     var duckdb_copy_function_global_init_set_global_state: def(duckdb_copy_function_global_init_info, Pointer[NoneType, MutAnyOrigin], def(Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType) thin abi("C") -> NoneType
-    var duckdb_copy_function_global_init_get_file_path: def(duckdb_copy_function_global_init_info) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    var duckdb_copy_function_global_init_get_file_path: def(duckdb_copy_function_global_init_info) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
     var duckdb_copy_function_set_sink: def(duckdb_copy_function, def(duckdb_copy_function_sink_info, duckdb_data_chunk) thin abi("C") -> NoneType) thin abi("C") -> NoneType
-    var duckdb_copy_function_sink_set_error: def(duckdb_copy_function_sink_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_copy_function_sink_set_error: def(duckdb_copy_function_sink_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_copy_function_sink_get_extra_info: def(duckdb_copy_function_sink_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
     var duckdb_copy_function_sink_get_client_context: def(duckdb_copy_function_sink_info) thin abi("C") -> duckdb_client_context
     var duckdb_copy_function_sink_get_bind_data: def(duckdb_copy_function_sink_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
     var duckdb_copy_function_sink_get_global_state: def(duckdb_copy_function_sink_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
     var duckdb_copy_function_set_finalize: def(duckdb_copy_function, def(duckdb_copy_function_finalize_info) thin abi("C") -> NoneType) thin abi("C") -> NoneType
-    var duckdb_copy_function_finalize_set_error: def(duckdb_copy_function_finalize_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_copy_function_finalize_set_error: def(duckdb_copy_function_finalize_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_copy_function_finalize_get_extra_info: def(duckdb_copy_function_finalize_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
     var duckdb_copy_function_finalize_get_client_context: def(duckdb_copy_function_finalize_info) thin abi("C") -> duckdb_client_context
     var duckdb_copy_function_finalize_get_bind_data: def(duckdb_copy_function_finalize_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
     var duckdb_copy_function_finalize_get_global_state: def(duckdb_copy_function_finalize_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
     var duckdb_copy_function_set_copy_from_function: def(duckdb_copy_function, duckdb_table_function) thin abi("C") -> NoneType
     var duckdb_table_function_bind_get_result_column_count: def(duckdb_bind_info) thin abi("C") -> idx_t
-    var duckdb_table_function_bind_get_result_column_name: def(duckdb_bind_info, idx_t) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    var duckdb_table_function_bind_get_result_column_name: def(duckdb_bind_info, idx_t) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
     var duckdb_table_function_bind_get_result_column_type: def(duckdb_bind_info, idx_t) thin abi("C") -> duckdb_logical_type
-    var duckdb_create_error_data: def(duckdb_error_type, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_error_data
-    var duckdb_destroy_error_data: def(Pointer[duckdb_error_data, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_create_error_data: def(duckdb_error_type, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_error_data
+    var duckdb_destroy_error_data: def(Pointer[duckdb_error_data, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_error_data_error_type: def(duckdb_error_data) thin abi("C") -> duckdb_error_type
-    var duckdb_error_data_message: def(duckdb_error_data) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    var duckdb_error_data_message: def(duckdb_error_data) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
     var duckdb_error_data_has_error: def(duckdb_error_data) thin abi("C") -> Bool
-    var duckdb_destroy_expression: def(Pointer[duckdb_expression, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_destroy_expression: def(Pointer[duckdb_expression, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_expression_return_type: def(duckdb_expression) thin abi("C") -> duckdb_logical_type
     var duckdb_expression_is_foldable: def(duckdb_expression) thin abi("C") -> Bool
-    var duckdb_expression_fold: def(duckdb_client_context, duckdb_expression, Pointer[duckdb_value, ImmutAnyOrigin]) thin abi("C") -> duckdb_error_data
+    var duckdb_expression_fold: def(duckdb_client_context, duckdb_expression, Pointer[duckdb_value, ImmAnyOrigin]) thin abi("C") -> duckdb_error_data
     var duckdb_client_context_get_file_system: def(duckdb_client_context) thin abi("C") -> duckdb_file_system
-    var duckdb_destroy_file_system: def(Pointer[duckdb_file_system, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_file_system_open: def(duckdb_file_system, Pointer[c_char, ImmutAnyOrigin], duckdb_file_open_options, Pointer[duckdb_file_handle, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    var duckdb_destroy_file_system: def(Pointer[duckdb_file_system, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_file_system_open: def(duckdb_file_system, Pointer[c_char, ImmAnyOrigin], duckdb_file_open_options, Pointer[duckdb_file_handle, ImmAnyOrigin]) thin abi("C") -> duckdb_state
     var duckdb_file_system_error_data: def(duckdb_file_system) thin abi("C") -> duckdb_error_data
     var duckdb_create_file_open_options: def() thin abi("C") -> duckdb_file_open_options
     var duckdb_file_open_options_set_flag: def(duckdb_file_open_options, duckdb_file_flag, Bool) thin abi("C") -> duckdb_state
-    var duckdb_destroy_file_open_options: def(Pointer[duckdb_file_open_options, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_destroy_file_handle: def(Pointer[duckdb_file_handle, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_destroy_file_open_options: def(Pointer[duckdb_file_open_options, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_destroy_file_handle: def(Pointer[duckdb_file_handle, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_file_handle_error_data: def(duckdb_file_handle) thin abi("C") -> duckdb_error_data
     var duckdb_file_handle_close: def(duckdb_file_handle) thin abi("C") -> duckdb_state
     var duckdb_file_handle_read: def(duckdb_file_handle, Pointer[NoneType, MutAnyOrigin], Int64) thin abi("C") -> Int64
-    var duckdb_file_handle_write: def(duckdb_file_handle, Pointer[NoneType, ImmutAnyOrigin], Int64) thin abi("C") -> Int64
+    var duckdb_file_handle_write: def(duckdb_file_handle, Pointer[NoneType, ImmAnyOrigin], Int64) thin abi("C") -> Int64
     var duckdb_file_handle_seek: def(duckdb_file_handle, Int64) thin abi("C") -> duckdb_state
     var duckdb_file_handle_tell: def(duckdb_file_handle) thin abi("C") -> Int64
     var duckdb_file_handle_sync: def(duckdb_file_handle) thin abi("C") -> duckdb_state
     var duckdb_file_handle_size: def(duckdb_file_handle) thin abi("C") -> Int64
     var duckdb_geometry_type_get_crs: def(duckdb_logical_type) thin abi("C") -> Pointer[c_char, MutUntrackedOrigin]
     var duckdb_create_log_storage: def() thin abi("C") -> duckdb_log_storage
-    var duckdb_destroy_log_storage: def(Pointer[duckdb_log_storage, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_log_storage_set_write_log_entry: def(duckdb_log_storage, def(Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_timestamp, MutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType) thin abi("C") -> NoneType
+    var duckdb_destroy_log_storage: def(Pointer[duckdb_log_storage, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_log_storage_set_write_log_entry: def(duckdb_log_storage, def(Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_timestamp, MutAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType) thin abi("C") -> NoneType
     var duckdb_log_storage_set_extra_data: def(duckdb_log_storage, Pointer[NoneType, MutAnyOrigin], def(Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType) thin abi("C") -> NoneType
-    var duckdb_log_storage_set_name: def(duckdb_log_storage, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_log_storage_set_name: def(duckdb_log_storage, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_register_log_storage: def(duckdb_database, duckdb_log_storage) thin abi("C") -> duckdb_state
     var duckdb_client_context_get_connection_id: def(duckdb_client_context) thin abi("C") -> idx_t
-    var duckdb_destroy_client_context: def(Pointer[duckdb_client_context, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_connection_get_client_context: def(duckdb_connection, Pointer[duckdb_client_context, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_get_table_names: def(duckdb_connection, Pointer[c_char, ImmutAnyOrigin], Bool) thin abi("C") -> duckdb_value
-    var duckdb_connection_get_arrow_options: def(duckdb_connection, Pointer[duckdb_arrow_options, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_destroy_arrow_options: def(Pointer[duckdb_arrow_options, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_destroy_client_context: def(Pointer[duckdb_client_context, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_connection_get_client_context: def(duckdb_connection, Pointer[duckdb_client_context, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_get_table_names: def(duckdb_connection, Pointer[c_char, ImmAnyOrigin], Bool) thin abi("C") -> duckdb_value
+    var duckdb_connection_get_arrow_options: def(duckdb_connection, Pointer[duckdb_arrow_options, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_destroy_arrow_options: def(Pointer[duckdb_arrow_options, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_prepared_statement_column_count: def(duckdb_prepared_statement) thin abi("C") -> idx_t
-    var duckdb_prepared_statement_column_name: def(duckdb_prepared_statement, idx_t) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    var duckdb_prepared_statement_column_name: def(duckdb_prepared_statement, idx_t) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
     var duckdb_prepared_statement_column_logical_type: def(duckdb_prepared_statement, idx_t) thin abi("C") -> duckdb_logical_type
     var duckdb_prepared_statement_column_type: def(duckdb_prepared_statement, idx_t) thin abi("C") -> duckdb_type
-    var duckdb_result_get_arrow_options: def(Pointer[duckdb_result, ImmutAnyOrigin]) thin abi("C") -> duckdb_arrow_options
+    var duckdb_result_get_arrow_options: def(Pointer[duckdb_result, ImmAnyOrigin]) thin abi("C") -> duckdb_arrow_options
     var duckdb_scalar_function_set_bind: def(duckdb_scalar_function, def(duckdb_bind_info) thin abi("C") -> NoneType) thin abi("C") -> NoneType
-    var duckdb_scalar_function_bind_set_error: def(duckdb_bind_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_scalar_function_get_client_context: def(duckdb_bind_info, Pointer[duckdb_client_context, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_scalar_function_bind_set_error: def(duckdb_bind_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_scalar_function_get_client_context: def(duckdb_bind_info, Pointer[duckdb_client_context, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_scalar_function_set_bind_data: def(duckdb_bind_info, Pointer[NoneType, MutAnyOrigin], def(Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType) thin abi("C") -> NoneType
     var duckdb_scalar_function_get_bind_data: def(duckdb_function_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
     var duckdb_scalar_function_bind_get_extra_info: def(duckdb_bind_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
@@ -1269,22 +1269,22 @@ struct duckdb_ext_api_v1:
     var duckdb_scalar_function_set_bind_data_copy: def(duckdb_bind_info, def(Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_scalar_function_get_state: def(duckdb_function_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
     var duckdb_scalar_function_set_init: def(duckdb_scalar_function, def(duckdb_init_info) thin abi("C") -> NoneType) thin abi("C") -> NoneType
-    var duckdb_scalar_function_init_set_error: def(duckdb_init_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_scalar_function_init_set_error: def(duckdb_init_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_scalar_function_init_set_state: def(duckdb_init_info, Pointer[NoneType, MutAnyOrigin], def(Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType) thin abi("C") -> NoneType
-    var duckdb_scalar_function_init_get_client_context: def(duckdb_init_info, Pointer[duckdb_client_context, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_scalar_function_init_get_client_context: def(duckdb_init_info, Pointer[duckdb_client_context, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_scalar_function_init_get_bind_data: def(duckdb_init_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
     var duckdb_scalar_function_init_get_extra_info: def(duckdb_init_info) thin abi("C") -> Pointer[NoneType, MutUntrackedOrigin]
     var duckdb_value_to_string: def(duckdb_value) thin abi("C") -> Pointer[c_char, MutUntrackedOrigin]
-    var duckdb_valid_utf8_check: def(Pointer[c_char, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_error_data
+    var duckdb_valid_utf8_check: def(Pointer[c_char, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_error_data
     var duckdb_table_description_get_column_count: def(duckdb_table_description) thin abi("C") -> idx_t
     var duckdb_table_description_get_column_type: def(duckdb_table_description, idx_t) thin abi("C") -> duckdb_logical_type
-    var duckdb_table_function_get_client_context: def(duckdb_bind_info, Pointer[duckdb_client_context, ImmutAnyOrigin]) thin abi("C") -> NoneType
-    var duckdb_create_map_value: def(duckdb_logical_type, Pointer[duckdb_value, ImmutAnyOrigin], Pointer[duckdb_value, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_value
+    var duckdb_table_function_get_client_context: def(duckdb_bind_info, Pointer[duckdb_client_context, ImmAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_create_map_value: def(duckdb_logical_type, Pointer[duckdb_value, ImmAnyOrigin], Pointer[duckdb_value, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_value
     var duckdb_create_union_value: def(duckdb_logical_type, idx_t, duckdb_value) thin abi("C") -> duckdb_value
     var duckdb_create_time_ns: def(duckdb_time_ns) thin abi("C") -> duckdb_value
     var duckdb_get_time_ns: def(duckdb_value) thin abi("C") -> duckdb_time_ns
     var duckdb_create_vector: def(duckdb_logical_type, idx_t) thin abi("C") -> duckdb_vector
-    var duckdb_destroy_vector: def(Pointer[duckdb_vector, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    var duckdb_destroy_vector: def(Pointer[duckdb_vector, ImmAnyOrigin]) thin abi("C") -> NoneType
     var duckdb_slice_vector: def(duckdb_vector, duckdb_selection_vector, idx_t) thin abi("C") -> NoneType
     var duckdb_vector_reference_value: def(duckdb_vector, duckdb_value) thin abi("C") -> NoneType
     var duckdb_vector_reference_vector: def(duckdb_vector, duckdb_vector) thin abi("C") -> NoneType
@@ -1292,7 +1292,7 @@ struct duckdb_ext_api_v1:
     var duckdb_destroy_selection_vector: def(duckdb_selection_vector) thin abi("C") -> NoneType
     var duckdb_selection_vector_get_data_ptr: def(duckdb_selection_vector) thin abi("C") -> Pointer[UInt32, MutUntrackedOrigin]
     var duckdb_vector_copy_sel: def(duckdb_vector, duckdb_vector, duckdb_selection_vector, idx_t, idx_t, idx_t) thin abi("C") -> NoneType
-    var duckdb_unsafe_vector_assign_string_element_len: def(duckdb_vector, idx_t, Pointer[c_char, ImmutAnyOrigin], idx_t) thin abi("C") -> NoneType
+    var duckdb_unsafe_vector_assign_string_element_len: def(duckdb_vector, idx_t, Pointer[c_char, ImmAnyOrigin], idx_t) thin abi("C") -> NoneType
 
 
 # ===-----------------------------------------------------------------------===#
@@ -3419,7 +3419,7 @@ struct LibDuckDB(Movable):
 
     def duckdb_library_version(
         self,
-    ) -> Pointer[c_char, ImmutAnyOrigin]:
+    ) -> Pointer[c_char, ImmAnyOrigin]:
         """
         Returns the version of the linked DuckDB, with a version postfix for dev versions.
 
@@ -3456,8 +3456,8 @@ struct LibDuckDB(Movable):
     def duckdb_get_config_flag[out_name_origin: MutOrigin, out_description_origin: MutOrigin](
         self,
         index: UInt,
-        out_name: Pointer[Pointer[c_char, ImmutAnyOrigin], out_name_origin],
-        out_description: Pointer[Pointer[c_char, ImmutAnyOrigin], out_description_origin],
+        out_name: Pointer[Pointer[c_char, ImmAnyOrigin], out_name_origin],
+        out_description: Pointer[Pointer[c_char, ImmAnyOrigin], out_description_origin],
     ) -> duckdb_state:
         """
         Obtains a human-readable name and description of a specific configuration option. This can be used to e.g.
@@ -3635,7 +3635,7 @@ struct LibDuckDB(Movable):
         self,
         result: Pointer[duckdb_result, result_origin],
         col: idx_t,
-    ) -> Pointer[c_char, ImmutAnyOrigin]:
+    ) -> Pointer[c_char, ImmAnyOrigin]:
         """
         Returns the column name of the specified column. The result should not need to be freed; the column names will
         automatically be destroyed when the result is destroyed.
@@ -3710,7 +3710,7 @@ struct LibDuckDB(Movable):
     def duckdb_result_error[result_origin: ImmOrigin](
         self,
         result: Pointer[duckdb_result, result_origin],
-    ) -> Pointer[c_char, ImmutAnyOrigin]:
+    ) -> Pointer[c_char, ImmAnyOrigin]:
         """
         Returns the error message contained within the result. The error is only set if `duckdb_query` returns `DuckDBError`.
 
@@ -3782,7 +3782,7 @@ struct LibDuckDB(Movable):
     def duckdb_error_data_message(
         self,
         error_data: duckdb_error_data,
-    ) -> Pointer[c_char, ImmutAnyOrigin]:
+    ) -> Pointer[c_char, ImmAnyOrigin]:
         """
         Returns the error message of the error data. Must not be freed.
         """
@@ -3848,7 +3848,7 @@ struct LibDuckDB(Movable):
     def duckdb_string_t_data[string_origin: MutOrigin](
         self,
         string: Pointer[duckdb_string_t, string_origin],
-    ) -> Pointer[c_char, ImmutAnyOrigin]:
+    ) -> Pointer[c_char, ImmAnyOrigin]:
         """
         Get a pointer to the string data of a string.
         """
@@ -4088,7 +4088,7 @@ struct LibDuckDB(Movable):
     def duckdb_prepare_error(
         self,
         prepared_statement: duckdb_prepared_statement,
-    ) -> Pointer[c_char, ImmutAnyOrigin]:
+    ) -> Pointer[c_char, ImmAnyOrigin]:
         """
         Returns the error message associated with the given prepared statement.
         If the prepared statement has no error message, this returns `nullptr` instead.
@@ -4112,7 +4112,7 @@ struct LibDuckDB(Movable):
         self,
         prepared_statement: duckdb_prepared_statement,
         index: idx_t,
-    ) -> Pointer[c_char, ImmutAnyOrigin]:
+    ) -> Pointer[c_char, ImmAnyOrigin]:
         """
         Returns the name used to identify the parameter
         The returned string should be freed using `duckdb_free`.
@@ -4178,7 +4178,7 @@ struct LibDuckDB(Movable):
         self,
         prepared_statement: duckdb_prepared_statement,
         col_idx: idx_t,
-    ) -> Pointer[c_char, ImmutAnyOrigin]:
+    ) -> Pointer[c_char, ImmAnyOrigin]:
         """
         Returns the name of the specified column of the result of the prepared_statement.
         The returned string should be freed using `duckdb_free`.
@@ -4543,7 +4543,7 @@ struct LibDuckDB(Movable):
     def duckdb_extract_statements_error(
         self,
         extracted_statements: duckdb_extracted_statements,
-    ) -> Pointer[c_char, ImmutAnyOrigin]:
+    ) -> Pointer[c_char, ImmAnyOrigin]:
         """
         Returns the error message contained within the extracted statements.
         The result of this function must not be freed. It will be cleaned up when `duckdb_destroy_extracted` is called.
@@ -4600,7 +4600,7 @@ struct LibDuckDB(Movable):
     def duckdb_pending_error(
         self,
         pending_result: duckdb_pending_result,
-    ) -> Pointer[c_char, ImmutAnyOrigin]:
+    ) -> Pointer[c_char, ImmAnyOrigin]:
         """
         Returns the error message contained within the pending result.
 
@@ -5477,7 +5477,7 @@ struct LibDuckDB(Movable):
     def duckdb_create_union_type[member_types_origin: ImmOrigin, member_names_origin: MutOrigin](
         self,
         member_types: Pointer[duckdb_logical_type, member_types_origin],
-        member_names: Pointer[Pointer[c_char, ImmutAnyOrigin], member_names_origin],
+        member_names: Pointer[Pointer[c_char, ImmAnyOrigin], member_names_origin],
         member_count: idx_t,
     ) -> duckdb_logical_type:
         """
@@ -5489,7 +5489,7 @@ struct LibDuckDB(Movable):
     def duckdb_create_struct_type[member_types_origin: ImmOrigin, member_names_origin: MutOrigin](
         self,
         member_types: Pointer[duckdb_logical_type, member_types_origin],
-        member_names: Pointer[Pointer[c_char, ImmutAnyOrigin], member_names_origin],
+        member_names: Pointer[Pointer[c_char, ImmAnyOrigin], member_names_origin],
         member_count: idx_t,
     ) -> duckdb_logical_type:
         """
@@ -5500,7 +5500,7 @@ struct LibDuckDB(Movable):
 
     def duckdb_create_enum_type[member_names_origin: MutOrigin](
         self,
-        member_names: Pointer[Pointer[c_char, ImmutAnyOrigin], member_names_origin],
+        member_names: Pointer[Pointer[c_char, ImmAnyOrigin], member_names_origin],
         member_count: idx_t,
     ) -> duckdb_logical_type:
         """
@@ -7015,7 +7015,7 @@ struct LibDuckDB(Movable):
         self,
         info: duckdb_bind_info,
         col_idx: idx_t,
-    ) -> Pointer[c_char, ImmutAnyOrigin]:
+    ) -> Pointer[c_char, ImmAnyOrigin]:
         """
         Retrieves the name of a result column of a table function.
 
@@ -7047,7 +7047,7 @@ struct LibDuckDB(Movable):
     def duckdb_add_replacement_scan[extra_data_origin: MutOrigin](
         self,
         db: duckdb_database,
-        replacement: def(duckdb_replacement_scan_info, Pointer[c_char, ImmutAnyOrigin], Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType,
+        replacement: def(duckdb_replacement_scan_info, Pointer[c_char, ImmAnyOrigin], Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType,
         extra_data: Pointer[NoneType, extra_data_origin],
         delete_callback: def(Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType,
     ) -> NoneType:
@@ -7128,7 +7128,7 @@ struct LibDuckDB(Movable):
         column_count: idx_t,
         types: Pointer[duckdb_logical_type, types_origin],
         table_name: Pointer[c_char, table_name_origin],
-        column_names: Pointer[Pointer[c_char, ImmutAnyOrigin], column_names_origin],
+        column_names: Pointer[Pointer[c_char, ImmAnyOrigin], column_names_origin],
         out_appender: Pointer[duckdb_appender, out_appender_origin],
     ) -> duckdb_state:
         """
@@ -7552,7 +7552,7 @@ struct LibDuckDB(Movable):
     def duckdb_table_description_error(
         self,
         table_description: duckdb_table_description,
-    ) -> Pointer[c_char, ImmutAnyOrigin]:
+    ) -> Pointer[c_char, ImmAnyOrigin]:
         """
         Returns the error message associated with the given table_description.
         If the table_description has no error message, this returns `nullptr` instead.
@@ -7611,7 +7611,7 @@ struct LibDuckDB(Movable):
         self,
         arrow_options: duckdb_arrow_options,
         types: Pointer[duckdb_logical_type, types_origin],
-        names: Pointer[Pointer[c_char, ImmutAnyOrigin], names_origin],
+        names: Pointer[Pointer[c_char, ImmAnyOrigin], names_origin],
         column_count: idx_t,
         out_schema: Pointer[NoneType, out_schema_origin],
     ) -> duckdb_error_data:
@@ -8415,7 +8415,7 @@ struct LibDuckDB(Movable):
     def duckdb_copy_function_global_init_get_file_path(
         self,
         info: duckdb_copy_function_global_init_info,
-    ) -> Pointer[c_char, ImmutAnyOrigin]:
+    ) -> Pointer[c_char, ImmAnyOrigin]:
         """
         Retrieves the file path provided to the `COPY ... TO` function.
 
@@ -8588,7 +8588,7 @@ struct LibDuckDB(Movable):
     def duckdb_catalog_get_type_name(
         self,
         catalog: duckdb_catalog,
-    ) -> Pointer[c_char, ImmutAnyOrigin]:
+    ) -> Pointer[c_char, ImmAnyOrigin]:
         """
         Retrieve the "type name" of the given catalog.
         E.g. for a DuckDB database, this returns 'duckdb'.
@@ -8633,7 +8633,7 @@ struct LibDuckDB(Movable):
     def duckdb_catalog_entry_get_name(
         self,
         entry: duckdb_catalog_entry,
-    ) -> Pointer[c_char, ImmutAnyOrigin]:
+    ) -> Pointer[c_char, ImmAnyOrigin]:
         """
         Get the name of the given catalog entry.
         """
@@ -8675,7 +8675,7 @@ struct LibDuckDB(Movable):
     def duckdb_log_storage_set_write_log_entry(
         self,
         log_storage: duckdb_log_storage,
-        function_: def(Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_timestamp, MutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType,
+        function_: def(Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_timestamp, MutAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType,
     ) -> NoneType:
         """
         Sets the callback function for writing log entries.
@@ -8726,37 +8726,37 @@ comptime _duckdb_create_instance_cache = _dylib_function["duckdb_create_instance
 
 # [ext_api: v1.5.6]
 comptime _duckdb_get_or_create_from_cache = _dylib_function["duckdb_get_or_create_from_cache",
-    def(duckdb_instance_cache, Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_database, ImmutAnyOrigin], duckdb_config, Pointer[Pointer[c_char, MutAnyOrigin], MutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(duckdb_instance_cache, Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_database, ImmAnyOrigin], duckdb_config, Pointer[Pointer[c_char, MutAnyOrigin], MutAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.5.6]
 comptime _duckdb_destroy_instance_cache = _dylib_function["duckdb_destroy_instance_cache",
-    def(Pointer[duckdb_instance_cache, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_instance_cache, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_open = _dylib_function["duckdb_open",
-    def(Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_database, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_database, ImmAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_open_ext = _dylib_function["duckdb_open_ext",
-    def(Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_database, ImmutAnyOrigin], duckdb_config, Pointer[Pointer[c_char, MutAnyOrigin], MutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_database, ImmAnyOrigin], duckdb_config, Pointer[Pointer[c_char, MutAnyOrigin], MutAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_close = _dylib_function["duckdb_close",
-    def(Pointer[duckdb_database, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_database, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_library_version = _dylib_function["duckdb_library_version",
-    def() thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    def() thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_create_config = _dylib_function["duckdb_create_config",
-    def(Pointer[duckdb_config, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(Pointer[duckdb_config, ImmAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
@@ -8766,17 +8766,17 @@ comptime _duckdb_config_count = _dylib_function["duckdb_config_count",
 
 # [ext_api: v1.2.0]
 comptime _duckdb_get_config_flag = _dylib_function["duckdb_get_config_flag",
-    def(UInt, Pointer[Pointer[c_char, ImmutAnyOrigin], MutAnyOrigin], Pointer[Pointer[c_char, ImmutAnyOrigin], MutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(UInt, Pointer[Pointer[c_char, ImmAnyOrigin], MutAnyOrigin], Pointer[Pointer[c_char, ImmAnyOrigin], MutAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_set_config = _dylib_function["duckdb_set_config",
-    def(duckdb_config, Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(duckdb_config, Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_destroy_config = _dylib_function["duckdb_destroy_config",
-    def(Pointer[duckdb_config, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_config, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 
@@ -8786,7 +8786,7 @@ comptime _duckdb_destroy_config = _dylib_function["duckdb_destroy_config",
 
 # [ext_api: v1.2.0]
 comptime _duckdb_connect = _dylib_function["duckdb_connect",
-    def(duckdb_database, Pointer[duckdb_connection, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(duckdb_database, Pointer[duckdb_connection, ImmAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
@@ -8801,17 +8801,17 @@ comptime _duckdb_query_progress = _dylib_function["duckdb_query_progress",
 
 # [ext_api: v1.2.0]
 comptime _duckdb_disconnect = _dylib_function["duckdb_disconnect",
-    def(Pointer[duckdb_connection, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_connection, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
 comptime _duckdb_connection_get_client_context = _dylib_function["duckdb_connection_get_client_context",
-    def(duckdb_connection, Pointer[duckdb_client_context, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_connection, Pointer[duckdb_client_context, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
 comptime _duckdb_connection_get_arrow_options = _dylib_function["duckdb_connection_get_arrow_options",
-    def(duckdb_connection, Pointer[duckdb_arrow_options, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_connection, Pointer[duckdb_arrow_options, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
@@ -8821,17 +8821,17 @@ comptime _duckdb_client_context_get_connection_id = _dylib_function["duckdb_clie
 
 # [ext_api: v1.5.6]
 comptime _duckdb_destroy_client_context = _dylib_function["duckdb_destroy_client_context",
-    def(Pointer[duckdb_client_context, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_client_context, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
 comptime _duckdb_destroy_arrow_options = _dylib_function["duckdb_destroy_arrow_options",
-    def(Pointer[duckdb_arrow_options, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_arrow_options, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
 comptime _duckdb_get_table_names = _dylib_function["duckdb_get_table_names",
-    def(duckdb_connection, Pointer[c_char, ImmutAnyOrigin], Bool) thin abi("C") -> duckdb_value
+    def(duckdb_connection, Pointer[c_char, ImmAnyOrigin], Bool) thin abi("C") -> duckdb_value
 ]
 
 
@@ -8841,22 +8841,22 @@ comptime _duckdb_get_table_names = _dylib_function["duckdb_get_table_names",
 
 # [ext_api: v1.2.0]
 comptime _duckdb_query = _dylib_function["duckdb_query",
-    def(duckdb_connection, Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_result, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(duckdb_connection, Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_result, ImmAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_destroy_result = _dylib_function["duckdb_destroy_result",
-    def(Pointer[duckdb_result, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_result, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_column_name = _dylib_function["duckdb_column_name",
-    def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    def(Pointer[duckdb_result, ImmAnyOrigin], idx_t) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_column_type = _dylib_function["duckdb_column_type",
-    def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_type
+    def(Pointer[duckdb_result, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_type
 ]
 
 # [ext_api: v1.2.0]
@@ -8866,32 +8866,32 @@ comptime _duckdb_result_statement_type = _dylib_function["duckdb_result_statemen
 
 # [ext_api: v1.2.0]
 comptime _duckdb_column_logical_type = _dylib_function["duckdb_column_logical_type",
-    def(Pointer[duckdb_result, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_logical_type
+    def(Pointer[duckdb_result, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_logical_type
 ]
 
 # [ext_api: v1.5.6]
 comptime _duckdb_result_get_arrow_options = _dylib_function["duckdb_result_get_arrow_options",
-    def(Pointer[duckdb_result, ImmutAnyOrigin]) thin abi("C") -> duckdb_arrow_options
+    def(Pointer[duckdb_result, ImmAnyOrigin]) thin abi("C") -> duckdb_arrow_options
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_column_count = _dylib_function["duckdb_column_count",
-    def(Pointer[duckdb_result, ImmutAnyOrigin]) thin abi("C") -> idx_t
+    def(Pointer[duckdb_result, ImmAnyOrigin]) thin abi("C") -> idx_t
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_rows_changed = _dylib_function["duckdb_rows_changed",
-    def(Pointer[duckdb_result, ImmutAnyOrigin]) thin abi("C") -> idx_t
+    def(Pointer[duckdb_result, ImmAnyOrigin]) thin abi("C") -> idx_t
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_result_error = _dylib_function["duckdb_result_error",
-    def(Pointer[duckdb_result, ImmutAnyOrigin]) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    def(Pointer[duckdb_result, ImmAnyOrigin]) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_result_error_type = _dylib_function["duckdb_result_error_type",
-    def(Pointer[duckdb_result, ImmutAnyOrigin]) thin abi("C") -> duckdb_error_type
+    def(Pointer[duckdb_result, ImmAnyOrigin]) thin abi("C") -> duckdb_error_type
 ]
 
 # [ext_api: v1.2.0]
@@ -8906,12 +8906,12 @@ comptime _duckdb_fetch_chunk = _dylib_function["duckdb_fetch_chunk",
 
 # [ext_api: v1.5.6]
 comptime _duckdb_create_error_data = _dylib_function["duckdb_create_error_data",
-    def(duckdb_error_type, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_error_data
+    def(duckdb_error_type, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_error_data
 ]
 
 # [ext_api: v1.5.6]
 comptime _duckdb_destroy_error_data = _dylib_function["duckdb_destroy_error_data",
-    def(Pointer[duckdb_error_data, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_error_data, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
@@ -8921,7 +8921,7 @@ comptime _duckdb_error_data_error_type = _dylib_function["duckdb_error_data_erro
 
 # [ext_api: v1.5.6]
 comptime _duckdb_error_data_message = _dylib_function["duckdb_error_data_message",
-    def(duckdb_error_data) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    def(duckdb_error_data) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
 ]
 
 # [ext_api: v1.5.6]
@@ -8956,12 +8956,12 @@ comptime _duckdb_string_t_length = _dylib_function["duckdb_string_t_length",
 
 # [ext_api: v1.2.0]
 comptime _duckdb_string_t_data = _dylib_function["duckdb_string_t_data",
-    def(Pointer[duckdb_string_t, MutAnyOrigin]) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    def(Pointer[duckdb_string_t, MutAnyOrigin]) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
 ]
 
 # [ext_api: v1.5.6]
 comptime _duckdb_valid_utf8_check = _dylib_function["duckdb_valid_utf8_check",
-    def(Pointer[c_char, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_error_data
+    def(Pointer[c_char, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_error_data
 ]
 
 
@@ -9071,17 +9071,17 @@ comptime _duckdb_decimal_to_double = _dylib_function["duckdb_decimal_to_double",
 
 # [ext_api: v1.2.0]
 comptime _duckdb_prepare = _dylib_function["duckdb_prepare",
-    def(duckdb_connection, Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_prepared_statement, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(duckdb_connection, Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_prepared_statement, ImmAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_destroy_prepare = _dylib_function["duckdb_destroy_prepare",
-    def(Pointer[duckdb_prepared_statement, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_prepared_statement, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_prepare_error = _dylib_function["duckdb_prepare_error",
-    def(duckdb_prepared_statement) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    def(duckdb_prepared_statement) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
 ]
 
 # [ext_api: v1.2.0]
@@ -9091,7 +9091,7 @@ comptime _duckdb_nparams = _dylib_function["duckdb_nparams",
 
 # [ext_api: v1.2.0]
 comptime _duckdb_parameter_name = _dylib_function["duckdb_parameter_name",
-    def(duckdb_prepared_statement, idx_t) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    def(duckdb_prepared_statement, idx_t) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
 ]
 
 # [ext_api: v1.2.0]
@@ -9121,7 +9121,7 @@ comptime _duckdb_prepared_statement_column_count = _dylib_function["duckdb_prepa
 
 # [ext_api: v1.5.6]
 comptime _duckdb_prepared_statement_column_name = _dylib_function["duckdb_prepared_statement_column_name",
-    def(duckdb_prepared_statement, idx_t) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    def(duckdb_prepared_statement, idx_t) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
 ]
 
 # [ext_api: v1.5.6]
@@ -9141,7 +9141,7 @@ comptime _duckdb_bind_value = _dylib_function["duckdb_bind_value",
 
 # [ext_api: v1.2.0]
 comptime _duckdb_bind_parameter_index = _dylib_function["duckdb_bind_parameter_index",
-    def(duckdb_prepared_statement, Pointer[idx_t, MutAnyOrigin], Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(duckdb_prepared_statement, Pointer[idx_t, MutAnyOrigin], Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
@@ -9241,17 +9241,17 @@ comptime _duckdb_bind_interval = _dylib_function["duckdb_bind_interval",
 
 # [ext_api: v1.2.0]
 comptime _duckdb_bind_varchar = _dylib_function["duckdb_bind_varchar",
-    def(duckdb_prepared_statement, idx_t, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(duckdb_prepared_statement, idx_t, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_bind_varchar_length = _dylib_function["duckdb_bind_varchar_length",
-    def(duckdb_prepared_statement, idx_t, Pointer[c_char, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_state
+    def(duckdb_prepared_statement, idx_t, Pointer[c_char, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_bind_blob = _dylib_function["duckdb_bind_blob",
-    def(duckdb_prepared_statement, idx_t, Pointer[NoneType, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_state
+    def(duckdb_prepared_statement, idx_t, Pointer[NoneType, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
@@ -9261,27 +9261,27 @@ comptime _duckdb_bind_null = _dylib_function["duckdb_bind_null",
 
 # [ext_api: v1.2.0]
 comptime _duckdb_execute_prepared = _dylib_function["duckdb_execute_prepared",
-    def(duckdb_prepared_statement, Pointer[duckdb_result, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(duckdb_prepared_statement, Pointer[duckdb_result, ImmAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_extract_statements = _dylib_function["duckdb_extract_statements",
-    def(duckdb_connection, Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_extracted_statements, ImmutAnyOrigin]) thin abi("C") -> idx_t
+    def(duckdb_connection, Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_extracted_statements, ImmAnyOrigin]) thin abi("C") -> idx_t
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_prepare_extracted_statement = _dylib_function["duckdb_prepare_extracted_statement",
-    def(duckdb_connection, duckdb_extracted_statements, idx_t, Pointer[duckdb_prepared_statement, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(duckdb_connection, duckdb_extracted_statements, idx_t, Pointer[duckdb_prepared_statement, ImmAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_extract_statements_error = _dylib_function["duckdb_extract_statements_error",
-    def(duckdb_extracted_statements) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    def(duckdb_extracted_statements) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_destroy_extracted = _dylib_function["duckdb_destroy_extracted",
-    def(Pointer[duckdb_extracted_statements, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_extracted_statements, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 
@@ -9291,17 +9291,17 @@ comptime _duckdb_destroy_extracted = _dylib_function["duckdb_destroy_extracted",
 
 # [ext_api: v1.2.0]
 comptime _duckdb_pending_prepared = _dylib_function["duckdb_pending_prepared",
-    def(duckdb_prepared_statement, Pointer[duckdb_pending_result, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(duckdb_prepared_statement, Pointer[duckdb_pending_result, ImmAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_destroy_pending = _dylib_function["duckdb_destroy_pending",
-    def(Pointer[duckdb_pending_result, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_pending_result, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_pending_error = _dylib_function["duckdb_pending_error",
-    def(duckdb_pending_result) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    def(duckdb_pending_result) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
 ]
 
 # [ext_api: v1.2.0]
@@ -9316,7 +9316,7 @@ comptime _duckdb_pending_execute_check_state = _dylib_function["duckdb_pending_e
 
 # [ext_api: v1.2.0]
 comptime _duckdb_execute_pending = _dylib_function["duckdb_execute_pending",
-    def(duckdb_pending_result, Pointer[duckdb_result, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(duckdb_pending_result, Pointer[duckdb_result, ImmAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
@@ -9331,17 +9331,17 @@ comptime _duckdb_pending_execution_is_finished = _dylib_function["duckdb_pending
 
 # [ext_api: v1.2.0]
 comptime _duckdb_destroy_value = _dylib_function["duckdb_destroy_value",
-    def(Pointer[duckdb_value, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_value, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_create_varchar = _dylib_function["duckdb_create_varchar",
-    def(Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_value
+    def(Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_value
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_create_varchar_length = _dylib_function["duckdb_create_varchar_length",
-    def(Pointer[c_char, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_value
+    def(Pointer[c_char, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_value
 ]
 
 # [ext_api: v1.2.0]
@@ -9475,7 +9475,7 @@ comptime _duckdb_create_interval = _dylib_function["duckdb_create_interval",
 
 # [ext_api: v1.2.0]
 comptime _duckdb_create_blob = _dylib_function["duckdb_create_blob",
-    def(Pointer[UInt8, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_value
+    def(Pointer[UInt8, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_value
 ]
 
 # [ext_api: v1.2.0]
@@ -9644,22 +9644,22 @@ comptime _duckdb_get_varchar = _dylib_function["duckdb_get_varchar",
 
 # [ext_api: v1.2.0]
 comptime _duckdb_create_struct_value = _dylib_function["duckdb_create_struct_value",
-    def(duckdb_logical_type, Pointer[duckdb_value, ImmutAnyOrigin]) thin abi("C") -> duckdb_value
+    def(duckdb_logical_type, Pointer[duckdb_value, ImmAnyOrigin]) thin abi("C") -> duckdb_value
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_create_list_value = _dylib_function["duckdb_create_list_value",
-    def(duckdb_logical_type, Pointer[duckdb_value, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_value
+    def(duckdb_logical_type, Pointer[duckdb_value, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_value
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_create_array_value = _dylib_function["duckdb_create_array_value",
-    def(duckdb_logical_type, Pointer[duckdb_value, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_value
+    def(duckdb_logical_type, Pointer[duckdb_value, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_value
 ]
 
 # [ext_api: v1.5.6]
 comptime _duckdb_create_map_value = _dylib_function["duckdb_create_map_value",
-    def(duckdb_logical_type, Pointer[duckdb_value, ImmutAnyOrigin], Pointer[duckdb_value, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_value
+    def(duckdb_logical_type, Pointer[duckdb_value, ImmAnyOrigin], Pointer[duckdb_value, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_value
 ]
 
 # [ext_api: v1.5.6]
@@ -9739,7 +9739,7 @@ comptime _duckdb_logical_type_get_alias = _dylib_function["duckdb_logical_type_g
 
 # [ext_api: v1.2.0]
 comptime _duckdb_logical_type_set_alias = _dylib_function["duckdb_logical_type_set_alias",
-    def(duckdb_logical_type, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_logical_type, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
@@ -9759,17 +9759,17 @@ comptime _duckdb_create_map_type = _dylib_function["duckdb_create_map_type",
 
 # [ext_api: v1.2.0]
 comptime _duckdb_create_union_type = _dylib_function["duckdb_create_union_type",
-    def(Pointer[duckdb_logical_type, ImmutAnyOrigin], Pointer[Pointer[c_char, ImmutAnyOrigin], MutAnyOrigin], idx_t) thin abi("C") -> duckdb_logical_type
+    def(Pointer[duckdb_logical_type, ImmAnyOrigin], Pointer[Pointer[c_char, ImmAnyOrigin], MutAnyOrigin], idx_t) thin abi("C") -> duckdb_logical_type
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_create_struct_type = _dylib_function["duckdb_create_struct_type",
-    def(Pointer[duckdb_logical_type, ImmutAnyOrigin], Pointer[Pointer[c_char, ImmutAnyOrigin], MutAnyOrigin], idx_t) thin abi("C") -> duckdb_logical_type
+    def(Pointer[duckdb_logical_type, ImmAnyOrigin], Pointer[Pointer[c_char, ImmAnyOrigin], MutAnyOrigin], idx_t) thin abi("C") -> duckdb_logical_type
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_create_enum_type = _dylib_function["duckdb_create_enum_type",
-    def(Pointer[Pointer[c_char, ImmutAnyOrigin], MutAnyOrigin], idx_t) thin abi("C") -> duckdb_logical_type
+    def(Pointer[Pointer[c_char, ImmAnyOrigin], MutAnyOrigin], idx_t) thin abi("C") -> duckdb_logical_type
 ]
 
 # [ext_api: v1.2.0]
@@ -9869,7 +9869,7 @@ comptime _duckdb_union_type_member_type = _dylib_function["duckdb_union_type_mem
 
 # [ext_api: v1.2.0]
 comptime _duckdb_destroy_logical_type = _dylib_function["duckdb_destroy_logical_type",
-    def(Pointer[duckdb_logical_type, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_logical_type, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
@@ -9889,12 +9889,12 @@ comptime _duckdb_geometry_type_get_crs = _dylib_function["duckdb_geometry_type_g
 
 # [ext_api: v1.2.0]
 comptime _duckdb_create_data_chunk = _dylib_function["duckdb_create_data_chunk",
-    def(Pointer[duckdb_logical_type, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_data_chunk
+    def(Pointer[duckdb_logical_type, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_data_chunk
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_destroy_data_chunk = _dylib_function["duckdb_destroy_data_chunk",
-    def(Pointer[duckdb_data_chunk, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_data_chunk, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
@@ -9934,7 +9934,7 @@ comptime _duckdb_create_vector = _dylib_function["duckdb_create_vector",
 
 # [ext_api: v1.5.6]
 comptime _duckdb_destroy_vector = _dylib_function["duckdb_destroy_vector",
-    def(Pointer[duckdb_vector, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_vector, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
@@ -9959,17 +9959,17 @@ comptime _duckdb_vector_ensure_validity_writable = _dylib_function["duckdb_vecto
 
 # [ext_api: v1.2.0]
 comptime _duckdb_vector_assign_string_element = _dylib_function["duckdb_vector_assign_string_element",
-    def(duckdb_vector, idx_t, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_vector, idx_t, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_vector_assign_string_element_len = _dylib_function["duckdb_vector_assign_string_element_len",
-    def(duckdb_vector, idx_t, Pointer[c_char, ImmutAnyOrigin], idx_t) thin abi("C") -> NoneType
+    def(duckdb_vector, idx_t, Pointer[c_char, ImmAnyOrigin], idx_t) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
 comptime _duckdb_unsafe_vector_assign_string_element_len = _dylib_function["duckdb_unsafe_vector_assign_string_element_len",
-    def(duckdb_vector, idx_t, Pointer[c_char, ImmutAnyOrigin], idx_t) thin abi("C") -> NoneType
+    def(duckdb_vector, idx_t, Pointer[c_char, ImmAnyOrigin], idx_t) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
@@ -10069,12 +10069,12 @@ comptime _duckdb_create_scalar_function = _dylib_function["duckdb_create_scalar_
 
 # [ext_api: v1.2.0]
 comptime _duckdb_destroy_scalar_function = _dylib_function["duckdb_destroy_scalar_function",
-    def(Pointer[duckdb_scalar_function, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_scalar_function, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_scalar_function_set_name = _dylib_function["duckdb_scalar_function_set_name",
-    def(duckdb_scalar_function, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_scalar_function, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
@@ -10124,7 +10124,7 @@ comptime _duckdb_scalar_function_set_bind_data_copy = _dylib_function["duckdb_sc
 
 # [ext_api: v1.5.6]
 comptime _duckdb_scalar_function_bind_set_error = _dylib_function["duckdb_scalar_function_bind_set_error",
-    def(duckdb_bind_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_bind_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
@@ -10154,22 +10154,22 @@ comptime _duckdb_scalar_function_get_bind_data = _dylib_function["duckdb_scalar_
 
 # [ext_api: v1.5.6]
 comptime _duckdb_scalar_function_get_client_context = _dylib_function["duckdb_scalar_function_get_client_context",
-    def(duckdb_bind_info, Pointer[duckdb_client_context, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_bind_info, Pointer[duckdb_client_context, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_scalar_function_set_error = _dylib_function["duckdb_scalar_function_set_error",
-    def(duckdb_function_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_function_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_create_scalar_function_set = _dylib_function["duckdb_create_scalar_function_set",
-    def(Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_scalar_function_set
+    def(Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_scalar_function_set
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_destroy_scalar_function_set = _dylib_function["duckdb_destroy_scalar_function_set",
-    def(Pointer[duckdb_scalar_function_set, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_scalar_function_set, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
@@ -10204,7 +10204,7 @@ comptime _duckdb_scalar_function_set_init = _dylib_function["duckdb_scalar_funct
 
 # [ext_api: v1.5.6]
 comptime _duckdb_scalar_function_init_set_error = _dylib_function["duckdb_scalar_function_init_set_error",
-    def(duckdb_init_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_init_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
@@ -10214,7 +10214,7 @@ comptime _duckdb_scalar_function_init_set_state = _dylib_function["duckdb_scalar
 
 # [ext_api: v1.5.6]
 comptime _duckdb_scalar_function_init_get_client_context = _dylib_function["duckdb_scalar_function_init_get_client_context",
-    def(duckdb_init_info, Pointer[duckdb_client_context, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_init_info, Pointer[duckdb_client_context, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
@@ -10239,12 +10239,12 @@ comptime _duckdb_create_aggregate_function = _dylib_function["duckdb_create_aggr
 
 # [ext_api: v1.2.0]
 comptime _duckdb_destroy_aggregate_function = _dylib_function["duckdb_destroy_aggregate_function",
-    def(Pointer[duckdb_aggregate_function, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_aggregate_function, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_aggregate_function_set_name = _dylib_function["duckdb_aggregate_function_set_name",
-    def(duckdb_aggregate_function, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_aggregate_function, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
@@ -10289,17 +10289,17 @@ comptime _duckdb_aggregate_function_get_extra_info = _dylib_function["duckdb_agg
 
 # [ext_api: v1.2.0]
 comptime _duckdb_aggregate_function_set_error = _dylib_function["duckdb_aggregate_function_set_error",
-    def(duckdb_function_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_function_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_create_aggregate_function_set = _dylib_function["duckdb_create_aggregate_function_set",
-    def(Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_aggregate_function_set
+    def(Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_aggregate_function_set
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_destroy_aggregate_function_set = _dylib_function["duckdb_destroy_aggregate_function_set",
-    def(Pointer[duckdb_aggregate_function_set, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_aggregate_function_set, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
@@ -10324,12 +10324,12 @@ comptime _duckdb_create_table_function = _dylib_function["duckdb_create_table_fu
 
 # [ext_api: v1.2.0]
 comptime _duckdb_destroy_table_function = _dylib_function["duckdb_destroy_table_function",
-    def(Pointer[duckdb_table_function, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_table_function, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_table_function_set_name = _dylib_function["duckdb_table_function_set_name",
-    def(duckdb_table_function, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_table_function, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
@@ -10339,7 +10339,7 @@ comptime _duckdb_table_function_add_parameter = _dylib_function["duckdb_table_fu
 
 # [ext_api: v1.2.0]
 comptime _duckdb_table_function_add_named_parameter = _dylib_function["duckdb_table_function_add_named_parameter",
-    def(duckdb_table_function, Pointer[c_char, ImmutAnyOrigin], duckdb_logical_type) thin abi("C") -> NoneType
+    def(duckdb_table_function, Pointer[c_char, ImmAnyOrigin], duckdb_logical_type) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
@@ -10384,12 +10384,12 @@ comptime _duckdb_bind_get_extra_info = _dylib_function["duckdb_bind_get_extra_in
 
 # [ext_api: v1.5.6]
 comptime _duckdb_table_function_get_client_context = _dylib_function["duckdb_table_function_get_client_context",
-    def(duckdb_bind_info, Pointer[duckdb_client_context, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_bind_info, Pointer[duckdb_client_context, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_bind_add_result_column = _dylib_function["duckdb_bind_add_result_column",
-    def(duckdb_bind_info, Pointer[c_char, ImmutAnyOrigin], duckdb_logical_type) thin abi("C") -> NoneType
+    def(duckdb_bind_info, Pointer[c_char, ImmAnyOrigin], duckdb_logical_type) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
@@ -10404,7 +10404,7 @@ comptime _duckdb_bind_get_parameter = _dylib_function["duckdb_bind_get_parameter
 
 # [ext_api: v1.2.0]
 comptime _duckdb_bind_get_named_parameter = _dylib_function["duckdb_bind_get_named_parameter",
-    def(duckdb_bind_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_value
+    def(duckdb_bind_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_value
 ]
 
 # [ext_api: v1.2.0]
@@ -10419,7 +10419,7 @@ comptime _duckdb_bind_set_cardinality = _dylib_function["duckdb_bind_set_cardina
 
 # [ext_api: v1.2.0]
 comptime _duckdb_bind_set_error = _dylib_function["duckdb_bind_set_error",
-    def(duckdb_bind_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_bind_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
@@ -10454,7 +10454,7 @@ comptime _duckdb_init_set_max_threads = _dylib_function["duckdb_init_set_max_thr
 
 # [ext_api: v1.2.0]
 comptime _duckdb_init_set_error = _dylib_function["duckdb_init_set_error",
-    def(duckdb_init_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_init_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
@@ -10479,7 +10479,7 @@ comptime _duckdb_function_get_local_init_data = _dylib_function["duckdb_function
 
 # [ext_api: v1.2.0]
 comptime _duckdb_function_set_error = _dylib_function["duckdb_function_set_error",
-    def(duckdb_function_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_function_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
@@ -10489,7 +10489,7 @@ comptime _duckdb_table_function_bind_get_result_column_count = _dylib_function["
 
 # [ext_api: v1.5.6]
 comptime _duckdb_table_function_bind_get_result_column_name = _dylib_function["duckdb_table_function_bind_get_result_column_name",
-    def(duckdb_bind_info, idx_t) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    def(duckdb_bind_info, idx_t) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
 ]
 
 # [ext_api: v1.5.6]
@@ -10504,12 +10504,12 @@ comptime _duckdb_table_function_bind_get_result_column_type = _dylib_function["d
 
 # [ext_api: v1.2.0]
 comptime _duckdb_add_replacement_scan = _dylib_function["duckdb_add_replacement_scan",
-    def(duckdb_database, def(duckdb_replacement_scan_info, Pointer[c_char, ImmutAnyOrigin], Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType, Pointer[NoneType, MutAnyOrigin], def(Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType) thin abi("C") -> NoneType
+    def(duckdb_database, def(duckdb_replacement_scan_info, Pointer[c_char, ImmAnyOrigin], Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType, Pointer[NoneType, MutAnyOrigin], def(Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_replacement_scan_set_function_name = _dylib_function["duckdb_replacement_scan_set_function_name",
-    def(duckdb_replacement_scan_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_replacement_scan_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
@@ -10519,7 +10519,7 @@ comptime _duckdb_replacement_scan_add_parameter = _dylib_function["duckdb_replac
 
 # [ext_api: v1.2.0]
 comptime _duckdb_replacement_scan_set_error = _dylib_function["duckdb_replacement_scan_set_error",
-    def(duckdb_replacement_scan_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_replacement_scan_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 
@@ -10529,17 +10529,17 @@ comptime _duckdb_replacement_scan_set_error = _dylib_function["duckdb_replacemen
 
 # [ext_api: v1.2.0]
 comptime _duckdb_appender_create = _dylib_function["duckdb_appender_create",
-    def(duckdb_connection, Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_appender, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(duckdb_connection, Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_appender, ImmAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_appender_create_ext = _dylib_function["duckdb_appender_create_ext",
-    def(duckdb_connection, Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_appender, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(duckdb_connection, Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_appender, ImmAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.5.6]
 comptime _duckdb_appender_create_query = _dylib_function["duckdb_appender_create_query",
-    def(duckdb_connection, Pointer[c_char, ImmutAnyOrigin], idx_t, Pointer[duckdb_logical_type, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[Pointer[c_char, ImmutAnyOrigin], MutAnyOrigin], Pointer[duckdb_appender, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(duckdb_connection, Pointer[c_char, ImmAnyOrigin], idx_t, Pointer[duckdb_logical_type, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[Pointer[c_char, ImmAnyOrigin], MutAnyOrigin], Pointer[duckdb_appender, ImmAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
@@ -10574,12 +10574,12 @@ comptime _duckdb_appender_close = _dylib_function["duckdb_appender_close",
 
 # [ext_api: v1.2.0]
 comptime _duckdb_appender_destroy = _dylib_function["duckdb_appender_destroy",
-    def(Pointer[duckdb_appender, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(Pointer[duckdb_appender, ImmAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_appender_add_column = _dylib_function["duckdb_appender_add_column",
-    def(duckdb_appender, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(duckdb_appender, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
@@ -10694,17 +10694,17 @@ comptime _duckdb_append_interval = _dylib_function["duckdb_append_interval",
 
 # [ext_api: v1.2.0]
 comptime _duckdb_append_varchar = _dylib_function["duckdb_append_varchar",
-    def(duckdb_appender, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(duckdb_appender, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_append_varchar_length = _dylib_function["duckdb_append_varchar_length",
-    def(duckdb_appender, Pointer[c_char, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_state
+    def(duckdb_appender, Pointer[c_char, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_append_blob = _dylib_function["duckdb_append_blob",
-    def(duckdb_appender, Pointer[NoneType, ImmutAnyOrigin], idx_t) thin abi("C") -> duckdb_state
+    def(duckdb_appender, Pointer[NoneType, ImmAnyOrigin], idx_t) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
@@ -10729,22 +10729,22 @@ comptime _duckdb_append_data_chunk = _dylib_function["duckdb_append_data_chunk",
 
 # [ext_api: v1.2.0]
 comptime _duckdb_table_description_create = _dylib_function["duckdb_table_description_create",
-    def(duckdb_connection, Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_table_description, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(duckdb_connection, Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_table_description, ImmAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_table_description_create_ext = _dylib_function["duckdb_table_description_create_ext",
-    def(duckdb_connection, Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_table_description, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(duckdb_connection, Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_table_description, ImmAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_table_description_destroy = _dylib_function["duckdb_table_description_destroy",
-    def(Pointer[duckdb_table_description, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_table_description, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_table_description_error = _dylib_function["duckdb_table_description_error",
-    def(duckdb_table_description) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    def(duckdb_table_description) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
 ]
 
 # [ext_api: v1.2.0]
@@ -10774,7 +10774,7 @@ comptime _duckdb_table_description_get_column_type = _dylib_function["duckdb_tab
 
 # [ext_api: v1.5.6]
 comptime _duckdb_to_arrow_schema = _dylib_function["duckdb_to_arrow_schema",
-    def(duckdb_arrow_options, Pointer[duckdb_logical_type, ImmutAnyOrigin], Pointer[Pointer[c_char, ImmutAnyOrigin], MutAnyOrigin], idx_t, Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> duckdb_error_data
+    def(duckdb_arrow_options, Pointer[duckdb_logical_type, ImmAnyOrigin], Pointer[Pointer[c_char, ImmAnyOrigin], MutAnyOrigin], idx_t, Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> duckdb_error_data
 ]
 
 # [ext_api: v1.5.6]
@@ -10784,17 +10784,17 @@ comptime _duckdb_data_chunk_to_arrow = _dylib_function["duckdb_data_chunk_to_arr
 
 # [ext_api: v1.5.6]
 comptime _duckdb_schema_from_arrow = _dylib_function["duckdb_schema_from_arrow",
-    def(duckdb_connection, Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_arrow_converted_schema, ImmutAnyOrigin]) thin abi("C") -> duckdb_error_data
+    def(duckdb_connection, Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_arrow_converted_schema, ImmAnyOrigin]) thin abi("C") -> duckdb_error_data
 ]
 
 # [ext_api: v1.5.6]
 comptime _duckdb_data_chunk_from_arrow = _dylib_function["duckdb_data_chunk_from_arrow",
-    def(duckdb_connection, Pointer[NoneType, MutAnyOrigin], duckdb_arrow_converted_schema, Pointer[duckdb_data_chunk, ImmutAnyOrigin]) thin abi("C") -> duckdb_error_data
+    def(duckdb_connection, Pointer[NoneType, MutAnyOrigin], duckdb_arrow_converted_schema, Pointer[duckdb_data_chunk, ImmAnyOrigin]) thin abi("C") -> duckdb_error_data
 ]
 
 # [ext_api: v1.5.6]
 comptime _duckdb_destroy_arrow_converted_schema = _dylib_function["duckdb_destroy_arrow_converted_schema",
-    def(Pointer[duckdb_arrow_converted_schema, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_arrow_converted_schema, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 
@@ -10889,12 +10889,12 @@ comptime _duckdb_cast_function_get_cast_mode = _dylib_function["duckdb_cast_func
 
 # [ext_api: v1.2.0]
 comptime _duckdb_cast_function_set_error = _dylib_function["duckdb_cast_function_set_error",
-    def(duckdb_function_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_function_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
 comptime _duckdb_cast_function_set_row_error = _dylib_function["duckdb_cast_function_set_row_error",
-    def(duckdb_function_info, Pointer[c_char, ImmutAnyOrigin], idx_t, duckdb_vector) thin abi("C") -> NoneType
+    def(duckdb_function_info, Pointer[c_char, ImmAnyOrigin], idx_t, duckdb_vector) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.2.0]
@@ -10904,7 +10904,7 @@ comptime _duckdb_register_cast_function = _dylib_function["duckdb_register_cast_
 
 # [ext_api: v1.2.0]
 comptime _duckdb_destroy_cast_function = _dylib_function["duckdb_destroy_cast_function",
-    def(Pointer[duckdb_cast_function, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_cast_function, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 
@@ -10914,7 +10914,7 @@ comptime _duckdb_destroy_cast_function = _dylib_function["duckdb_destroy_cast_fu
 
 # [ext_api: v1.5.6]
 comptime _duckdb_destroy_expression = _dylib_function["duckdb_destroy_expression",
-    def(Pointer[duckdb_expression, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_expression, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
@@ -10929,7 +10929,7 @@ comptime _duckdb_expression_is_foldable = _dylib_function["duckdb_expression_is_
 
 # [ext_api: v1.5.6]
 comptime _duckdb_expression_fold = _dylib_function["duckdb_expression_fold",
-    def(duckdb_client_context, duckdb_expression, Pointer[duckdb_value, ImmutAnyOrigin]) thin abi("C") -> duckdb_error_data
+    def(duckdb_client_context, duckdb_expression, Pointer[duckdb_value, ImmAnyOrigin]) thin abi("C") -> duckdb_error_data
 ]
 
 
@@ -10944,7 +10944,7 @@ comptime _duckdb_client_context_get_file_system = _dylib_function["duckdb_client
 
 # [ext_api: v1.5.6]
 comptime _duckdb_destroy_file_system = _dylib_function["duckdb_destroy_file_system",
-    def(Pointer[duckdb_file_system, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_file_system, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
@@ -10954,7 +10954,7 @@ comptime _duckdb_file_system_error_data = _dylib_function["duckdb_file_system_er
 
 # [ext_api: v1.5.6]
 comptime _duckdb_file_system_open = _dylib_function["duckdb_file_system_open",
-    def(duckdb_file_system, Pointer[c_char, ImmutAnyOrigin], duckdb_file_open_options, Pointer[duckdb_file_handle, ImmutAnyOrigin]) thin abi("C") -> duckdb_state
+    def(duckdb_file_system, Pointer[c_char, ImmAnyOrigin], duckdb_file_open_options, Pointer[duckdb_file_handle, ImmAnyOrigin]) thin abi("C") -> duckdb_state
 ]
 
 # [ext_api: v1.5.6]
@@ -10969,12 +10969,12 @@ comptime _duckdb_file_open_options_set_flag = _dylib_function["duckdb_file_open_
 
 # [ext_api: v1.5.6]
 comptime _duckdb_destroy_file_open_options = _dylib_function["duckdb_destroy_file_open_options",
-    def(Pointer[duckdb_file_open_options, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_file_open_options, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
 comptime _duckdb_destroy_file_handle = _dylib_function["duckdb_destroy_file_handle",
-    def(Pointer[duckdb_file_handle, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_file_handle, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
@@ -10989,7 +10989,7 @@ comptime _duckdb_file_handle_read = _dylib_function["duckdb_file_handle_read",
 
 # [ext_api: v1.5.6]
 comptime _duckdb_file_handle_write = _dylib_function["duckdb_file_handle_write",
-    def(duckdb_file_handle, Pointer[NoneType, ImmutAnyOrigin], Int64) thin abi("C") -> Int64
+    def(duckdb_file_handle, Pointer[NoneType, ImmAnyOrigin], Int64) thin abi("C") -> Int64
 ]
 
 # [ext_api: v1.5.6]
@@ -11029,12 +11029,12 @@ comptime _duckdb_create_config_option = _dylib_function["duckdb_create_config_op
 
 # [ext_api: v1.5.6]
 comptime _duckdb_destroy_config_option = _dylib_function["duckdb_destroy_config_option",
-    def(Pointer[duckdb_config_option, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_config_option, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
 comptime _duckdb_config_option_set_name = _dylib_function["duckdb_config_option_set_name",
-    def(duckdb_config_option, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_config_option, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
@@ -11054,7 +11054,7 @@ comptime _duckdb_config_option_set_default_scope = _dylib_function["duckdb_confi
 
 # [ext_api: v1.5.6]
 comptime _duckdb_config_option_set_description = _dylib_function["duckdb_config_option_set_description",
-    def(duckdb_config_option, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_config_option, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
@@ -11064,7 +11064,7 @@ comptime _duckdb_register_config_option = _dylib_function["duckdb_register_confi
 
 # [ext_api: v1.5.6]
 comptime _duckdb_client_context_get_config_option = _dylib_function["duckdb_client_context_get_config_option",
-    def(duckdb_client_context, Pointer[c_char, ImmutAnyOrigin], Pointer[duckdb_config_option_scope, MutAnyOrigin]) thin abi("C") -> duckdb_value
+    def(duckdb_client_context, Pointer[c_char, ImmAnyOrigin], Pointer[duckdb_config_option_scope, MutAnyOrigin]) thin abi("C") -> duckdb_value
 ]
 
 # [ext_api: v1.2.0]
@@ -11074,7 +11074,7 @@ comptime _duckdb_get_profiling_info = _dylib_function["duckdb_get_profiling_info
 
 # [ext_api: v1.2.0]
 comptime _duckdb_profiling_info_get_value = _dylib_function["duckdb_profiling_info_get_value",
-    def(duckdb_profiling_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_value
+    def(duckdb_profiling_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_value
 ]
 
 # [ext_api: v1.2.0]
@@ -11104,7 +11104,7 @@ comptime _duckdb_create_copy_function = _dylib_function["duckdb_create_copy_func
 
 # [ext_api: v1.5.6]
 comptime _duckdb_copy_function_set_name = _dylib_function["duckdb_copy_function_set_name",
-    def(duckdb_copy_function, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_copy_function, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
@@ -11119,7 +11119,7 @@ comptime _duckdb_register_copy_function = _dylib_function["duckdb_register_copy_
 
 # [ext_api: v1.5.6]
 comptime _duckdb_destroy_copy_function = _dylib_function["duckdb_destroy_copy_function",
-    def(Pointer[duckdb_copy_function, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_copy_function, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
@@ -11129,7 +11129,7 @@ comptime _duckdb_copy_function_set_bind = _dylib_function["duckdb_copy_function_
 
 # [ext_api: v1.5.6]
 comptime _duckdb_copy_function_bind_set_error = _dylib_function["duckdb_copy_function_bind_set_error",
-    def(duckdb_copy_function_bind_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_copy_function_bind_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
@@ -11169,7 +11169,7 @@ comptime _duckdb_copy_function_set_global_init = _dylib_function["duckdb_copy_fu
 
 # [ext_api: v1.5.6]
 comptime _duckdb_copy_function_global_init_set_error = _dylib_function["duckdb_copy_function_global_init_set_error",
-    def(duckdb_copy_function_global_init_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_copy_function_global_init_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
@@ -11189,7 +11189,7 @@ comptime _duckdb_copy_function_global_init_get_bind_data = _dylib_function["duck
 
 # [ext_api: v1.5.6]
 comptime _duckdb_copy_function_global_init_get_file_path = _dylib_function["duckdb_copy_function_global_init_get_file_path",
-    def(duckdb_copy_function_global_init_info) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    def(duckdb_copy_function_global_init_info) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
 ]
 
 # [ext_api: v1.5.6]
@@ -11204,7 +11204,7 @@ comptime _duckdb_copy_function_set_sink = _dylib_function["duckdb_copy_function_
 
 # [ext_api: v1.5.6]
 comptime _duckdb_copy_function_sink_set_error = _dylib_function["duckdb_copy_function_sink_set_error",
-    def(duckdb_copy_function_sink_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_copy_function_sink_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
@@ -11234,7 +11234,7 @@ comptime _duckdb_copy_function_set_finalize = _dylib_function["duckdb_copy_funct
 
 # [ext_api: v1.5.6]
 comptime _duckdb_copy_function_finalize_set_error = _dylib_function["duckdb_copy_function_finalize_set_error",
-    def(duckdb_copy_function_finalize_info, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_copy_function_finalize_info, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
@@ -11269,22 +11269,22 @@ comptime _duckdb_copy_function_set_copy_from_function = _dylib_function["duckdb_
 
 # [ext_api: v1.5.6]
 comptime _duckdb_client_context_get_catalog = _dylib_function["duckdb_client_context_get_catalog",
-    def(duckdb_client_context, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_catalog
+    def(duckdb_client_context, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_catalog
 ]
 
 # [ext_api: v1.5.6]
 comptime _duckdb_catalog_get_type_name = _dylib_function["duckdb_catalog_get_type_name",
-    def(duckdb_catalog) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    def(duckdb_catalog) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
 ]
 
 # [ext_api: v1.5.6]
 comptime _duckdb_catalog_get_entry = _dylib_function["duckdb_catalog_get_entry",
-    def(duckdb_catalog, duckdb_client_context, duckdb_catalog_entry_type, Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> duckdb_catalog_entry
+    def(duckdb_catalog, duckdb_client_context, duckdb_catalog_entry_type, Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> duckdb_catalog_entry
 ]
 
 # [ext_api: v1.5.6]
 comptime _duckdb_destroy_catalog = _dylib_function["duckdb_destroy_catalog",
-    def(Pointer[duckdb_catalog, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_catalog, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
@@ -11294,12 +11294,12 @@ comptime _duckdb_catalog_entry_get_type = _dylib_function["duckdb_catalog_entry_
 
 # [ext_api: v1.5.6]
 comptime _duckdb_catalog_entry_get_name = _dylib_function["duckdb_catalog_entry_get_name",
-    def(duckdb_catalog_entry) thin abi("C") -> Pointer[c_char, ImmutAnyOrigin]
+    def(duckdb_catalog_entry) thin abi("C") -> Pointer[c_char, ImmAnyOrigin]
 ]
 
 # [ext_api: v1.5.6]
 comptime _duckdb_destroy_catalog_entry = _dylib_function["duckdb_destroy_catalog_entry",
-    def(Pointer[duckdb_catalog_entry, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_catalog_entry, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 
@@ -11314,12 +11314,12 @@ comptime _duckdb_create_log_storage = _dylib_function["duckdb_create_log_storage
 
 # [ext_api: v1.5.6]
 comptime _duckdb_destroy_log_storage = _dylib_function["duckdb_destroy_log_storage",
-    def(Pointer[duckdb_log_storage, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[duckdb_log_storage, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
 comptime _duckdb_log_storage_set_write_log_entry = _dylib_function["duckdb_log_storage_set_write_log_entry",
-    def(duckdb_log_storage, def(Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_timestamp, MutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin], Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType) thin abi("C") -> NoneType
+    def(duckdb_log_storage, def(Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_timestamp, MutAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]
@@ -11329,7 +11329,7 @@ comptime _duckdb_log_storage_set_extra_data = _dylib_function["duckdb_log_storag
 
 # [ext_api: v1.5.6]
 comptime _duckdb_log_storage_set_name = _dylib_function["duckdb_log_storage_set_name",
-    def(duckdb_log_storage, Pointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(duckdb_log_storage, Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # [ext_api: v1.5.6]

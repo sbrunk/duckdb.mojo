@@ -173,7 +173,7 @@ def mojo_type(spec: Spec, base: str, indirection: int, const: bool, *, role: str
     if indirection == 0:
         return t
     if role == "param":
-        outer = "ImmutAnyOrigin" if const and indirection == 1 else "MutAnyOrigin"
+        outer = "ImmAnyOrigin" if const and indirection == 1 else "MutAnyOrigin"
     else:
         outer = "ImmUntrackedOrigin" if const and indirection == 1 else "MutUntrackedOrigin"
     # `const T **` puts the const on T, the innermost pointer.

@@ -1890,13 +1890,13 @@ struct duckdb_ext_api_v2_unstable:
 
     # --- unstable ---
     var duckdb_v2_arena_allocate: def(duckdb_v2_arena_handle, idx_t, Pointer[Pointer[UInt8, MutUntrackedOrigin], MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_bignum_decode: def(Pointer[UInt8, ImmutAnyOrigin], idx_t, Pointer[UInt8, MutAnyOrigin], idx_t, Pointer[idx_t, MutAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_bignum_encode: def(Pointer[UInt8, ImmutAnyOrigin], idx_t, Bool, Pointer[UInt8, MutAnyOrigin], idx_t, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_bignum_decode: def(Pointer[UInt8, ImmAnyOrigin], idx_t, Pointer[UInt8, MutAnyOrigin], idx_t, Pointer[idx_t, MutAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_bignum_encode: def(Pointer[UInt8, ImmAnyOrigin], idx_t, Bool, Pointer[UInt8, MutAnyOrigin], idx_t, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_column_data_collection_append: def(duckdb_v2_column_data_collection_handle, duckdb_v2_column_data_collection_append_state_handle, duckdb_v2_data_chunk_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_column_data_collection_append_state_create: def(duckdb_v2_column_data_collection_handle, Pointer[duckdb_v2_column_data_collection_append_state_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_column_data_collection_append_state_destroy: def(Pointer[duckdb_v2_column_data_collection_append_state_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_column_data_collection_combine: def(duckdb_v2_column_data_collection_handle, Pointer[duckdb_v2_column_data_collection_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_column_data_collection_create: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_logical_type_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_column_data_collection_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_column_data_collection_create: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_logical_type_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_column_data_collection_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_column_data_collection_destroy: def(Pointer[duckdb_v2_column_data_collection_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_column_data_collection_reset: def(duckdb_v2_column_data_collection_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_column_data_collection_row_count: def(duckdb_v2_column_data_collection_handle, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
@@ -1906,14 +1906,14 @@ struct duckdb_ext_api_v2_unstable:
     var duckdb_v2_column_data_collection_worker_scan_state_create: def(duckdb_v2_column_data_collection_handle, Pointer[duckdb_v2_column_data_collection_worker_scan_state_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_column_data_collection_worker_scan_state_destroy: def(Pointer[duckdb_v2_column_data_collection_worker_scan_state_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_config_get_option_by_index: def(duckdb_v2_config_handle, idx_t, Pointer[duckdb_v2_option_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_config_get_option_by_name: def(duckdb_v2_config_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_option_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_config_get_option_by_name: def(duckdb_v2_config_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_option_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_config_get_option_count: def(duckdb_v2_config_handle, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_connection_create: def(duckdb_v2_instance_handle, Pointer[duckdb_v2_connection_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_connection_destroy: def(Pointer[duckdb_v2_connection_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_connection_interrupt: def(duckdb_v2_connection_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_connection_progress_get: def(duckdb_v2_connection_handle, Pointer[Float64, MutAnyOrigin], Pointer[UInt64, MutAnyOrigin], Pointer[UInt64, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_data_chunk_copy: def(duckdb_v2_factory_handle, duckdb_v2_data_chunk_handle, Pointer[duckdb_v2_data_chunk_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_data_chunk_create: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_logical_type_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_data_chunk_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_data_chunk_create: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_logical_type_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_data_chunk_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_data_chunk_destroy: def(Pointer[duckdb_v2_data_chunk_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_data_chunk_get_size: def(duckdb_v2_data_chunk_handle, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_data_chunk_get_vector: def(duckdb_v2_data_chunk_handle, idx_t, Pointer[duckdb_v2_vector_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
@@ -1926,16 +1926,16 @@ struct duckdb_ext_api_v2_unstable:
     var duckdb_v2_error_info_get_raw_text: def(duckdb_v2_error_info_handle, Pointer[duckdb_v2_str, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_error_info_get_text: def(duckdb_v2_error_info_handle, Pointer[duckdb_v2_str, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_error_info_set_code: def(duckdb_v2_error_info_handle, DUCKDB_V2_ERROR) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_error_info_set_text: def(duckdb_v2_error_info_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_factory_create_type_from_id: def(duckdb_v2_factory_handle, DUCKDB_V2_LOGICAL_TYPE_ID, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_factory_create_type_from_name: def(duckdb_v2_factory_handle, duckdb_v2_qname_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_factory_create_type_from_text: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_factory_create_type_with_alias: def(duckdb_v2_factory_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_instance_attach: def(duckdb_v2_instance_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_str, ImmutAnyOrigin], duckdb_v2_attach_options_handle, Bool, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_error_info_set_text: def(duckdb_v2_error_info_handle, Pointer[duckdb_v2_str, ImmAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_factory_create_type_from_id: def(duckdb_v2_factory_handle, DUCKDB_V2_LOGICAL_TYPE_ID, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_factory_create_type_from_name: def(duckdb_v2_factory_handle, duckdb_v2_qname_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_factory_create_type_from_text: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_factory_create_type_with_alias: def(duckdb_v2_factory_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_instance_attach: def(duckdb_v2_instance_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_str, ImmAnyOrigin], duckdb_v2_attach_options_handle, Bool, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_instance_create: def(duckdb_v2_environment_handle, Pointer[duckdb_v2_instance_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_instance_create_with_options: def(duckdb_v2_environment_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_str, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_instance_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_instance_create_with_options: def(duckdb_v2_environment_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_str, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_instance_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_instance_destroy: def(Pointer[duckdb_v2_instance_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_instance_detach: def(duckdb_v2_instance_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_instance_detach: def(duckdb_v2_instance_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_library_version: def(Pointer[duckdb_v2_str, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_logical_type_copy: def(duckdb_v2_logical_type_handle, Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_logical_type_destroy: def(Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
@@ -1951,14 +1951,14 @@ struct duckdb_ext_api_v2_unstable:
     var duckdb_v2_option_get_default_value: def(duckdb_v2_option_handle, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_option_get_description: def(duckdb_v2_option_handle, Pointer[duckdb_v2_str, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_option_get_name: def(duckdb_v2_option_handle, Pointer[duckdb_v2_identifier_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_parse_sql: def(duckdb_v2_connection_handle, Pointer[c_char, ImmutAnyOrigin], Bool, Pointer[duckdb_v2_statement_iterator_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_parse_sql: def(duckdb_v2_connection_handle, Pointer[c_char, ImmAnyOrigin], Bool, Pointer[duckdb_v2_statement_iterator_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_result_destroy: def(Pointer[duckdb_v2_result_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_result_drain: def(duckdb_v2_result_handle, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_result_fetch_chunk: def(duckdb_v2_result_handle, Pointer[duckdb_v2_data_chunk_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_result_get_result_type: def(duckdb_v2_result_handle, Pointer[DUCKDB_V2_RESULT_TYPE, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_result_get_schema: def(duckdb_v2_result_handle, Pointer[duckdb_v2_schema_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_result_get_statement_type: def(duckdb_v2_result_handle, Pointer[DUCKDB_V2_STATEMENT_TYPE, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_result_render_box: def(Pointer[duckdb_v2_result_handle, MutAnyOrigin], idx_t, idx_t, idx_t, Pointer[duckdb_v2_str, ImmutAnyOrigin], idx_t, idx_t, duckdb_v2_text_sink_fn, Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_result_render_box: def(Pointer[duckdb_v2_result_handle, MutAnyOrigin], idx_t, idx_t, idx_t, Pointer[duckdb_v2_str, ImmAnyOrigin], idx_t, idx_t, duckdb_v2_text_sink_fn, Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_result_step: def(duckdb_v2_result_handle, Pointer[duckdb_v2_data_chunk_handle, MutAnyOrigin], Pointer[DUCKDB_V2_RESULT_STEP_STATUS, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_result_wait: def(duckdb_v2_result_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_schema_destroy: def(Pointer[duckdb_v2_schema_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
@@ -1966,28 +1966,28 @@ struct duckdb_ext_api_v2_unstable:
     var duckdb_v2_schema_get_field: def(duckdb_v2_schema_handle, idx_t, Pointer[duckdb_v2_identifier_t, MutAnyOrigin], Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_sql_statement_destroy: def(Pointer[duckdb_v2_sql_statement_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_statement_bind: def(duckdb_v2_connection_handle, duckdb_v2_sql_statement_handle, Pointer[duckdb_v2_schema_handle, MutAnyOrigin], Pointer[duckdb_v2_schema_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_statement_execute: def(duckdb_v2_connection_handle, duckdb_v2_sql_statement_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_result_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_statement_execute: def(duckdb_v2_connection_handle, duckdb_v2_sql_statement_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_result_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_statement_iterator_destroy: def(Pointer[duckdb_v2_statement_iterator_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_statement_iterator_next: def(duckdb_v2_statement_iterator_handle, Pointer[duckdb_v2_sql_statement_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_cast: def(duckdb_v2_factory_handle, duckdb_v2_value_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_value_create_array: def(duckdb_v2_factory_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_value_create_array: def(duckdb_v2_factory_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_create_bigint: def(duckdb_v2_factory_handle, Int64, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_value_create_bignum: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_value_create_bit: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_value_create_blob: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_value_create_bignum: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_value_create_bit: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_value_create_blob: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_create_bool: def(duckdb_v2_factory_handle, Bool, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_create_date: def(duckdb_v2_factory_handle, Int32, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_value_create_decimal: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_hugeint_t, ImmutAnyOrigin], UInt8, UInt8, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_value_create_decimal: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_hugeint_t, ImmAnyOrigin], UInt8, UInt8, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_create_double: def(duckdb_v2_factory_handle, Float64, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_create_float: def(duckdb_v2_factory_handle, Float32, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_value_create_hugeint: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_hugeint_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_value_create_hugeint: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_hugeint_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_create_int: def(duckdb_v2_factory_handle, Int32, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_value_create_interval: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_interval_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_value_create_list: def(duckdb_v2_factory_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_value_create_map: def(duckdb_v2_factory_handle, duckdb_v2_logical_type_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_value_create_interval: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_interval_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_value_create_list: def(duckdb_v2_factory_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_value_create_map: def(duckdb_v2_factory_handle, duckdb_v2_logical_type_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_value_handle, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_create_null: def(duckdb_v2_factory_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_create_smallint: def(duckdb_v2_factory_handle, Int16, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_value_create_struct: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_value_create_struct: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_create_time: def(duckdb_v2_factory_handle, Int64, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_create_time_ns: def(duckdb_v2_factory_handle, Int64, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_create_time_tz: def(duckdb_v2_factory_handle, UInt64, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
@@ -1998,15 +1998,15 @@ struct duckdb_ext_api_v2_unstable:
     var duckdb_v2_value_create_timestamp_tz: def(duckdb_v2_factory_handle, Int64, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_create_timestamp_tz_ns: def(duckdb_v2_factory_handle, Int64, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_create_tinyint: def(duckdb_v2_factory_handle, Int8, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_value_create_tuple: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_value_create_tuple: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_create_type: def(duckdb_v2_factory_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_create_ubigint: def(duckdb_v2_factory_handle, UInt64, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_value_create_uhugeint: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_uhugeint_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_value_create_uhugeint: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_uhugeint_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_create_uint: def(duckdb_v2_factory_handle, UInt32, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_create_usmallint: def(duckdb_v2_factory_handle, UInt16, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_create_utinyint: def(duckdb_v2_factory_handle, UInt8, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_value_create_uuid: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_hugeint_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_value_create_varchar: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_value_create_uuid: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_hugeint_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_value_create_varchar: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_destroy: def(Pointer[duckdb_v2_value_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_get_bigint: def(duckdb_v2_value_handle, Pointer[Int64, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_value_get_blob: def(duckdb_v2_value_handle, Pointer[duckdb_v2_str, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
@@ -2061,9 +2061,9 @@ struct duckdb_ext_api_v2_unstable:
     var duckdb_v2_vector_set_size: def(duckdb_v2_vector_handle, idx_t, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_vector_set_value: def(duckdb_v2_vector_handle, idx_t, duckdb_v2_value_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_connection_register_scalar_function: def(duckdb_v2_connection_handle, duckdb_v2_scalar_function_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_context_log: def(duckdb_v2_context_handle, DUCKDB_V2_LOG_LEVEL, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_context_log: def(duckdb_v2_context_handle, DUCKDB_V2_LOG_LEVEL, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_extension_register_scalar_function: def(duckdb_v2_extension_handle, duckdb_v2_scalar_function_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_function_signature_add_parameter: def(duckdb_v2_function_signature_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], duckdb_v2_logical_type_handle, duckdb_v2_value_handle, DUCKDB_V2_FUNCTION_PARAMETER_KIND, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_function_signature_add_parameter: def(duckdb_v2_function_signature_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], duckdb_v2_logical_type_handle, duckdb_v2_value_handle, DUCKDB_V2_FUNCTION_PARAMETER_KIND, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_function_signature_set_return_type: def(duckdb_v2_function_signature_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_scalar_function_create: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_scalar_function_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_scalar_function_destroy: def(Pointer[duckdb_v2_scalar_function_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
@@ -2081,7 +2081,7 @@ struct duckdb_ext_api_v2_unstable:
     var duckdb_v2_scalar_function_set_bind_callback: def(duckdb_v2_scalar_function_handle, duckdb_v2_scalar_function_bind_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_scalar_function_set_exec_callback: def(duckdb_v2_scalar_function_handle, duckdb_v2_scalar_function_exec_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_scalar_function_set_init_callback: def(duckdb_v2_scalar_function_handle, duckdb_v2_scalar_function_init_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_scalar_function_set_name: def(duckdb_v2_scalar_function_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_scalar_function_set_name: def(duckdb_v2_scalar_function_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_scalar_function_set_user_data: def(duckdb_v2_scalar_function_handle, Pointer[duckdb_v2_opaque, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_aggregate_function_bind_set_return_type: def(duckdb_v2_aggregate_function_bind_info_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_aggregate_function_combine_get_bind_data: def(duckdb_v2_aggregate_function_combine_info_handle, Pointer[Pointer[NoneType, MutUntrackedOrigin], MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
@@ -2111,7 +2111,7 @@ struct duckdb_ext_api_v2_unstable:
     var duckdb_v2_aggregate_function_set_destroy_callback: def(duckdb_v2_aggregate_function_handle, duckdb_v2_aggregate_function_destroy_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_aggregate_function_set_finalize_callback: def(duckdb_v2_aggregate_function_handle, duckdb_v2_aggregate_function_finalize_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_aggregate_function_set_init_callback: def(duckdb_v2_aggregate_function_handle, duckdb_v2_aggregate_function_init_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_aggregate_function_set_name: def(duckdb_v2_aggregate_function_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_aggregate_function_set_name: def(duckdb_v2_aggregate_function_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_aggregate_function_set_size_callback: def(duckdb_v2_aggregate_function_handle, duckdb_v2_aggregate_function_size_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_aggregate_function_set_update_callback: def(duckdb_v2_aggregate_function_handle, duckdb_v2_aggregate_function_update_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_aggregate_function_set_user_data: def(duckdb_v2_aggregate_function_handle, Pointer[duckdb_v2_opaque, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
@@ -2130,7 +2130,7 @@ struct duckdb_ext_api_v2_unstable:
     var duckdb_v2_scalar_function_set_property: def(duckdb_v2_scalar_function_handle, DUCKDB_V2_FUNCTION_PROPERTY_KEY, DUCKDB_V2_FUNCTION_PROPERTY_VALUE, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_connection_register_table_function: def(duckdb_v2_connection_handle, duckdb_v2_table_function_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_extension_register_table_function: def(duckdb_v2_extension_handle, duckdb_v2_table_function_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_table_function_bind_add_result_column: def(duckdb_v2_table_function_bind_info_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], duckdb_v2_logical_type_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_table_function_bind_add_result_column: def(duckdb_v2_table_function_bind_info_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], duckdb_v2_logical_type_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_table_function_bind_set_cardinality: def(duckdb_v2_table_function_bind_info_handle, idx_t, Bool, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_table_function_create: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_table_function_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_table_function_destroy: def(Pointer[duckdb_v2_table_function_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
@@ -2156,7 +2156,7 @@ struct duckdb_ext_api_v2_unstable:
     var duckdb_v2_table_function_set_exec_callback: def(duckdb_v2_table_function_handle, duckdb_v2_table_function_exec_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_table_function_set_init_global_callback: def(duckdb_v2_table_function_handle, duckdb_v2_table_function_init_global_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_table_function_set_init_local_callback: def(duckdb_v2_table_function_handle, duckdb_v2_table_function_init_local_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_table_function_set_name: def(duckdb_v2_table_function_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_table_function_set_name: def(duckdb_v2_table_function_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_table_function_set_progress_callback: def(duckdb_v2_table_function_handle, duckdb_v2_table_function_progress_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_table_function_set_user_data: def(duckdb_v2_table_function_handle, Pointer[duckdb_v2_opaque, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_cast_function_create: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_cast_function_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
@@ -2179,7 +2179,7 @@ struct duckdb_ext_api_v2_unstable:
     var duckdb_v2_custom_type_create: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_custom_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_custom_type_destroy: def(Pointer[duckdb_v2_custom_type_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_custom_type_set_base_type: def(duckdb_v2_custom_type_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_custom_type_set_name: def(duckdb_v2_custom_type_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_custom_type_set_name: def(duckdb_v2_custom_type_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_extension_register_cast_function: def(duckdb_v2_extension_handle, duckdb_v2_cast_function_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_extension_register_custom_type: def(duckdb_v2_extension_handle, duckdb_v2_custom_type_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_extension_register_replacement_scan: def(duckdb_v2_extension_handle, duckdb_v2_replacement_scan_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
@@ -2188,39 +2188,39 @@ struct duckdb_ext_api_v2_unstable:
     var duckdb_v2_file_open_options_create: def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_file_open_options_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_file_open_options_destroy: def(Pointer[duckdb_v2_file_open_options_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_file_open_options_set_flag: def(duckdb_v2_file_open_options_handle, DUCKDB_V2_FILE_FLAG, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_file_open_options_set_value: def(duckdb_v2_file_open_options_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], duckdb_v2_value_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_file_open_options_set_value: def(duckdb_v2_file_open_options_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], duckdb_v2_value_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_file_read: def(duckdb_v2_file_handle, Pointer[NoneType, MutAnyOrigin], idx_t, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_file_read_at: def(duckdb_v2_file_handle, Pointer[NoneType, MutAnyOrigin], idx_t, idx_t, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_file_seek: def(duckdb_v2_file_handle, idx_t, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_file_size: def(duckdb_v2_file_handle, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_file_sync: def(duckdb_v2_file_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_file_system_open: def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], duckdb_v2_file_open_options_handle, Pointer[duckdb_v2_file_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_file_system_open: def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], duckdb_v2_file_open_options_handle, Pointer[duckdb_v2_file_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_file_tell: def(duckdb_v2_file_handle, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_file_write: def(duckdb_v2_file_handle, Pointer[NoneType, ImmutAnyOrigin], idx_t, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_file_write_at: def(duckdb_v2_file_handle, Pointer[NoneType, ImmutAnyOrigin], idx_t, idx_t, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_file_write: def(duckdb_v2_file_handle, Pointer[NoneType, ImmAnyOrigin], idx_t, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_file_write_at: def(duckdb_v2_file_handle, Pointer[NoneType, ImmAnyOrigin], idx_t, idx_t, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_instance_register_replacement_scan: def(duckdb_v2_instance_handle, duckdb_v2_replacement_scan_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_qname_create: def(Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_qname_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_qname_create: def(Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_qname_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_qname_destroy: def(Pointer[duckdb_v2_qname_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_qname_equals: def(duckdb_v2_qname_handle, duckdb_v2_qname_handle, Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_qname_get_part: def(duckdb_v2_qname_handle, idx_t, Pointer[duckdb_v2_identifier_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_qname_get_part_count: def(duckdb_v2_qname_handle, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_qname_hash: def(duckdb_v2_qname_handle, Pointer[UInt64, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_qname_parse: def(Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_qname_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_qname_parse: def(Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_qname_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_qname_render: def(duckdb_v2_qname_handle, Pointer[c_char, MutAnyOrigin], idx_t, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_replacement_scan_add_argument: def(duckdb_v2_replacement_scan_info_handle, duckdb_v2_value_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_replacement_scan_add_named_argument: def(duckdb_v2_replacement_scan_info_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], duckdb_v2_value_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_replacement_scan_add_named_argument: def(duckdb_v2_replacement_scan_info_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], duckdb_v2_value_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_replacement_scan_create: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_replacement_scan_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_replacement_scan_destroy: def(Pointer[duckdb_v2_replacement_scan_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_replacement_scan_get_name: def(duckdb_v2_replacement_scan_info_handle, Pointer[duckdb_v2_qname_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_replacement_scan_get_user_data: def(duckdb_v2_replacement_scan_info_handle, Pointer[Pointer[NoneType, MutUntrackedOrigin], MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_replacement_scan_set_alias: def(duckdb_v2_replacement_scan_info_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_replacement_scan_set_alias: def(duckdb_v2_replacement_scan_info_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_replacement_scan_set_callback: def(duckdb_v2_replacement_scan_handle, duckdb_v2_replacement_scan_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_replacement_scan_set_collection: def(duckdb_v2_replacement_scan_info_handle, duckdb_v2_column_data_collection_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_replacement_scan_set_collection: def(duckdb_v2_replacement_scan_info_handle, duckdb_v2_column_data_collection_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_replacement_scan_set_function_name: def(duckdb_v2_replacement_scan_info_handle, duckdb_v2_qname_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_replacement_scan_set_subquery: def(duckdb_v2_replacement_scan_info_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_replacement_scan_set_subquery: def(duckdb_v2_replacement_scan_info_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_replacement_scan_set_user_data: def(duckdb_v2_replacement_scan_handle, Pointer[duckdb_v2_opaque, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_arrow_exporter_append: def(duckdb_v2_arrow_exporter_handle, Pointer[duckdb_v2_data_chunk_handle, MutAnyOrigin], Bool, Bool, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_arrow_exporter_create: def(duckdb_v2_context_handle, Pointer[duckdb_v2_logical_type_handle, ImmutAnyOrigin], Pointer[duckdb_v2_str, ImmutAnyOrigin], idx_t, idx_t, Pointer[duckdb_v2_arrow_exporter_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_arrow_exporter_create: def(duckdb_v2_context_handle, Pointer[duckdb_v2_logical_type_handle, ImmAnyOrigin], Pointer[duckdb_v2_str, ImmAnyOrigin], idx_t, idx_t, Pointer[duckdb_v2_arrow_exporter_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_arrow_exporter_destroy: def(Pointer[duckdb_v2_arrow_exporter_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_arrow_exporter_get_schema: def(duckdb_v2_arrow_exporter_handle, Pointer[ArrowSchema, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_arrow_exporter_next_array: def(duckdb_v2_arrow_exporter_handle, Pointer[ArrowArray, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
@@ -2270,7 +2270,7 @@ struct duckdb_ext_api_v2_unstable:
     var duckdb_v2_copy_from_set_progress_callback: def(duckdb_v2_copy_function_handle, duckdb_v2_copy_from_progress_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_copy_function_create: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_copy_function_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_copy_function_destroy: def(Pointer[duckdb_v2_copy_function_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_copy_function_set_name: def(duckdb_v2_copy_function_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_copy_function_set_name: def(duckdb_v2_copy_function_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_copy_function_set_user_data: def(duckdb_v2_copy_function_handle, Pointer[duckdb_v2_opaque, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_copy_to_batch_get_bind_data: def(duckdb_v2_copy_to_batch_info_handle, Pointer[Pointer[NoneType, MutUntrackedOrigin], MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_copy_to_batch_get_init_data: def(duckdb_v2_copy_to_batch_info_handle, Pointer[Pointer[NoneType, MutUntrackedOrigin], MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
@@ -2316,10 +2316,10 @@ struct duckdb_ext_api_v2_unstable:
     var duckdb_v2_expression_get_return_type: def(duckdb_v2_expression_handle, Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_expression_get_type: def(duckdb_v2_expression_handle, Pointer[DUCKDB_V2_EXPRESSION_TYPE, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_extension_register_copy_function: def(duckdb_v2_extension_handle, duckdb_v2_copy_function_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_identifier_render_quoted: def(Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[c_char, MutAnyOrigin], idx_t, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_identifier_render_quoted: def(Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[c_char, MutAnyOrigin], idx_t, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_prepared_statement_create: def(duckdb_v2_connection_handle, duckdb_v2_sql_statement_handle, Bool, Pointer[duckdb_v2_prepared_statement_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_prepared_statement_destroy: def(Pointer[duckdb_v2_prepared_statement_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_prepared_statement_execute: def(duckdb_v2_prepared_statement_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_result_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_prepared_statement_execute: def(duckdb_v2_prepared_statement_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_result_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_prepared_statement_reuses_plan: def(duckdb_v2_prepared_statement_handle, Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_table_description_destroy: def(Pointer[duckdb_v2_table_description_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_table_description_get_column: def(duckdb_v2_table_description_handle, idx_t, Pointer[duckdb_v2_column_description_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
@@ -2348,11 +2348,11 @@ struct duckdb_ext_api_v2_unstable:
     var duckdb_v2_token_iterator_destroy: def(Pointer[duckdb_v2_token_iterator_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_token_iterator_ends_unterminated: def(duckdb_v2_token_iterator_handle, Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_token_iterator_next: def(duckdb_v2_token_iterator_handle, Pointer[DUCKDB_V2_TOKEN_TYPE, MutAnyOrigin], Pointer[idx_t, MutAnyOrigin], Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_tokenize_sql: def(duckdb_v2_connection_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_token_iterator_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_tokenize_sql: def(duckdb_v2_connection_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_token_iterator_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_attach_options_create: def(duckdb_v2_instance_handle, Pointer[duckdb_v2_attach_options_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_attach_options_destroy: def(Pointer[duckdb_v2_attach_options_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_attach_options_set: def(duckdb_v2_attach_options_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_instance_set_default: def(duckdb_v2_instance_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_attach_options_set: def(duckdb_v2_attach_options_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_instance_set_default: def(duckdb_v2_instance_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_table_function_partition_data_get_bind_data: def(duckdb_v2_table_function_partition_data_info_handle, Pointer[Pointer[NoneType, MutUntrackedOrigin], MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_table_function_partition_data_get_global_state: def(duckdb_v2_table_function_partition_data_info_handle, Pointer[Pointer[NoneType, MutUntrackedOrigin], MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_table_function_partition_data_get_local_state: def(duckdb_v2_table_function_partition_data_info_handle, Pointer[Pointer[NoneType, MutUntrackedOrigin], MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
@@ -2370,7 +2370,7 @@ struct duckdb_ext_api_v2_unstable:
     var duckdb_v2_table_function_partitioning_set_partition_info: def(duckdb_v2_table_function_partitioning_info_handle, DUCKDB_V2_TABLE_PARTITION_INFO, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_table_function_set_partition_data_callback: def(duckdb_v2_table_function_handle, duckdb_v2_table_function_partition_data_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_table_function_set_partitioning_callback: def(duckdb_v2_table_function_handle, duckdb_v2_table_function_partitioning_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_validate_utf8: def(Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_validate_utf8: def(Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_connection_register_multi_file_function: def(duckdb_v2_connection_handle, duckdb_v2_multi_file_function_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_copy_to_set_statistics_callback: def(duckdb_v2_copy_function_handle, duckdb_v2_copy_to_statistics_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_copy_to_statistics_get_bind_data: def(duckdb_v2_copy_to_statistics_info_handle, Pointer[Pointer[NoneType, MutUntrackedOrigin], MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
@@ -2393,7 +2393,7 @@ struct duckdb_ext_api_v2_unstable:
     var duckdb_v2_table_function_claim_batch_set_claimed: def(duckdb_v2_table_function_claim_batch_info_handle, Bool, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_table_function_set_claim_batch_callback: def(duckdb_v2_table_function_handle, duckdb_v2_table_function_claim_batch_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_function_bind_get_arg_count: def(duckdb_v2_function_bind_info_handle, Pointer[idx_t, MutAnyOrigin], Pointer[idx_t, MutAnyOrigin], Pointer[idx_t, MutAnyOrigin], Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_function_bind_get_arg_index: def(duckdb_v2_function_bind_info_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[idx_t, MutAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_function_bind_get_arg_index: def(duckdb_v2_function_bind_info_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[idx_t, MutAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_function_bind_get_arg_name: def(duckdb_v2_function_bind_info_handle, idx_t, Pointer[duckdb_v2_identifier_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_function_bind_get_arg_type: def(duckdb_v2_function_bind_info_handle, idx_t, Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_function_bind_get_arg_value: def(duckdb_v2_function_bind_info_handle, idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
@@ -2409,45 +2409,45 @@ struct duckdb_ext_api_v2_unstable:
     var duckdb_v2_arrow_result_step: def(duckdb_v2_arrow_result_handle, Pointer[ArrowArray, MutAnyOrigin], Pointer[DUCKDB_V2_RESULT_STEP_STATUS, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_arrow_result_to_arrow_c_stream: def(Pointer[duckdb_v2_arrow_result_handle, MutAnyOrigin], Pointer[ArrowArrayStream, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_arrow_result_wait: def(duckdb_v2_arrow_result_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_prepared_statement_execute_arrow: def(duckdb_v2_prepared_statement_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, idx_t, Pointer[duckdb_v2_arrow_result_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_statement_execute_arrow: def(duckdb_v2_connection_handle, duckdb_v2_sql_statement_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, idx_t, Pointer[duckdb_v2_arrow_result_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_prepared_statement_execute_arrow: def(duckdb_v2_prepared_statement_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, idx_t, Pointer[duckdb_v2_arrow_result_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_statement_execute_arrow: def(duckdb_v2_connection_handle, duckdb_v2_sql_statement_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, idx_t, Pointer[duckdb_v2_arrow_result_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_scalar_function_resolve_types_set_return_type: def(duckdb_v2_scalar_function_resolve_types_info_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_scalar_function_set_resolve_types_callback: def(duckdb_v2_scalar_function_handle, duckdb_v2_scalar_function_resolve_types_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_table_function_get_bind_info_get_bind_data: def(duckdb_v2_table_function_get_bind_info_info_handle, Pointer[Pointer[NoneType, MutUntrackedOrigin], MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_table_function_get_bind_info_get_user_data: def(duckdb_v2_table_function_get_bind_info_info_handle, Pointer[Pointer[NoneType, MutUntrackedOrigin], MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_table_function_get_bind_info_set_column_identifier: def(duckdb_v2_table_function_get_bind_info_info_handle, idx_t, Pointer[idx_t, ImmutAnyOrigin], idx_t, duckdb_v2_value_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_table_function_get_bind_info_set_column_identifier: def(duckdb_v2_table_function_get_bind_info_info_handle, idx_t, Pointer[idx_t, ImmAnyOrigin], idx_t, duckdb_v2_value_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_table_function_get_bind_info_set_option: def(duckdb_v2_table_function_get_bind_info_info_handle, Pointer[duckdb_v2_str, MutAnyOrigin], duckdb_v2_value_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_table_function_set_get_bind_info_callback: def(duckdb_v2_table_function_handle, duckdb_v2_table_function_get_bind_info_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_connection_get_factory: def(duckdb_v2_connection_handle, Pointer[duckdb_v2_factory_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_context_get_factory: def(duckdb_v2_context_handle, Pointer[duckdb_v2_factory_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_instance_get_factory: def(duckdb_v2_instance_handle, Pointer[duckdb_v2_factory_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_scalar_function_bind_set_bind_data: def(duckdb_v2_scalar_function_bind_info_handle, Pointer[duckdb_v2_opaque, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_config_get_option_value: def(duckdb_v2_config_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[DUCKDB_V2_SETTING_SCOPE, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_config_set_option_text: def(duckdb_v2_config_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_str, ImmutAnyOrigin], DUCKDB_V2_SETTING_SCOPE, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_config_set_option_value: def(duckdb_v2_config_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], duckdb_v2_value_handle, DUCKDB_V2_SETTING_SCOPE, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_config_get_option_value: def(duckdb_v2_config_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[DUCKDB_V2_SETTING_SCOPE, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_config_set_option_text: def(duckdb_v2_config_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_str, ImmAnyOrigin], DUCKDB_V2_SETTING_SCOPE, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_config_set_option_value: def(duckdb_v2_config_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], duckdb_v2_value_handle, DUCKDB_V2_SETTING_SCOPE, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_connection_get_config: def(duckdb_v2_connection_handle, Pointer[duckdb_v2_config_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_connection_get_file_system: def(duckdb_v2_connection_handle, Pointer[duckdb_v2_file_system_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_connection_log: def(duckdb_v2_connection_handle, DUCKDB_V2_LOG_LEVEL, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_connection_log: def(duckdb_v2_connection_handle, DUCKDB_V2_LOG_LEVEL, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_context_get_config: def(duckdb_v2_context_handle, Pointer[duckdb_v2_config_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_instance_get_config: def(duckdb_v2_instance_handle, Pointer[duckdb_v2_config_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_instance_get_file_system: def(duckdb_v2_instance_handle, Pointer[duckdb_v2_file_system_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_instance_log: def(duckdb_v2_instance_handle, DUCKDB_V2_LOG_LEVEL, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_instance_log: def(duckdb_v2_instance_handle, DUCKDB_V2_LOG_LEVEL, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_option_get_default_scope: def(duckdb_v2_option_handle, Pointer[DUCKDB_V2_SETTING_SCOPE, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_option_supports_scope: def(duckdb_v2_option_handle, DUCKDB_V2_SETTING_SCOPE, Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_aggregate_function_get_docs: def(duckdb_v2_aggregate_function_handle, Pointer[duckdb_v2_function_docs_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_connection_register_pragma_function: def(duckdb_v2_connection_handle, duckdb_v2_pragma_function_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_extension_register_pragma_function: def(duckdb_v2_extension_handle, duckdb_v2_pragma_function_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_factory_create_common_type: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_logical_type_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_function_docs_add_category: def(duckdb_v2_function_docs_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_function_docs_add_example: def(duckdb_v2_function_docs_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_function_docs_set_description: def(duckdb_v2_function_docs_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_factory_create_common_type: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_logical_type_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_function_docs_add_category: def(duckdb_v2_function_docs_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_function_docs_add_example: def(duckdb_v2_function_docs_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_function_docs_set_description: def(duckdb_v2_function_docs_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_pragma_function_create: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_pragma_function_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_pragma_function_destroy: def(Pointer[duckdb_v2_pragma_function_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_pragma_function_get_docs: def(duckdb_v2_pragma_function_handle, Pointer[duckdb_v2_function_docs_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_pragma_function_get_signature: def(duckdb_v2_pragma_function_handle, Pointer[duckdb_v2_function_signature_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_pragma_function_query_set_query: def(duckdb_v2_pragma_function_query_info_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_pragma_function_query_set_query: def(duckdb_v2_pragma_function_query_info_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_pragma_function_set_exec_callback: def(duckdb_v2_pragma_function_handle, duckdb_v2_pragma_function_exec_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_pragma_function_set_name: def(duckdb_v2_pragma_function_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_pragma_function_set_name: def(duckdb_v2_pragma_function_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_pragma_function_set_query_callback: def(duckdb_v2_pragma_function_handle, duckdb_v2_pragma_function_query_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_pragma_function_set_user_data: def(duckdb_v2_pragma_function_handle, Pointer[duckdb_v2_opaque, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_scalar_function_get_docs: def(duckdb_v2_scalar_function_handle, Pointer[duckdb_v2_function_docs_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
@@ -2457,8 +2457,8 @@ struct duckdb_ext_api_v2_unstable:
     var duckdb_v2_custom_option_destroy: def(Pointer[duckdb_v2_custom_option_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_custom_option_set_default_scope: def(duckdb_v2_custom_option_handle, DUCKDB_V2_SETTING_SCOPE, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_custom_option_set_default_value: def(duckdb_v2_custom_option_handle, duckdb_v2_value_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_custom_option_set_description: def(duckdb_v2_custom_option_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_custom_option_set_name: def(duckdb_v2_custom_option_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_custom_option_set_description: def(duckdb_v2_custom_option_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_custom_option_set_name: def(duckdb_v2_custom_option_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_custom_option_set_supports_scope: def(duckdb_v2_custom_option_handle, DUCKDB_V2_SETTING_SCOPE, Bool, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_custom_option_set_type: def(duckdb_v2_custom_option_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_custom_option_set_update_callback: def(duckdb_v2_custom_option_handle, duckdb_v2_custom_option_update_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
@@ -2471,14 +2471,14 @@ struct duckdb_ext_api_v2_unstable:
     var duckdb_v2_extension_register_custom_option: def(duckdb_v2_extension_handle, duckdb_v2_custom_option_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_extension_register_log_sink: def(duckdb_v2_extension_handle, duckdb_v2_log_sink_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_extension_register_macro_function: def(duckdb_v2_extension_handle, duckdb_v2_macro_function_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_file_system_path_exists: def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_file_system_path_expand: def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], duckdb_v2_text_sink_fn, Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_file_system_path_is_remote: def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_file_system_path_exists: def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_file_system_path_expand: def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], duckdb_v2_text_sink_fn, Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_file_system_path_is_remote: def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_instance_register_log_sink: def(duckdb_v2_instance_handle, duckdb_v2_log_sink_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_log_sink_create: def(duckdb_v2_factory_handle, Pointer[duckdb_v2_log_sink_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_log_sink_destroy: def(Pointer[duckdb_v2_log_sink_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_log_sink_set_flush_callback: def(duckdb_v2_log_sink_handle, duckdb_v2_log_sink_flush_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_log_sink_set_name: def(duckdb_v2_log_sink_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_log_sink_set_name: def(duckdb_v2_log_sink_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_log_sink_set_user_data: def(duckdb_v2_log_sink_handle, Pointer[duckdb_v2_opaque, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_log_sink_set_write_callback: def(duckdb_v2_log_sink_handle, duckdb_v2_log_sink_write_callback_fn, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_log_sink_write_info_get_connection_id: def(duckdb_v2_log_sink_write_info_handle, Pointer[idx_t, MutAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
@@ -2489,26 +2489,26 @@ struct duckdb_ext_api_v2_unstable:
     var duckdb_v2_macro_function_destroy: def(Pointer[duckdb_v2_macro_function_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_macro_function_get_docs: def(duckdb_v2_macro_function_handle, Pointer[duckdb_v2_function_docs_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_macro_function_get_signature: def(duckdb_v2_macro_function_handle, Pointer[duckdb_v2_function_signature_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_macro_function_set_body: def(duckdb_v2_macro_function_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_macro_function_set_name: def(duckdb_v2_macro_function_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_macro_function_set_body: def(duckdb_v2_macro_function_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_macro_function_set_name: def(duckdb_v2_macro_function_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_vector_cast: def(duckdb_v2_factory_handle, duckdb_v2_vector_handle, duckdb_v2_vector_handle, DUCKDB_V2_CAST_MODE, Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_connection_enable_profiling: def(duckdb_v2_connection_handle, Bool, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_connection_get_query_metrics: def(duckdb_v2_connection_handle, Pointer[duckdb_v2_query_metrics_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_copy_function_set_file_extension: def(duckdb_v2_copy_function_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_copy_function_set_file_extension: def(duckdb_v2_copy_function_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_data_chunk_clear: def(duckdb_v2_data_chunk_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_file_system_path_glob: def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], duckdb_v2_file_system_path_glob_callback_fn, Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_file_system_path_move: def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_file_system_path_remove: def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_file_system_path_glob: def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], duckdb_v2_file_system_path_glob_callback_fn, Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_file_system_path_move: def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_file_system_path_remove: def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_query_metrics_destroy: def(Pointer[duckdb_v2_query_metrics_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_query_metrics_get_root: def(duckdb_v2_query_metrics_handle, Pointer[duckdb_v2_query_metrics_node_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_query_metrics_node_get_child: def(duckdb_v2_query_metrics_node_handle, idx_t, Pointer[duckdb_v2_query_metrics_node_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_query_metrics_node_get_child_count: def(duckdb_v2_query_metrics_node_handle, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_query_metrics_node_get_metric: def(duckdb_v2_query_metrics_node_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_query_metrics_node_get_metric: def(duckdb_v2_query_metrics_node_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_query_metrics_node_get_metric_count: def(duckdb_v2_query_metrics_node_handle, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_query_metrics_node_get_metric_name: def(duckdb_v2_query_metrics_node_handle, idx_t, Pointer[duckdb_v2_str, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_query_metrics_node_get_metric_value: def(duckdb_v2_query_metrics_node_handle, idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
     var duckdb_v2_query_metrics_node_get_name: def(duckdb_v2_query_metrics_node_handle, Pointer[duckdb_v2_str, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
-    var duckdb_v2_statement_add_collection: def(duckdb_v2_sql_statement_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], duckdb_v2_column_data_collection_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    var duckdb_v2_statement_add_collection: def(duckdb_v2_sql_statement_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], duckdb_v2_column_data_collection_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 
 
 # ===--------------------------------------------------------------------===#
@@ -19611,7 +19611,7 @@ comptime _duckdb_v2_arrow_importer_destroy = _dylib_function["duckdb_v2_arrow_im
 ]
 
 comptime _duckdb_v2_arrow_exporter_create = _dylib_function["duckdb_v2_arrow_exporter_create",
-    def(duckdb_v2_context_handle, Pointer[duckdb_v2_logical_type_handle, ImmutAnyOrigin], Pointer[duckdb_v2_str, ImmutAnyOrigin], idx_t, idx_t, Pointer[duckdb_v2_arrow_exporter_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_context_handle, Pointer[duckdb_v2_logical_type_handle, ImmAnyOrigin], Pointer[duckdb_v2_str, ImmAnyOrigin], idx_t, idx_t, Pointer[duckdb_v2_arrow_exporter_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_arrow_exporter_get_schema = _dylib_function["duckdb_v2_arrow_exporter_get_schema",
@@ -19631,11 +19631,11 @@ comptime _duckdb_v2_arrow_exporter_destroy = _dylib_function["duckdb_v2_arrow_ex
 ]
 
 comptime _duckdb_v2_statement_execute_arrow = _dylib_function["duckdb_v2_statement_execute_arrow",
-    def(duckdb_v2_connection_handle, duckdb_v2_sql_statement_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, idx_t, Pointer[duckdb_v2_arrow_result_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_connection_handle, duckdb_v2_sql_statement_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, idx_t, Pointer[duckdb_v2_arrow_result_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_prepared_statement_execute_arrow = _dylib_function["duckdb_v2_prepared_statement_execute_arrow",
-    def(duckdb_v2_prepared_statement_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, idx_t, Pointer[duckdb_v2_arrow_result_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_prepared_statement_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, idx_t, Pointer[duckdb_v2_arrow_result_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_arrow_result_destroy = _dylib_function["duckdb_v2_arrow_result_destroy",
@@ -19731,19 +19731,19 @@ comptime _duckdb_v2_context_get_config = _dylib_function["duckdb_v2_context_get_
 ]
 
 comptime _duckdb_v2_config_get_option_value = _dylib_function["duckdb_v2_config_get_option_value",
-    def(duckdb_v2_config_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[DUCKDB_V2_SETTING_SCOPE, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_config_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[DUCKDB_V2_SETTING_SCOPE, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_config_set_option_value = _dylib_function["duckdb_v2_config_set_option_value",
-    def(duckdb_v2_config_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], duckdb_v2_value_handle, DUCKDB_V2_SETTING_SCOPE, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_config_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], duckdb_v2_value_handle, DUCKDB_V2_SETTING_SCOPE, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_config_set_option_text = _dylib_function["duckdb_v2_config_set_option_text",
-    def(duckdb_v2_config_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_str, ImmutAnyOrigin], DUCKDB_V2_SETTING_SCOPE, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_config_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_str, ImmAnyOrigin], DUCKDB_V2_SETTING_SCOPE, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_config_get_option_by_name = _dylib_function["duckdb_v2_config_get_option_by_name",
-    def(duckdb_v2_config_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_option_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_config_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_option_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_config_get_option_count = _dylib_function["duckdb_v2_config_get_option_count",
@@ -19791,7 +19791,7 @@ comptime _duckdb_v2_custom_option_create = _dylib_function["duckdb_v2_custom_opt
 ]
 
 comptime _duckdb_v2_custom_option_set_name = _dylib_function["duckdb_v2_custom_option_set_name",
-    def(duckdb_v2_custom_option_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_custom_option_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_custom_option_set_type = _dylib_function["duckdb_v2_custom_option_set_type",
@@ -19803,7 +19803,7 @@ comptime _duckdb_v2_custom_option_set_default_value = _dylib_function["duckdb_v2
 ]
 
 comptime _duckdb_v2_custom_option_set_description = _dylib_function["duckdb_v2_custom_option_set_description",
-    def(duckdb_v2_custom_option_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_custom_option_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_custom_option_set_default_scope = _dylib_function["duckdb_v2_custom_option_set_default_scope",
@@ -19871,7 +19871,7 @@ comptime _duckdb_v2_connection_progress_get = _dylib_function["duckdb_v2_connect
 ]
 
 comptime _duckdb_v2_column_data_collection_create = _dylib_function["duckdb_v2_column_data_collection_create",
-    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_logical_type_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_column_data_collection_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_logical_type_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_column_data_collection_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_column_data_collection_reset = _dylib_function["duckdb_v2_column_data_collection_reset",
@@ -19927,7 +19927,7 @@ comptime _duckdb_v2_column_data_collection_scan = _dylib_function["duckdb_v2_col
 ]
 
 comptime _duckdb_v2_data_chunk_create = _dylib_function["duckdb_v2_data_chunk_create",
-    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_logical_type_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_data_chunk_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_logical_type_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_data_chunk_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_data_chunk_copy = _dylib_function["duckdb_v2_data_chunk_copy",
@@ -19987,7 +19987,7 @@ comptime _duckdb_v2_error_info_set_code = _dylib_function["duckdb_v2_error_info_
 ]
 
 comptime _duckdb_v2_error_info_set_text = _dylib_function["duckdb_v2_error_info_set_text",
-    def(duckdb_v2_error_info_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_error_info_handle, Pointer[duckdb_v2_str, ImmAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_error_info_destroy = _dylib_function["duckdb_v2_error_info_destroy",
@@ -20063,7 +20063,7 @@ comptime _duckdb_v2_file_open_options_set_flag = _dylib_function["duckdb_v2_file
 ]
 
 comptime _duckdb_v2_file_open_options_set_value = _dylib_function["duckdb_v2_file_open_options_set_value",
-    def(duckdb_v2_file_open_options_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], duckdb_v2_value_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_file_open_options_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], duckdb_v2_value_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_file_open_options_destroy = _dylib_function["duckdb_v2_file_open_options_destroy",
@@ -20071,31 +20071,31 @@ comptime _duckdb_v2_file_open_options_destroy = _dylib_function["duckdb_v2_file_
 ]
 
 comptime _duckdb_v2_file_system_open = _dylib_function["duckdb_v2_file_system_open",
-    def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], duckdb_v2_file_open_options_handle, Pointer[duckdb_v2_file_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], duckdb_v2_file_open_options_handle, Pointer[duckdb_v2_file_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_file_system_path_exists = _dylib_function["duckdb_v2_file_system_path_exists",
-    def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_file_system_path_is_remote = _dylib_function["duckdb_v2_file_system_path_is_remote",
-    def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_file_system_path_expand = _dylib_function["duckdb_v2_file_system_path_expand",
-    def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], duckdb_v2_text_sink_fn, Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], duckdb_v2_text_sink_fn, Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_file_system_path_glob = _dylib_function["duckdb_v2_file_system_path_glob",
-    def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], duckdb_v2_file_system_path_glob_callback_fn, Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], duckdb_v2_file_system_path_glob_callback_fn, Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_file_system_path_move = _dylib_function["duckdb_v2_file_system_path_move",
-    def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_file_system_path_remove = _dylib_function["duckdb_v2_file_system_path_remove",
-    def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_file_system_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_file_read = _dylib_function["duckdb_v2_file_read",
@@ -20103,7 +20103,7 @@ comptime _duckdb_v2_file_read = _dylib_function["duckdb_v2_file_read",
 ]
 
 comptime _duckdb_v2_file_write = _dylib_function["duckdb_v2_file_write",
-    def(duckdb_v2_file_handle, Pointer[NoneType, ImmutAnyOrigin], idx_t, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_file_handle, Pointer[NoneType, ImmAnyOrigin], idx_t, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_file_read_at = _dylib_function["duckdb_v2_file_read_at",
@@ -20111,7 +20111,7 @@ comptime _duckdb_v2_file_read_at = _dylib_function["duckdb_v2_file_read_at",
 ]
 
 comptime _duckdb_v2_file_write_at = _dylib_function["duckdb_v2_file_write_at",
-    def(duckdb_v2_file_handle, Pointer[NoneType, ImmutAnyOrigin], idx_t, idx_t, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_file_handle, Pointer[NoneType, ImmAnyOrigin], idx_t, idx_t, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_file_tell = _dylib_function["duckdb_v2_file_tell",
@@ -20143,7 +20143,7 @@ comptime _duckdb_v2_aggregate_function_create = _dylib_function["duckdb_v2_aggre
 ]
 
 comptime _duckdb_v2_aggregate_function_set_name = _dylib_function["duckdb_v2_aggregate_function_set_name",
-    def(duckdb_v2_aggregate_function_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_aggregate_function_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_aggregate_function_get_docs = _dylib_function["duckdb_v2_aggregate_function_get_docs",
@@ -20403,11 +20403,11 @@ comptime _duckdb_v2_copy_function_create = _dylib_function["duckdb_v2_copy_funct
 ]
 
 comptime _duckdb_v2_copy_function_set_name = _dylib_function["duckdb_v2_copy_function_set_name",
-    def(duckdb_v2_copy_function_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_copy_function_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_copy_function_set_file_extension = _dylib_function["duckdb_v2_copy_function_set_file_extension",
-    def(duckdb_v2_copy_function_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_copy_function_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_copy_function_set_user_data = _dylib_function["duckdb_v2_copy_function_set_user_data",
@@ -20715,15 +20715,15 @@ comptime _duckdb_v2_copy_to_statistics_set_file_size = _dylib_function["duckdb_v
 ]
 
 comptime _duckdb_v2_function_docs_set_description = _dylib_function["duckdb_v2_function_docs_set_description",
-    def(duckdb_v2_function_docs_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_function_docs_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_function_docs_add_example = _dylib_function["duckdb_v2_function_docs_add_example",
-    def(duckdb_v2_function_docs_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_function_docs_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_function_docs_add_category = _dylib_function["duckdb_v2_function_docs_add_category",
-    def(duckdb_v2_function_docs_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_function_docs_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_function_bind_get_user_data = _dylib_function["duckdb_v2_function_bind_get_user_data",
@@ -20751,7 +20751,7 @@ comptime _duckdb_v2_function_bind_get_arg_name = _dylib_function["duckdb_v2_func
 ]
 
 comptime _duckdb_v2_function_bind_get_arg_index = _dylib_function["duckdb_v2_function_bind_get_arg_index",
-    def(duckdb_v2_function_bind_info_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[idx_t, MutAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_function_bind_info_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[idx_t, MutAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_macro_function_create = _dylib_function["duckdb_v2_macro_function_create",
@@ -20759,11 +20759,11 @@ comptime _duckdb_v2_macro_function_create = _dylib_function["duckdb_v2_macro_fun
 ]
 
 comptime _duckdb_v2_macro_function_set_name = _dylib_function["duckdb_v2_macro_function_set_name",
-    def(duckdb_v2_macro_function_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_macro_function_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_macro_function_set_body = _dylib_function["duckdb_v2_macro_function_set_body",
-    def(duckdb_v2_macro_function_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_macro_function_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_macro_function_get_signature = _dylib_function["duckdb_v2_macro_function_get_signature",
@@ -20787,7 +20787,7 @@ comptime _duckdb_v2_pragma_function_create = _dylib_function["duckdb_v2_pragma_f
 ]
 
 comptime _duckdb_v2_pragma_function_set_name = _dylib_function["duckdb_v2_pragma_function_set_name",
-    def(duckdb_v2_pragma_function_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_pragma_function_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_pragma_function_get_docs = _dylib_function["duckdb_v2_pragma_function_get_docs",
@@ -20811,7 +20811,7 @@ comptime _duckdb_v2_pragma_function_set_exec_callback = _dylib_function["duckdb_
 ]
 
 comptime _duckdb_v2_pragma_function_query_set_query = _dylib_function["duckdb_v2_pragma_function_query_set_query",
-    def(duckdb_v2_pragma_function_query_info_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_pragma_function_query_info_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_connection_register_pragma_function = _dylib_function["duckdb_v2_connection_register_pragma_function",
@@ -20855,19 +20855,19 @@ comptime _duckdb_v2_replacement_scan_add_argument = _dylib_function["duckdb_v2_r
 ]
 
 comptime _duckdb_v2_replacement_scan_add_named_argument = _dylib_function["duckdb_v2_replacement_scan_add_named_argument",
-    def(duckdb_v2_replacement_scan_info_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], duckdb_v2_value_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_replacement_scan_info_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], duckdb_v2_value_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_replacement_scan_set_collection = _dylib_function["duckdb_v2_replacement_scan_set_collection",
-    def(duckdb_v2_replacement_scan_info_handle, duckdb_v2_column_data_collection_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_replacement_scan_info_handle, duckdb_v2_column_data_collection_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_replacement_scan_set_subquery = _dylib_function["duckdb_v2_replacement_scan_set_subquery",
-    def(duckdb_v2_replacement_scan_info_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_replacement_scan_info_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_replacement_scan_set_alias = _dylib_function["duckdb_v2_replacement_scan_set_alias",
-    def(duckdb_v2_replacement_scan_info_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_replacement_scan_info_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_connection_register_replacement_scan = _dylib_function["duckdb_v2_connection_register_replacement_scan",
@@ -20891,7 +20891,7 @@ comptime _duckdb_v2_scalar_function_create = _dylib_function["duckdb_v2_scalar_f
 ]
 
 comptime _duckdb_v2_scalar_function_set_name = _dylib_function["duckdb_v2_scalar_function_set_name",
-    def(duckdb_v2_scalar_function_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_scalar_function_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_scalar_function_get_docs = _dylib_function["duckdb_v2_scalar_function_get_docs",
@@ -21011,7 +21011,7 @@ comptime _duckdb_v2_scalar_function_destroy = _dylib_function["duckdb_v2_scalar_
 ]
 
 comptime _duckdb_v2_function_signature_add_parameter = _dylib_function["duckdb_v2_function_signature_add_parameter",
-    def(duckdb_v2_function_signature_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], duckdb_v2_logical_type_handle, duckdb_v2_value_handle, DUCKDB_V2_FUNCTION_PARAMETER_KIND, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_function_signature_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], duckdb_v2_logical_type_handle, duckdb_v2_value_handle, DUCKDB_V2_FUNCTION_PARAMETER_KIND, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_function_signature_set_return_type = _dylib_function["duckdb_v2_function_signature_set_return_type",
@@ -21023,7 +21023,7 @@ comptime _duckdb_v2_table_function_create = _dylib_function["duckdb_v2_table_fun
 ]
 
 comptime _duckdb_v2_table_function_set_name = _dylib_function["duckdb_v2_table_function_set_name",
-    def(duckdb_v2_table_function_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_table_function_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_table_function_get_docs = _dylib_function["duckdb_v2_table_function_get_docs",
@@ -21079,7 +21079,7 @@ comptime _duckdb_v2_table_function_set_stats_callback = _dylib_function["duckdb_
 ]
 
 comptime _duckdb_v2_table_function_bind_add_result_column = _dylib_function["duckdb_v2_table_function_bind_add_result_column",
-    def(duckdb_v2_table_function_bind_info_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], duckdb_v2_logical_type_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_table_function_bind_info_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], duckdb_v2_logical_type_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_table_function_bind_set_cardinality = _dylib_function["duckdb_v2_table_function_bind_set_cardinality",
@@ -21335,7 +21335,7 @@ comptime _duckdb_v2_table_function_get_bind_info_get_bind_data = _dylib_function
 ]
 
 comptime _duckdb_v2_table_function_get_bind_info_set_column_identifier = _dylib_function["duckdb_v2_table_function_get_bind_info_set_column_identifier",
-    def(duckdb_v2_table_function_get_bind_info_info_handle, idx_t, Pointer[idx_t, ImmutAnyOrigin], idx_t, duckdb_v2_value_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_table_function_get_bind_info_info_handle, idx_t, Pointer[idx_t, ImmAnyOrigin], idx_t, duckdb_v2_value_handle, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_table_function_get_bind_info_set_option = _dylib_function["duckdb_v2_table_function_get_bind_info_set_option",
@@ -21375,7 +21375,7 @@ comptime _duckdb_v2_multi_file_function_destroy = _dylib_function["duckdb_v2_mul
 ]
 
 comptime _duckdb_v2_identifier_render_quoted = _dylib_function["duckdb_v2_identifier_render_quoted",
-    def(Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[c_char, MutAnyOrigin], idx_t, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[c_char, MutAnyOrigin], idx_t, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_instance_create = _dylib_function["duckdb_v2_instance_create",
@@ -21383,7 +21383,7 @@ comptime _duckdb_v2_instance_create = _dylib_function["duckdb_v2_instance_create
 ]
 
 comptime _duckdb_v2_instance_create_with_options = _dylib_function["duckdb_v2_instance_create_with_options",
-    def(duckdb_v2_environment_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_str, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_instance_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_environment_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_str, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_instance_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_instance_destroy = _dylib_function["duckdb_v2_instance_destroy",
@@ -21391,15 +21391,15 @@ comptime _duckdb_v2_instance_destroy = _dylib_function["duckdb_v2_instance_destr
 ]
 
 comptime _duckdb_v2_instance_attach = _dylib_function["duckdb_v2_instance_attach",
-    def(duckdb_v2_instance_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_str, ImmutAnyOrigin], duckdb_v2_attach_options_handle, Bool, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_instance_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_str, ImmAnyOrigin], duckdb_v2_attach_options_handle, Bool, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_instance_detach = _dylib_function["duckdb_v2_instance_detach",
-    def(duckdb_v2_instance_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_instance_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_instance_set_default = _dylib_function["duckdb_v2_instance_set_default",
-    def(duckdb_v2_instance_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_instance_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_attach_options_create = _dylib_function["duckdb_v2_attach_options_create",
@@ -21407,7 +21407,7 @@ comptime _duckdb_v2_attach_options_create = _dylib_function["duckdb_v2_attach_op
 ]
 
 comptime _duckdb_v2_attach_options_set = _dylib_function["duckdb_v2_attach_options_set",
-    def(duckdb_v2_attach_options_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_attach_options_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_attach_options_destroy = _dylib_function["duckdb_v2_attach_options_destroy",
@@ -21423,7 +21423,7 @@ comptime _duckdb_v2_log_sink_create = _dylib_function["duckdb_v2_log_sink_create
 ]
 
 comptime _duckdb_v2_log_sink_set_name = _dylib_function["duckdb_v2_log_sink_set_name",
-    def(duckdb_v2_log_sink_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_log_sink_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_log_sink_set_user_data = _dylib_function["duckdb_v2_log_sink_set_user_data",
@@ -21467,15 +21467,15 @@ comptime _duckdb_v2_log_sink_destroy = _dylib_function["duckdb_v2_log_sink_destr
 ]
 
 comptime _duckdb_v2_context_log = _dylib_function["duckdb_v2_context_log",
-    def(duckdb_v2_context_handle, DUCKDB_V2_LOG_LEVEL, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_context_handle, DUCKDB_V2_LOG_LEVEL, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_instance_log = _dylib_function["duckdb_v2_instance_log",
-    def(duckdb_v2_instance_handle, DUCKDB_V2_LOG_LEVEL, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_instance_handle, DUCKDB_V2_LOG_LEVEL, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_connection_log = _dylib_function["duckdb_v2_connection_log",
-    def(duckdb_v2_connection_handle, DUCKDB_V2_LOG_LEVEL, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_connection_handle, DUCKDB_V2_LOG_LEVEL, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_custom_type_create = _dylib_function["duckdb_v2_custom_type_create",
@@ -21483,7 +21483,7 @@ comptime _duckdb_v2_custom_type_create = _dylib_function["duckdb_v2_custom_type_
 ]
 
 comptime _duckdb_v2_custom_type_set_name = _dylib_function["duckdb_v2_custom_type_set_name",
-    def(duckdb_v2_custom_type_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_custom_type_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_custom_type_set_base_type = _dylib_function["duckdb_v2_custom_type_set_base_type",
@@ -21503,15 +21503,15 @@ comptime _duckdb_v2_custom_type_destroy = _dylib_function["duckdb_v2_custom_type
 ]
 
 comptime _duckdb_v2_factory_create_type_from_id = _dylib_function["duckdb_v2_factory_create_type_from_id",
-    def(duckdb_v2_factory_handle, DUCKDB_V2_LOGICAL_TYPE_ID, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_factory_handle, DUCKDB_V2_LOGICAL_TYPE_ID, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_factory_create_type_from_name = _dylib_function["duckdb_v2_factory_create_type_from_name",
-    def(duckdb_v2_factory_handle, duckdb_v2_qname_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_factory_handle, duckdb_v2_qname_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_factory_create_type_from_text = _dylib_function["duckdb_v2_factory_create_type_from_text",
-    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_logical_type_copy = _dylib_function["duckdb_v2_logical_type_copy",
@@ -21547,11 +21547,11 @@ comptime _duckdb_v2_logical_type_get_param = _dylib_function["duckdb_v2_logical_
 ]
 
 comptime _duckdb_v2_factory_create_type_with_alias = _dylib_function["duckdb_v2_factory_create_type_with_alias",
-    def(duckdb_v2_factory_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_factory_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_factory_create_common_type = _dylib_function["duckdb_v2_factory_create_common_type",
-    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_logical_type_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_logical_type_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_prepared_statement_create = _dylib_function["duckdb_v2_prepared_statement_create",
@@ -21559,7 +21559,7 @@ comptime _duckdb_v2_prepared_statement_create = _dylib_function["duckdb_v2_prepa
 ]
 
 comptime _duckdb_v2_prepared_statement_execute = _dylib_function["duckdb_v2_prepared_statement_execute",
-    def(duckdb_v2_prepared_statement_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_result_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_prepared_statement_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_result_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_prepared_statement_reuses_plan = _dylib_function["duckdb_v2_prepared_statement_reuses_plan",
@@ -21607,7 +21607,7 @@ comptime _duckdb_v2_query_metrics_node_get_metric_value = _dylib_function["duckd
 ]
 
 comptime _duckdb_v2_query_metrics_node_get_metric = _dylib_function["duckdb_v2_query_metrics_node_get_metric",
-    def(duckdb_v2_query_metrics_node_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_query_metrics_node_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_query_metrics_destroy = _dylib_function["duckdb_v2_query_metrics_destroy",
@@ -21615,11 +21615,11 @@ comptime _duckdb_v2_query_metrics_destroy = _dylib_function["duckdb_v2_query_met
 ]
 
 comptime _duckdb_v2_qname_parse = _dylib_function["duckdb_v2_qname_parse",
-    def(Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_qname_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_qname_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_qname_create = _dylib_function["duckdb_v2_qname_create",
-    def(Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_qname_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_qname_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_qname_get_part_count = _dylib_function["duckdb_v2_qname_get_part_count",
@@ -21647,7 +21647,7 @@ comptime _duckdb_v2_qname_destroy = _dylib_function["duckdb_v2_qname_destroy",
 ]
 
 comptime _duckdb_v2_statement_execute = _dylib_function["duckdb_v2_statement_execute",
-    def(duckdb_v2_connection_handle, duckdb_v2_sql_statement_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_result_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_connection_handle, duckdb_v2_sql_statement_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_result_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_result_destroy = _dylib_function["duckdb_v2_result_destroy",
@@ -21667,7 +21667,7 @@ comptime _duckdb_v2_result_wait = _dylib_function["duckdb_v2_result_wait",
 ]
 
 comptime _duckdb_v2_result_render_box = _dylib_function["duckdb_v2_result_render_box",
-    def(Pointer[duckdb_v2_result_handle, MutAnyOrigin], idx_t, idx_t, idx_t, Pointer[duckdb_v2_str, ImmutAnyOrigin], idx_t, idx_t, duckdb_v2_text_sink_fn, Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(Pointer[duckdb_v2_result_handle, MutAnyOrigin], idx_t, idx_t, idx_t, Pointer[duckdb_v2_str, ImmAnyOrigin], idx_t, idx_t, duckdb_v2_text_sink_fn, Pointer[NoneType, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_result_drain = _dylib_function["duckdb_v2_result_drain",
@@ -21699,7 +21699,7 @@ comptime _duckdb_v2_schema_destroy = _dylib_function["duckdb_v2_schema_destroy",
 ]
 
 comptime _duckdb_v2_parse_sql = _dylib_function["duckdb_v2_parse_sql",
-    def(duckdb_v2_connection_handle, Pointer[c_char, ImmutAnyOrigin], Bool, Pointer[duckdb_v2_statement_iterator_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_connection_handle, Pointer[c_char, ImmAnyOrigin], Bool, Pointer[duckdb_v2_statement_iterator_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_statement_iterator_next = _dylib_function["duckdb_v2_statement_iterator_next",
@@ -21711,7 +21711,7 @@ comptime _duckdb_v2_statement_bind = _dylib_function["duckdb_v2_statement_bind",
 ]
 
 comptime _duckdb_v2_statement_add_collection = _dylib_function["duckdb_v2_statement_add_collection",
-    def(duckdb_v2_sql_statement_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], duckdb_v2_column_data_collection_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_sql_statement_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], duckdb_v2_column_data_collection_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_sql_statement_get_type = _dylib_function["duckdb_v2_sql_statement_get_type",
@@ -21755,7 +21755,7 @@ comptime _duckdb_v2_stats_set_can_have_valid = _dylib_function["duckdb_v2_stats_
 ]
 
 comptime _duckdb_v2_tokenize_sql = _dylib_function["duckdb_v2_tokenize_sql",
-    def(duckdb_v2_connection_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_token_iterator_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_connection_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_token_iterator_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_token_iterator_next = _dylib_function["duckdb_v2_token_iterator_next",
@@ -21915,7 +21915,7 @@ comptime _duckdb_v2_value_create_ubigint = _dylib_function["duckdb_v2_value_crea
 ]
 
 comptime _duckdb_v2_value_create_uhugeint = _dylib_function["duckdb_v2_value_create_uhugeint",
-    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_uhugeint_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_uhugeint_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_value_create_tinyint = _dylib_function["duckdb_v2_value_create_tinyint",
@@ -21935,15 +21935,15 @@ comptime _duckdb_v2_value_create_bigint = _dylib_function["duckdb_v2_value_creat
 ]
 
 comptime _duckdb_v2_value_create_hugeint = _dylib_function["duckdb_v2_value_create_hugeint",
-    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_hugeint_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_hugeint_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_value_create_varchar = _dylib_function["duckdb_v2_value_create_varchar",
-    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_value_create_blob = _dylib_function["duckdb_v2_value_create_blob",
-    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_value_create_float = _dylib_function["duckdb_v2_value_create_float",
@@ -21999,43 +21999,43 @@ comptime _duckdb_v2_value_create_timestamp_tz_ns = _dylib_function["duckdb_v2_va
 ]
 
 comptime _duckdb_v2_value_create_interval = _dylib_function["duckdb_v2_value_create_interval",
-    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_interval_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_interval_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_value_create_decimal = _dylib_function["duckdb_v2_value_create_decimal",
-    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_hugeint_t, ImmutAnyOrigin], UInt8, UInt8, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_hugeint_t, ImmAnyOrigin], UInt8, UInt8, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_value_create_uuid = _dylib_function["duckdb_v2_value_create_uuid",
-    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_hugeint_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_hugeint_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_value_create_bit = _dylib_function["duckdb_v2_value_create_bit",
-    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_value_create_bignum = _dylib_function["duckdb_v2_value_create_bignum",
-    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_value_create_list = _dylib_function["duckdb_v2_value_create_list",
-    def(duckdb_v2_factory_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_factory_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_value_create_array = _dylib_function["duckdb_v2_value_create_array",
-    def(duckdb_v2_factory_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_factory_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_value_create_struct = _dylib_function["duckdb_v2_value_create_struct",
-    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_value_create_tuple = _dylib_function["duckdb_v2_value_create_tuple",
-    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_factory_handle, Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_value_create_map = _dylib_function["duckdb_v2_value_create_map",
-    def(duckdb_v2_factory_handle, duckdb_v2_logical_type_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(duckdb_v2_factory_handle, duckdb_v2_logical_type_handle, duckdb_v2_logical_type_handle, Pointer[duckdb_v2_value_handle, ImmAnyOrigin], Pointer[duckdb_v2_value_handle, ImmAnyOrigin], idx_t, Pointer[duckdb_v2_value_handle, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_value_get_child_count = _dylib_function["duckdb_v2_value_get_child_count",
@@ -22139,15 +22139,15 @@ comptime _duckdb_v2_vector_get_child = _dylib_function["duckdb_v2_vector_get_chi
 ]
 
 comptime _duckdb_v2_bignum_decode = _dylib_function["duckdb_v2_bignum_decode",
-    def(Pointer[UInt8, ImmutAnyOrigin], idx_t, Pointer[UInt8, MutAnyOrigin], idx_t, Pointer[idx_t, MutAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(Pointer[UInt8, ImmAnyOrigin], idx_t, Pointer[UInt8, MutAnyOrigin], idx_t, Pointer[idx_t, MutAnyOrigin], Pointer[Bool, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_bignum_encode = _dylib_function["duckdb_v2_bignum_encode",
-    def(Pointer[UInt8, ImmutAnyOrigin], idx_t, Bool, Pointer[UInt8, MutAnyOrigin], idx_t, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(Pointer[UInt8, ImmAnyOrigin], idx_t, Bool, Pointer[UInt8, MutAnyOrigin], idx_t, Pointer[idx_t, MutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 comptime _duckdb_v2_validate_utf8 = _dylib_function["duckdb_v2_validate_utf8",
-    def(Pointer[duckdb_v2_str, ImmutAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
+    def(Pointer[duckdb_v2_str, ImmAnyOrigin], Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) thin abi("C") -> DUCKDB_V2_ERROR
 ]
 
 
@@ -22174,7 +22174,7 @@ def _unstable_duckdb_v2_arrow_importer_next_chunk(a0: duckdb_v2_arrow_importer_h
 def _unstable_duckdb_v2_arrow_importer_destroy(a0: Pointer[duckdb_v2_arrow_importer_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_arrow_importer_destroy is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_arrow_exporter_create(a0: duckdb_v2_context_handle, a1: Pointer[duckdb_v2_logical_type_handle, ImmutAnyOrigin], a2: Pointer[duckdb_v2_str, ImmutAnyOrigin], a3: idx_t, a4: idx_t, a5: Pointer[duckdb_v2_arrow_exporter_handle, MutAnyOrigin], a6: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_arrow_exporter_create(a0: duckdb_v2_context_handle, a1: Pointer[duckdb_v2_logical_type_handle, ImmAnyOrigin], a2: Pointer[duckdb_v2_str, ImmAnyOrigin], a3: idx_t, a4: idx_t, a5: Pointer[duckdb_v2_arrow_exporter_handle, MutAnyOrigin], a6: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_arrow_exporter_create is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_arrow_exporter_get_schema(a0: duckdb_v2_arrow_exporter_handle, a1: Pointer[ArrowSchema, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -22189,10 +22189,10 @@ def _unstable_duckdb_v2_arrow_exporter_next_array(a0: duckdb_v2_arrow_exporter_h
 def _unstable_duckdb_v2_arrow_exporter_destroy(a0: Pointer[duckdb_v2_arrow_exporter_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_arrow_exporter_destroy is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_statement_execute_arrow(a0: duckdb_v2_connection_handle, a1: duckdb_v2_sql_statement_handle, a2: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a3: Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], a4: idx_t, a5: idx_t, a6: Pointer[duckdb_v2_arrow_result_handle, MutAnyOrigin], a7: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_statement_execute_arrow(a0: duckdb_v2_connection_handle, a1: duckdb_v2_sql_statement_handle, a2: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a3: Pointer[duckdb_v2_value_handle, ImmAnyOrigin], a4: idx_t, a5: idx_t, a6: Pointer[duckdb_v2_arrow_result_handle, MutAnyOrigin], a7: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_statement_execute_arrow is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_prepared_statement_execute_arrow(a0: duckdb_v2_prepared_statement_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], a3: idx_t, a4: idx_t, a5: Pointer[duckdb_v2_arrow_result_handle, MutAnyOrigin], a6: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_prepared_statement_execute_arrow(a0: duckdb_v2_prepared_statement_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_value_handle, ImmAnyOrigin], a3: idx_t, a4: idx_t, a5: Pointer[duckdb_v2_arrow_result_handle, MutAnyOrigin], a6: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_prepared_statement_execute_arrow is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_arrow_result_destroy(a0: Pointer[duckdb_v2_arrow_result_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -22264,16 +22264,16 @@ def _unstable_duckdb_v2_connection_get_config(a0: duckdb_v2_connection_handle, a
 def _unstable_duckdb_v2_context_get_config(a0: duckdb_v2_context_handle, a1: Pointer[duckdb_v2_config_handle, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_context_get_config is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_config_get_option_value(a0: duckdb_v2_config_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[DUCKDB_V2_SETTING_SCOPE, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_config_get_option_value(a0: duckdb_v2_config_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[DUCKDB_V2_SETTING_SCOPE, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_config_get_option_value is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_config_set_option_value(a0: duckdb_v2_config_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: duckdb_v2_value_handle, a3: DUCKDB_V2_SETTING_SCOPE, a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_config_set_option_value(a0: duckdb_v2_config_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: duckdb_v2_value_handle, a3: DUCKDB_V2_SETTING_SCOPE, a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_config_set_option_value is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_config_set_option_text(a0: duckdb_v2_config_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_str, ImmutAnyOrigin], a3: DUCKDB_V2_SETTING_SCOPE, a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_config_set_option_text(a0: duckdb_v2_config_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_str, ImmAnyOrigin], a3: DUCKDB_V2_SETTING_SCOPE, a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_config_set_option_text is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_config_get_option_by_name(a0: duckdb_v2_config_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_option_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_config_get_option_by_name(a0: duckdb_v2_config_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_option_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_config_get_option_by_name is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_config_get_option_count(a0: duckdb_v2_config_handle, a1: Pointer[idx_t, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -22309,7 +22309,7 @@ def _unstable_duckdb_v2_option_get_alias(a0: duckdb_v2_option_handle, a1: idx_t,
 def _unstable_duckdb_v2_custom_option_create(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_custom_option_handle, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_custom_option_create is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_custom_option_set_name(a0: duckdb_v2_custom_option_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_custom_option_set_name(a0: duckdb_v2_custom_option_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_custom_option_set_name is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_custom_option_set_type(a0: duckdb_v2_custom_option_handle, a1: duckdb_v2_logical_type_handle, a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -22318,7 +22318,7 @@ def _unstable_duckdb_v2_custom_option_set_type(a0: duckdb_v2_custom_option_handl
 def _unstable_duckdb_v2_custom_option_set_default_value(a0: duckdb_v2_custom_option_handle, a1: duckdb_v2_value_handle, a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_custom_option_set_default_value is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_custom_option_set_description(a0: duckdb_v2_custom_option_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_custom_option_set_description(a0: duckdb_v2_custom_option_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_custom_option_set_description is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_custom_option_set_default_scope(a0: duckdb_v2_custom_option_handle, a1: DUCKDB_V2_SETTING_SCOPE, a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -22369,7 +22369,7 @@ def _unstable_duckdb_v2_connection_interrupt(a0: duckdb_v2_connection_handle, a1
 def _unstable_duckdb_v2_connection_progress_get(a0: duckdb_v2_connection_handle, a1: Pointer[Float64, MutAnyOrigin], a2: Pointer[UInt64, MutAnyOrigin], a3: Pointer[UInt64, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_connection_progress_get is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_column_data_collection_create(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_logical_type_handle, ImmutAnyOrigin], a2: idx_t, a3: Pointer[duckdb_v2_column_data_collection_handle, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_column_data_collection_create(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_logical_type_handle, ImmAnyOrigin], a2: idx_t, a3: Pointer[duckdb_v2_column_data_collection_handle, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_column_data_collection_create is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_column_data_collection_reset(a0: duckdb_v2_column_data_collection_handle, a1: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -22411,7 +22411,7 @@ def _unstable_duckdb_v2_column_data_collection_worker_scan_state_destroy(a0: Poi
 def _unstable_duckdb_v2_column_data_collection_scan(a0: duckdb_v2_column_data_collection_handle, a1: duckdb_v2_column_data_collection_shared_scan_state_handle, a2: duckdb_v2_column_data_collection_worker_scan_state_handle, a3: duckdb_v2_data_chunk_handle, a4: Pointer[Bool, MutAnyOrigin], a5: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_column_data_collection_scan is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_data_chunk_create(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_logical_type_handle, ImmutAnyOrigin], a2: idx_t, a3: Pointer[duckdb_v2_data_chunk_handle, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_data_chunk_create(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_logical_type_handle, ImmAnyOrigin], a2: idx_t, a3: Pointer[duckdb_v2_data_chunk_handle, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_data_chunk_create is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_data_chunk_copy(a0: duckdb_v2_factory_handle, a1: duckdb_v2_data_chunk_handle, a2: Pointer[duckdb_v2_data_chunk_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -22456,7 +22456,7 @@ def _unstable_duckdb_v2_error_info_get_raw_text(a0: duckdb_v2_error_info_handle,
 def _unstable_duckdb_v2_error_info_set_code(a0: duckdb_v2_error_info_handle, a1: DUCKDB_V2_ERROR) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_error_info_set_code is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_error_info_set_text(a0: duckdb_v2_error_info_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_error_info_set_text(a0: duckdb_v2_error_info_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_error_info_set_text is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_error_info_destroy(a0: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -22513,43 +22513,43 @@ def _unstable_duckdb_v2_file_open_options_create(a0: duckdb_v2_file_system_handl
 def _unstable_duckdb_v2_file_open_options_set_flag(a0: duckdb_v2_file_open_options_handle, a1: DUCKDB_V2_FILE_FLAG, a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_file_open_options_set_flag is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_file_open_options_set_value(a0: duckdb_v2_file_open_options_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: duckdb_v2_value_handle, a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_file_open_options_set_value(a0: duckdb_v2_file_open_options_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: duckdb_v2_value_handle, a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_file_open_options_set_value is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_file_open_options_destroy(a0: Pointer[duckdb_v2_file_open_options_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_file_open_options_destroy is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_file_system_open(a0: duckdb_v2_file_system_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: duckdb_v2_file_open_options_handle, a3: Pointer[duckdb_v2_file_handle, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_file_system_open(a0: duckdb_v2_file_system_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: duckdb_v2_file_open_options_handle, a3: Pointer[duckdb_v2_file_handle, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_file_system_open is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_file_system_path_exists(a0: duckdb_v2_file_system_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: Pointer[Bool, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_file_system_path_exists(a0: duckdb_v2_file_system_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: Pointer[Bool, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_file_system_path_exists is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_file_system_path_is_remote(a0: duckdb_v2_file_system_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: Pointer[Bool, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_file_system_path_is_remote(a0: duckdb_v2_file_system_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: Pointer[Bool, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_file_system_path_is_remote is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_file_system_path_expand(a0: duckdb_v2_file_system_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: duckdb_v2_text_sink_fn, a3: Pointer[NoneType, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_file_system_path_expand(a0: duckdb_v2_file_system_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: duckdb_v2_text_sink_fn, a3: Pointer[NoneType, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_file_system_path_expand is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_file_system_path_glob(a0: duckdb_v2_file_system_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: duckdb_v2_file_system_path_glob_callback_fn, a3: Pointer[NoneType, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_file_system_path_glob(a0: duckdb_v2_file_system_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: duckdb_v2_file_system_path_glob_callback_fn, a3: Pointer[NoneType, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_file_system_path_glob is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_file_system_path_move(a0: duckdb_v2_file_system_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: Pointer[duckdb_v2_str, ImmutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_file_system_path_move(a0: duckdb_v2_file_system_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: Pointer[duckdb_v2_str, ImmAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_file_system_path_move is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_file_system_path_remove(a0: duckdb_v2_file_system_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: Pointer[Bool, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_file_system_path_remove(a0: duckdb_v2_file_system_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: Pointer[Bool, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_file_system_path_remove is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_file_read(a0: duckdb_v2_file_handle, a1: Pointer[NoneType, MutAnyOrigin], a2: idx_t, a3: Pointer[idx_t, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_file_read is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_file_write(a0: duckdb_v2_file_handle, a1: Pointer[NoneType, ImmutAnyOrigin], a2: idx_t, a3: Pointer[idx_t, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_file_write(a0: duckdb_v2_file_handle, a1: Pointer[NoneType, ImmAnyOrigin], a2: idx_t, a3: Pointer[idx_t, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_file_write is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_file_read_at(a0: duckdb_v2_file_handle, a1: Pointer[NoneType, MutAnyOrigin], a2: idx_t, a3: idx_t, a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_file_read_at is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_file_write_at(a0: duckdb_v2_file_handle, a1: Pointer[NoneType, ImmutAnyOrigin], a2: idx_t, a3: idx_t, a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_file_write_at(a0: duckdb_v2_file_handle, a1: Pointer[NoneType, ImmAnyOrigin], a2: idx_t, a3: idx_t, a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_file_write_at is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_file_tell(a0: duckdb_v2_file_handle, a1: Pointer[idx_t, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -22573,7 +22573,7 @@ def _unstable_duckdb_v2_file_destroy(a0: Pointer[duckdb_v2_file_handle, MutAnyOr
 def _unstable_duckdb_v2_aggregate_function_create(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_aggregate_function_handle, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_aggregate_function_create is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_aggregate_function_set_name(a0: duckdb_v2_aggregate_function_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_aggregate_function_set_name(a0: duckdb_v2_aggregate_function_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_aggregate_function_set_name is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_aggregate_function_get_docs(a0: duckdb_v2_aggregate_function_handle, a1: Pointer[duckdb_v2_function_docs_handle, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -22750,10 +22750,10 @@ def _unstable_duckdb_v2_cast_function_destroy(a0: Pointer[duckdb_v2_cast_functio
 def _unstable_duckdb_v2_copy_function_create(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_copy_function_handle, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_copy_function_create is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_copy_function_set_name(a0: duckdb_v2_copy_function_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_copy_function_set_name(a0: duckdb_v2_copy_function_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_copy_function_set_name is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_copy_function_set_file_extension(a0: duckdb_v2_copy_function_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_copy_function_set_file_extension(a0: duckdb_v2_copy_function_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_copy_function_set_file_extension is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_copy_function_set_user_data(a0: duckdb_v2_copy_function_handle, a1: Pointer[duckdb_v2_opaque, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -22984,13 +22984,13 @@ def _unstable_duckdb_v2_copy_to_statistics_set_row_count(a0: duckdb_v2_copy_to_s
 def _unstable_duckdb_v2_copy_to_statistics_set_file_size(a0: duckdb_v2_copy_to_statistics_info_handle, a1: idx_t, a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_copy_to_statistics_set_file_size is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_function_docs_set_description(a0: duckdb_v2_function_docs_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_function_docs_set_description(a0: duckdb_v2_function_docs_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_function_docs_set_description is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_function_docs_add_example(a0: duckdb_v2_function_docs_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: Pointer[duckdb_v2_str, ImmutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_function_docs_add_example(a0: duckdb_v2_function_docs_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: Pointer[duckdb_v2_str, ImmAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_function_docs_add_example is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_function_docs_add_category(a0: duckdb_v2_function_docs_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_function_docs_add_category(a0: duckdb_v2_function_docs_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_function_docs_add_category is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_function_bind_get_user_data(a0: duckdb_v2_function_bind_info_handle, a1: Pointer[Pointer[NoneType, MutUntrackedOrigin], MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23011,16 +23011,16 @@ def _unstable_duckdb_v2_function_bind_get_arg_value(a0: duckdb_v2_function_bind_
 def _unstable_duckdb_v2_function_bind_get_arg_name(a0: duckdb_v2_function_bind_info_handle, a1: idx_t, a2: Pointer[duckdb_v2_identifier_t, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_function_bind_get_arg_name is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_function_bind_get_arg_index(a0: duckdb_v2_function_bind_info_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: Pointer[idx_t, MutAnyOrigin], a3: Pointer[Bool, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_function_bind_get_arg_index(a0: duckdb_v2_function_bind_info_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: Pointer[idx_t, MutAnyOrigin], a3: Pointer[Bool, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_function_bind_get_arg_index is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_macro_function_create(a0: duckdb_v2_factory_handle, a1: DUCKDB_V2_MACRO_FUNCTION_TYPE, a2: Pointer[duckdb_v2_macro_function_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_macro_function_create is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_macro_function_set_name(a0: duckdb_v2_macro_function_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_macro_function_set_name(a0: duckdb_v2_macro_function_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_macro_function_set_name is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_macro_function_set_body(a0: duckdb_v2_macro_function_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_macro_function_set_body(a0: duckdb_v2_macro_function_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_macro_function_set_body is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_macro_function_get_signature(a0: duckdb_v2_macro_function_handle, a1: Pointer[duckdb_v2_function_signature_handle, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23038,7 +23038,7 @@ def _unstable_duckdb_v2_macro_function_destroy(a0: Pointer[duckdb_v2_macro_funct
 def _unstable_duckdb_v2_pragma_function_create(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_pragma_function_handle, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_pragma_function_create is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_pragma_function_set_name(a0: duckdb_v2_pragma_function_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_pragma_function_set_name(a0: duckdb_v2_pragma_function_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_pragma_function_set_name is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_pragma_function_get_docs(a0: duckdb_v2_pragma_function_handle, a1: Pointer[duckdb_v2_function_docs_handle, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23056,7 +23056,7 @@ def _unstable_duckdb_v2_pragma_function_set_query_callback(a0: duckdb_v2_pragma_
 def _unstable_duckdb_v2_pragma_function_set_exec_callback(a0: duckdb_v2_pragma_function_handle, a1: duckdb_v2_pragma_function_exec_callback_fn, a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_pragma_function_set_exec_callback is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_pragma_function_query_set_query(a0: duckdb_v2_pragma_function_query_info_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_pragma_function_query_set_query(a0: duckdb_v2_pragma_function_query_info_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_pragma_function_query_set_query is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_connection_register_pragma_function(a0: duckdb_v2_connection_handle, a1: duckdb_v2_pragma_function_handle, a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23089,16 +23089,16 @@ def _unstable_duckdb_v2_replacement_scan_set_function_name(a0: duckdb_v2_replace
 def _unstable_duckdb_v2_replacement_scan_add_argument(a0: duckdb_v2_replacement_scan_info_handle, a1: duckdb_v2_value_handle, a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_replacement_scan_add_argument is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_replacement_scan_add_named_argument(a0: duckdb_v2_replacement_scan_info_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: duckdb_v2_value_handle, a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_replacement_scan_add_named_argument(a0: duckdb_v2_replacement_scan_info_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: duckdb_v2_value_handle, a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_replacement_scan_add_named_argument is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_replacement_scan_set_collection(a0: duckdb_v2_replacement_scan_info_handle, a1: duckdb_v2_column_data_collection_handle, a2: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a3: idx_t, a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_replacement_scan_set_collection(a0: duckdb_v2_replacement_scan_info_handle, a1: duckdb_v2_column_data_collection_handle, a2: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a3: idx_t, a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_replacement_scan_set_collection is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_replacement_scan_set_subquery(a0: duckdb_v2_replacement_scan_info_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_replacement_scan_set_subquery(a0: duckdb_v2_replacement_scan_info_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_replacement_scan_set_subquery is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_replacement_scan_set_alias(a0: duckdb_v2_replacement_scan_info_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_replacement_scan_set_alias(a0: duckdb_v2_replacement_scan_info_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_replacement_scan_set_alias is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_connection_register_replacement_scan(a0: duckdb_v2_connection_handle, a1: duckdb_v2_replacement_scan_handle, a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23116,7 +23116,7 @@ def _unstable_duckdb_v2_replacement_scan_destroy(a0: Pointer[duckdb_v2_replaceme
 def _unstable_duckdb_v2_scalar_function_create(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_scalar_function_handle, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_scalar_function_create is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_scalar_function_set_name(a0: duckdb_v2_scalar_function_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_scalar_function_set_name(a0: duckdb_v2_scalar_function_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_scalar_function_set_name is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_scalar_function_get_docs(a0: duckdb_v2_scalar_function_handle, a1: Pointer[duckdb_v2_function_docs_handle, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23188,7 +23188,7 @@ def _unstable_duckdb_v2_extension_register_scalar_function(a0: duckdb_v2_extensi
 def _unstable_duckdb_v2_scalar_function_destroy(a0: Pointer[duckdb_v2_scalar_function_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_scalar_function_destroy is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_function_signature_add_parameter(a0: duckdb_v2_function_signature_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: duckdb_v2_logical_type_handle, a3: duckdb_v2_value_handle, a4: DUCKDB_V2_FUNCTION_PARAMETER_KIND, a5: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_function_signature_add_parameter(a0: duckdb_v2_function_signature_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: duckdb_v2_logical_type_handle, a3: duckdb_v2_value_handle, a4: DUCKDB_V2_FUNCTION_PARAMETER_KIND, a5: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_function_signature_add_parameter is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_function_signature_set_return_type(a0: duckdb_v2_function_signature_handle, a1: duckdb_v2_logical_type_handle, a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23197,7 +23197,7 @@ def _unstable_duckdb_v2_function_signature_set_return_type(a0: duckdb_v2_functio
 def _unstable_duckdb_v2_table_function_create(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_table_function_handle, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_table_function_create is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_table_function_set_name(a0: duckdb_v2_table_function_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_table_function_set_name(a0: duckdb_v2_table_function_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_table_function_set_name is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_table_function_get_docs(a0: duckdb_v2_table_function_handle, a1: Pointer[duckdb_v2_function_docs_handle, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23236,7 +23236,7 @@ def _unstable_duckdb_v2_table_function_set_partition_data_callback(a0: duckdb_v2
 def _unstable_duckdb_v2_table_function_set_partitioning_callback(a0: duckdb_v2_table_function_handle, a1: duckdb_v2_table_function_partitioning_callback_fn, a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_table_function_set_partitioning_callback is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_table_function_bind_add_result_column(a0: duckdb_v2_table_function_bind_info_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: duckdb_v2_logical_type_handle, a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_table_function_bind_add_result_column(a0: duckdb_v2_table_function_bind_info_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: duckdb_v2_logical_type_handle, a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_table_function_bind_add_result_column is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_table_function_bind_set_cardinality(a0: duckdb_v2_table_function_bind_info_handle, a1: idx_t, a2: Bool, a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23416,7 +23416,7 @@ def _unstable_duckdb_v2_table_function_get_bind_info_get_user_data(a0: duckdb_v2
 def _unstable_duckdb_v2_table_function_get_bind_info_get_bind_data(a0: duckdb_v2_table_function_get_bind_info_info_handle, a1: Pointer[Pointer[NoneType, MutUntrackedOrigin], MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_table_function_get_bind_info_get_bind_data is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_table_function_get_bind_info_set_column_identifier(a0: duckdb_v2_table_function_get_bind_info_info_handle, a1: idx_t, a2: Pointer[idx_t, ImmutAnyOrigin], a3: idx_t, a4: duckdb_v2_value_handle, a5: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_table_function_get_bind_info_set_column_identifier(a0: duckdb_v2_table_function_get_bind_info_info_handle, a1: idx_t, a2: Pointer[idx_t, ImmAnyOrigin], a3: idx_t, a4: duckdb_v2_value_handle, a5: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_table_function_get_bind_info_set_column_identifier is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_table_function_get_bind_info_set_option(a0: duckdb_v2_table_function_get_bind_info_info_handle, a1: Pointer[duckdb_v2_str, MutAnyOrigin], a2: duckdb_v2_value_handle, a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23446,31 +23446,31 @@ def _unstable_duckdb_v2_extension_register_multi_file_function(a0: duckdb_v2_ext
 def _unstable_duckdb_v2_multi_file_function_destroy(a0: Pointer[duckdb_v2_multi_file_function_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_multi_file_function_destroy is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_identifier_render_quoted(a0: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a1: Pointer[c_char, MutAnyOrigin], a2: idx_t, a3: Pointer[idx_t, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_identifier_render_quoted(a0: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a1: Pointer[c_char, MutAnyOrigin], a2: idx_t, a3: Pointer[idx_t, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_identifier_render_quoted is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_instance_create(a0: duckdb_v2_environment_handle, a1: Pointer[duckdb_v2_instance_handle, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_instance_create is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_instance_create_with_options(a0: duckdb_v2_environment_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: Pointer[duckdb_v2_str, ImmutAnyOrigin], a3: idx_t, a4: Pointer[duckdb_v2_instance_handle, MutAnyOrigin], a5: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_instance_create_with_options(a0: duckdb_v2_environment_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: Pointer[duckdb_v2_str, ImmAnyOrigin], a3: idx_t, a4: Pointer[duckdb_v2_instance_handle, MutAnyOrigin], a5: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_instance_create_with_options is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_instance_destroy(a0: Pointer[duckdb_v2_instance_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_instance_destroy is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_instance_attach(a0: duckdb_v2_instance_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_str, ImmutAnyOrigin], a3: duckdb_v2_attach_options_handle, a4: Bool, a5: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_instance_attach(a0: duckdb_v2_instance_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_str, ImmAnyOrigin], a3: duckdb_v2_attach_options_handle, a4: Bool, a5: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_instance_attach is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_instance_detach(a0: duckdb_v2_instance_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_instance_detach(a0: duckdb_v2_instance_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_instance_detach is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_instance_set_default(a0: duckdb_v2_instance_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_instance_set_default(a0: duckdb_v2_instance_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_instance_set_default is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_attach_options_create(a0: duckdb_v2_instance_handle, a1: Pointer[duckdb_v2_attach_options_handle, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_attach_options_create is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_attach_options_set(a0: duckdb_v2_attach_options_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_str, ImmutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_attach_options_set(a0: duckdb_v2_attach_options_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_str, ImmAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_attach_options_set is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_attach_options_destroy(a0: Pointer[duckdb_v2_attach_options_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23482,7 +23482,7 @@ def _unstable_duckdb_v2_library_version(a0: Pointer[duckdb_v2_str, MutAnyOrigin]
 def _unstable_duckdb_v2_log_sink_create(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_log_sink_handle, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_log_sink_create is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_log_sink_set_name(a0: duckdb_v2_log_sink_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_log_sink_set_name(a0: duckdb_v2_log_sink_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_log_sink_set_name is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_log_sink_set_user_data(a0: duckdb_v2_log_sink_handle, a1: Pointer[duckdb_v2_opaque, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23515,19 +23515,19 @@ def _unstable_duckdb_v2_extension_register_log_sink(a0: duckdb_v2_extension_hand
 def _unstable_duckdb_v2_log_sink_destroy(a0: Pointer[duckdb_v2_log_sink_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_log_sink_destroy is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_context_log(a0: duckdb_v2_context_handle, a1: DUCKDB_V2_LOG_LEVEL, a2: Pointer[duckdb_v2_str, ImmutAnyOrigin], a3: Pointer[duckdb_v2_str, ImmutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_context_log(a0: duckdb_v2_context_handle, a1: DUCKDB_V2_LOG_LEVEL, a2: Pointer[duckdb_v2_str, ImmAnyOrigin], a3: Pointer[duckdb_v2_str, ImmAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_context_log is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_instance_log(a0: duckdb_v2_instance_handle, a1: DUCKDB_V2_LOG_LEVEL, a2: Pointer[duckdb_v2_str, ImmutAnyOrigin], a3: Pointer[duckdb_v2_str, ImmutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_instance_log(a0: duckdb_v2_instance_handle, a1: DUCKDB_V2_LOG_LEVEL, a2: Pointer[duckdb_v2_str, ImmAnyOrigin], a3: Pointer[duckdb_v2_str, ImmAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_instance_log is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_connection_log(a0: duckdb_v2_connection_handle, a1: DUCKDB_V2_LOG_LEVEL, a2: Pointer[duckdb_v2_str, ImmutAnyOrigin], a3: Pointer[duckdb_v2_str, ImmutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_connection_log(a0: duckdb_v2_connection_handle, a1: DUCKDB_V2_LOG_LEVEL, a2: Pointer[duckdb_v2_str, ImmAnyOrigin], a3: Pointer[duckdb_v2_str, ImmAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_connection_log is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_custom_type_create(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_custom_type_handle, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_custom_type_create is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_custom_type_set_name(a0: duckdb_v2_custom_type_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_custom_type_set_name(a0: duckdb_v2_custom_type_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_custom_type_set_name is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_custom_type_set_base_type(a0: duckdb_v2_custom_type_handle, a1: duckdb_v2_logical_type_handle, a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23542,13 +23542,13 @@ def _unstable_duckdb_v2_extension_register_custom_type(a0: duckdb_v2_extension_h
 def _unstable_duckdb_v2_custom_type_destroy(a0: Pointer[duckdb_v2_custom_type_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_custom_type_destroy is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_factory_create_type_from_id(a0: duckdb_v2_factory_handle, a1: DUCKDB_V2_LOGICAL_TYPE_ID, a2: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a3: Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], a4: idx_t, a5: Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], a6: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_factory_create_type_from_id(a0: duckdb_v2_factory_handle, a1: DUCKDB_V2_LOGICAL_TYPE_ID, a2: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a3: Pointer[duckdb_v2_value_handle, ImmAnyOrigin], a4: idx_t, a5: Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], a6: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_factory_create_type_from_id is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_factory_create_type_from_name(a0: duckdb_v2_factory_handle, a1: duckdb_v2_qname_handle, a2: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a3: Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], a4: idx_t, a5: Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], a6: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_factory_create_type_from_name(a0: duckdb_v2_factory_handle, a1: duckdb_v2_qname_handle, a2: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a3: Pointer[duckdb_v2_value_handle, ImmAnyOrigin], a4: idx_t, a5: Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], a6: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_factory_create_type_from_name is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_factory_create_type_from_text(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_factory_create_type_from_text(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_factory_create_type_from_text is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_logical_type_copy(a0: duckdb_v2_logical_type_handle, a1: Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23575,16 +23575,16 @@ def _unstable_duckdb_v2_logical_type_get_param_count(a0: duckdb_v2_logical_type_
 def _unstable_duckdb_v2_logical_type_get_param(a0: duckdb_v2_logical_type_handle, a1: idx_t, a2: Pointer[duckdb_v2_identifier_t, MutAnyOrigin], a3: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_logical_type_get_param is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_factory_create_type_with_alias(a0: duckdb_v2_factory_handle, a1: duckdb_v2_logical_type_handle, a2: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a3: Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_factory_create_type_with_alias(a0: duckdb_v2_factory_handle, a1: duckdb_v2_logical_type_handle, a2: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a3: Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_factory_create_type_with_alias is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_factory_create_common_type(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_logical_type_handle, ImmutAnyOrigin], a2: idx_t, a3: Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_factory_create_common_type(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_logical_type_handle, ImmAnyOrigin], a2: idx_t, a3: Pointer[duckdb_v2_logical_type_handle, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_factory_create_common_type is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_prepared_statement_create(a0: duckdb_v2_connection_handle, a1: duckdb_v2_sql_statement_handle, a2: Bool, a3: Pointer[duckdb_v2_prepared_statement_handle, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_prepared_statement_create is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_prepared_statement_execute(a0: duckdb_v2_prepared_statement_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], a3: idx_t, a4: Pointer[duckdb_v2_result_handle, MutAnyOrigin], a5: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_prepared_statement_execute(a0: duckdb_v2_prepared_statement_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_value_handle, ImmAnyOrigin], a3: idx_t, a4: Pointer[duckdb_v2_result_handle, MutAnyOrigin], a5: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_prepared_statement_execute is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_prepared_statement_reuses_plan(a0: duckdb_v2_prepared_statement_handle, a1: Pointer[Bool, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23620,16 +23620,16 @@ def _unstable_duckdb_v2_query_metrics_node_get_metric_name(a0: duckdb_v2_query_m
 def _unstable_duckdb_v2_query_metrics_node_get_metric_value(a0: duckdb_v2_query_metrics_node_handle, a1: idx_t, a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_query_metrics_node_get_metric_value is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_query_metrics_node_get_metric(a0: duckdb_v2_query_metrics_node_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[Bool, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_query_metrics_node_get_metric(a0: duckdb_v2_query_metrics_node_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[Bool, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_query_metrics_node_get_metric is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_query_metrics_destroy(a0: Pointer[duckdb_v2_query_metrics_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_query_metrics_destroy is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_qname_parse(a0: Pointer[duckdb_v2_str, ImmutAnyOrigin], a1: Pointer[duckdb_v2_qname_handle, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_qname_parse(a0: Pointer[duckdb_v2_str, ImmAnyOrigin], a1: Pointer[duckdb_v2_qname_handle, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_qname_parse is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_qname_create(a0: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a1: idx_t, a2: Pointer[duckdb_v2_qname_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_qname_create(a0: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a1: idx_t, a2: Pointer[duckdb_v2_qname_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_qname_create is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_qname_get_part_count(a0: duckdb_v2_qname_handle, a1: Pointer[idx_t, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23650,7 +23650,7 @@ def _unstable_duckdb_v2_qname_hash(a0: duckdb_v2_qname_handle, a1: Pointer[UInt6
 def _unstable_duckdb_v2_qname_destroy(a0: Pointer[duckdb_v2_qname_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_qname_destroy is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_statement_execute(a0: duckdb_v2_connection_handle, a1: duckdb_v2_sql_statement_handle, a2: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a3: Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], a4: idx_t, a5: Pointer[duckdb_v2_result_handle, MutAnyOrigin], a6: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_statement_execute(a0: duckdb_v2_connection_handle, a1: duckdb_v2_sql_statement_handle, a2: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a3: Pointer[duckdb_v2_value_handle, ImmAnyOrigin], a4: idx_t, a5: Pointer[duckdb_v2_result_handle, MutAnyOrigin], a6: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_statement_execute is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_result_destroy(a0: Pointer[duckdb_v2_result_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23665,7 +23665,7 @@ def _unstable_duckdb_v2_result_fetch_chunk(a0: duckdb_v2_result_handle, a1: Poin
 def _unstable_duckdb_v2_result_wait(a0: duckdb_v2_result_handle, a1: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_result_wait is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_result_render_box(a0: Pointer[duckdb_v2_result_handle, MutAnyOrigin], a1: idx_t, a2: idx_t, a3: idx_t, a4: Pointer[duckdb_v2_str, ImmutAnyOrigin], a5: idx_t, a6: idx_t, a7: duckdb_v2_text_sink_fn, a8: Pointer[NoneType, MutAnyOrigin], a9: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_result_render_box(a0: Pointer[duckdb_v2_result_handle, MutAnyOrigin], a1: idx_t, a2: idx_t, a3: idx_t, a4: Pointer[duckdb_v2_str, ImmAnyOrigin], a5: idx_t, a6: idx_t, a7: duckdb_v2_text_sink_fn, a8: Pointer[NoneType, MutAnyOrigin], a9: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_result_render_box is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_result_drain(a0: duckdb_v2_result_handle, a1: Pointer[idx_t, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23689,7 +23689,7 @@ def _unstable_duckdb_v2_schema_get_field(a0: duckdb_v2_schema_handle, a1: idx_t,
 def _unstable_duckdb_v2_schema_destroy(a0: Pointer[duckdb_v2_schema_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_schema_destroy is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_parse_sql(a0: duckdb_v2_connection_handle, a1: Pointer[c_char, ImmutAnyOrigin], a2: Bool, a3: Pointer[duckdb_v2_statement_iterator_handle, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_parse_sql(a0: duckdb_v2_connection_handle, a1: Pointer[c_char, ImmAnyOrigin], a2: Bool, a3: Pointer[duckdb_v2_statement_iterator_handle, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_parse_sql is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_statement_iterator_next(a0: duckdb_v2_statement_iterator_handle, a1: Pointer[duckdb_v2_sql_statement_handle, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23698,7 +23698,7 @@ def _unstable_duckdb_v2_statement_iterator_next(a0: duckdb_v2_statement_iterator
 def _unstable_duckdb_v2_statement_bind(a0: duckdb_v2_connection_handle, a1: duckdb_v2_sql_statement_handle, a2: Pointer[duckdb_v2_schema_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_schema_handle, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_statement_bind is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_statement_add_collection(a0: duckdb_v2_sql_statement_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: duckdb_v2_column_data_collection_handle, a3: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a4: idx_t, a5: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_statement_add_collection(a0: duckdb_v2_sql_statement_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: duckdb_v2_column_data_collection_handle, a3: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a4: idx_t, a5: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_statement_add_collection is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_sql_statement_get_type(a0: duckdb_v2_sql_statement_handle, a1: Pointer[DUCKDB_V2_STATEMENT_TYPE, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23719,7 +23719,7 @@ def _unstable_duckdb_v2_sql_statement_destroy(a0: Pointer[duckdb_v2_sql_statemen
 def _unstable_duckdb_v2_statement_iterator_destroy(a0: Pointer[duckdb_v2_statement_iterator_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_statement_iterator_destroy is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_tokenize_sql(a0: duckdb_v2_connection_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: Pointer[duckdb_v2_token_iterator_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_tokenize_sql(a0: duckdb_v2_connection_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: Pointer[duckdb_v2_token_iterator_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_tokenize_sql is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_token_iterator_next(a0: duckdb_v2_token_iterator_handle, a1: Pointer[DUCKDB_V2_TOKEN_TYPE, MutAnyOrigin], a2: Pointer[idx_t, MutAnyOrigin], a3: Pointer[idx_t, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23839,7 +23839,7 @@ def _unstable_duckdb_v2_value_create_uint(a0: duckdb_v2_factory_handle, a1: UInt
 def _unstable_duckdb_v2_value_create_ubigint(a0: duckdb_v2_factory_handle, a1: UInt64, a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_value_create_ubigint is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_value_create_uhugeint(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_uhugeint_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_value_create_uhugeint(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_uhugeint_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_value_create_uhugeint is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_value_create_tinyint(a0: duckdb_v2_factory_handle, a1: Int8, a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23854,13 +23854,13 @@ def _unstable_duckdb_v2_value_create_int(a0: duckdb_v2_factory_handle, a1: Int32
 def _unstable_duckdb_v2_value_create_bigint(a0: duckdb_v2_factory_handle, a1: Int64, a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_value_create_bigint is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_value_create_hugeint(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_hugeint_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_value_create_hugeint(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_hugeint_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_value_create_hugeint is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_value_create_varchar(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_value_create_varchar(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_value_create_varchar is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_value_create_blob(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_value_create_blob(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_value_create_blob is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_value_create_float(a0: duckdb_v2_factory_handle, a1: Float32, a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -23902,34 +23902,34 @@ def _unstable_duckdb_v2_value_create_timestamp_tz(a0: duckdb_v2_factory_handle, 
 def _unstable_duckdb_v2_value_create_timestamp_tz_ns(a0: duckdb_v2_factory_handle, a1: Int64, a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_value_create_timestamp_tz_ns is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_value_create_interval(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_interval_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_value_create_interval(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_interval_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_value_create_interval is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_value_create_decimal(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_hugeint_t, ImmutAnyOrigin], a2: UInt8, a3: UInt8, a4: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a5: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_value_create_decimal(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_hugeint_t, ImmAnyOrigin], a2: UInt8, a3: UInt8, a4: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a5: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_value_create_decimal is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_value_create_uuid(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_hugeint_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_value_create_uuid(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_hugeint_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_value_create_uuid is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_value_create_bit(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_value_create_bit(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_value_create_bit is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_value_create_bignum(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_str, ImmutAnyOrigin], a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_value_create_bignum(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_str, ImmAnyOrigin], a2: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_value_create_bignum is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_value_create_list(a0: duckdb_v2_factory_handle, a1: duckdb_v2_logical_type_handle, a2: Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], a3: idx_t, a4: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a5: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_value_create_list(a0: duckdb_v2_factory_handle, a1: duckdb_v2_logical_type_handle, a2: Pointer[duckdb_v2_value_handle, ImmAnyOrigin], a3: idx_t, a4: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a5: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_value_create_list is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_value_create_array(a0: duckdb_v2_factory_handle, a1: duckdb_v2_logical_type_handle, a2: Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], a3: idx_t, a4: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a5: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_value_create_array(a0: duckdb_v2_factory_handle, a1: duckdb_v2_logical_type_handle, a2: Pointer[duckdb_v2_value_handle, ImmAnyOrigin], a3: idx_t, a4: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a5: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_value_create_array is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_value_create_struct(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_identifier_t, ImmutAnyOrigin], a2: Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], a3: idx_t, a4: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a5: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_value_create_struct(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_identifier_t, ImmAnyOrigin], a2: Pointer[duckdb_v2_value_handle, ImmAnyOrigin], a3: idx_t, a4: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a5: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_value_create_struct is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_value_create_tuple(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], a2: idx_t, a3: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_value_create_tuple(a0: duckdb_v2_factory_handle, a1: Pointer[duckdb_v2_value_handle, ImmAnyOrigin], a2: idx_t, a3: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a4: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_value_create_tuple is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_value_create_map(a0: duckdb_v2_factory_handle, a1: duckdb_v2_logical_type_handle, a2: duckdb_v2_logical_type_handle, a3: Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], a4: Pointer[duckdb_v2_value_handle, ImmutAnyOrigin], a5: idx_t, a6: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a7: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_value_create_map(a0: duckdb_v2_factory_handle, a1: duckdb_v2_logical_type_handle, a2: duckdb_v2_logical_type_handle, a3: Pointer[duckdb_v2_value_handle, ImmAnyOrigin], a4: Pointer[duckdb_v2_value_handle, ImmAnyOrigin], a5: idx_t, a6: Pointer[duckdb_v2_value_handle, MutAnyOrigin], a7: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_value_create_map is not part of the stable V2 extension API")
 
 def _unstable_duckdb_v2_value_get_child_count(a0: duckdb_v2_value_handle, a1: Pointer[idx_t, MutAnyOrigin], a2: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
@@ -24007,11 +24007,11 @@ def _unstable_duckdb_v2_vector_get_child_count(a0: duckdb_v2_vector_handle, a1: 
 def _unstable_duckdb_v2_vector_get_child(a0: duckdb_v2_vector_handle, a1: idx_t, a2: Pointer[duckdb_v2_vector_handle, MutAnyOrigin], a3: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_vector_get_child is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_bignum_decode(a0: Pointer[UInt8, ImmutAnyOrigin], a1: idx_t, a2: Pointer[UInt8, MutAnyOrigin], a3: idx_t, a4: Pointer[idx_t, MutAnyOrigin], a5: Pointer[Bool, MutAnyOrigin], a6: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_bignum_decode(a0: Pointer[UInt8, ImmAnyOrigin], a1: idx_t, a2: Pointer[UInt8, MutAnyOrigin], a3: idx_t, a4: Pointer[idx_t, MutAnyOrigin], a5: Pointer[Bool, MutAnyOrigin], a6: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_bignum_decode is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_bignum_encode(a0: Pointer[UInt8, ImmutAnyOrigin], a1: idx_t, a2: Bool, a3: Pointer[UInt8, MutAnyOrigin], a4: idx_t, a5: Pointer[idx_t, MutAnyOrigin], a6: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_bignum_encode(a0: Pointer[UInt8, ImmAnyOrigin], a1: idx_t, a2: Bool, a3: Pointer[UInt8, MutAnyOrigin], a4: idx_t, a5: Pointer[idx_t, MutAnyOrigin], a6: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_bignum_encode is not part of the stable V2 extension API")
 
-def _unstable_duckdb_v2_validate_utf8(a0: Pointer[duckdb_v2_str, ImmutAnyOrigin], a1: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
+def _unstable_duckdb_v2_validate_utf8(a0: Pointer[duckdb_v2_str, ImmAnyOrigin], a1: Pointer[duckdb_v2_error_info_handle, MutAnyOrigin]) abi("C") -> DUCKDB_V2_ERROR:
     abort("duckdb_v2_validate_utf8 is not part of the stable V2 extension API")
