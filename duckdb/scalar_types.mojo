@@ -368,7 +368,7 @@ struct Bit(Copyable, Movable, Equatable, Writable, Sized):
         self._data = data^
         self._size = size
 
-    def __init__(out self, s: StringSlice):
+    def __init__(out self, s: StringSpan):
         """Create a Bit from a binary string like ``"10110"``.
 
         Args:
@@ -652,9 +652,9 @@ struct UUID(TrivialRegisterPassable, Equatable, Writable, ImplicitlyCopyable, Mo
         var upper_signed = (internal >> 64).cast[DType.int64]()
         var upper: UInt64
         if upper_signed >= 0:
-            upper = upper_signed.cast[DType.uint64]() + UInt64(Int64.MAX) + 1
+            upper = upper_signed.cast[DType.uint64]() + UInt64(Int64.max) + 1
         else:
-            upper = (upper_signed + Int64.MAX + 1).cast[DType.uint64]()
+            upper = (upper_signed + Int64.max + 1).cast[DType.uint64]()
         self.value = upper.cast[DType.uint128]() << 64 | lower.cast[DType.uint128]()
 
     def _to_internal(self) -> Int128:
@@ -662,10 +662,10 @@ struct UUID(TrivialRegisterPassable, Equatable, Writable, ImplicitlyCopyable, Mo
         var lower = self.value.cast[DType.uint64]()
         var upper = (self.value >> 64).cast[DType.uint64]()
         var upper_signed: Int64
-        if upper > UInt64(Int64.MAX):
-            upper_signed = (upper - UInt64(Int64.MAX) - 1).cast[DType.int64]()
+        if upper > UInt64(Int64.max):
+            upper_signed = (upper - UInt64(Int64.max) - 1).cast[DType.int64]()
         else:
-            upper_signed = upper.cast[DType.int64]() - Int64.MAX - 1
+            upper_signed = upper.cast[DType.int64]() - Int64.max - 1
         return upper_signed.cast[DType.int128]() << 64 | lower.cast[DType.int128]()
 
 

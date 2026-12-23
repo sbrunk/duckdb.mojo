@@ -330,7 +330,7 @@ struct ScalarFunction(Movable):
         self.signature.name(list^)
         return self^
 
-    def default[T: Movable & Deinitable](var self, name: StringSlice, value: T) raises DuckDBError -> Self:
+    def default[T: Movable & Deinitable](var self, name: StringSpan, value: T) raises DuckDBError -> Self:
         """Make parameter `name` optional, with `value` when the call omits it."""
         self.signature.set_default(name, Value(value))
         return self^
@@ -710,7 +710,7 @@ struct BindArgs:
             return None
         return v
 
-    def index(self, name: StringSlice) raises DuckDBError -> Optional[Int]:
+    def index(self, name: StringSpan) raises DuckDBError -> Optional[Int]:
         """The index of the argument named `name` (case-insensitive). A named
         parameter is always found, with its default when omitted."""
         var n = StrArg(name)
@@ -729,7 +729,7 @@ struct BindArgs:
         check(lib().duckdb_v2_function_bind_get_arg_name(self._info, idx_t(i), Pointer(to=n), Pointer(to=err)), err)
         return str_to_string(n)
 
-    def constant[T: Movable & Deinitable](self, name: StringSlice) raises DuckDBError -> Optional[T]:
+    def constant[T: Movable & Deinitable](self, name: StringSpan) raises DuckDBError -> Optional[T]:
         """The value of the constant argument named `name`, `None` for NULL or when not passed."""
         var i = self.index(name)
         if not i:

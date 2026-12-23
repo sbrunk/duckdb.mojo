@@ -441,7 +441,7 @@ struct PragmaFunction(Movable):
         self.signature.name(list^)
         return self^
 
-    def default[T: Movable & Deinitable](var self, name: StringSlice, value: T) raises DuckDBError -> Self:
+    def default[T: Movable & Deinitable](var self, name: StringSpan, value: T) raises DuckDBError -> Self:
         self.signature.set_default(name, Value(value))
         return self^
 

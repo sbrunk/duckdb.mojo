@@ -83,7 +83,7 @@ struct MetricsNode[origin: ImmOrigin](ImplicitlyCopyable):
         check(lib().duckdb_v2_query_metrics_node_get_child(self._handle, idx_t(i), Pointer(to=c), Pointer(to=err)), err)
         return Self(c, self._owner)
 
-    def metric(self, name: StringSlice) raises DuckDBError -> Optional[Value]:
+    def metric(self, name: StringSpan) raises DuckDBError -> Optional[Value]:
         """Metric `name` (`query.total_time`, `operator.timing`, ...), or `None`."""
         var n = StrArg(name)
         var v = null[duckdb_v2_value_handle]()
@@ -233,7 +233,7 @@ def _log_write_cb[f: def(entry: LogEntry) raises thin -> None](
         pass
 
 
-def _log(target: duckdb_v2_connection_handle, level: LogLevel, type: StringSlice, message: StringSlice) raises DuckDBError:
+def _log(target: duckdb_v2_connection_handle, level: LogLevel, type: StringSpan, message: StringSpan) raises DuckDBError:
     var t = StrArg(type)
     var m = StrArg(message)
     var err = null_error_info()

@@ -55,16 +55,16 @@ def connect(
     return Database(path, read_only=read_only, config=config).connect()
 
 
-def execute[*Ts: Movable & Deinitable](sql: StringSlice, *args: *Ts) raises DuckDBError -> Result:
+def execute[*Ts: Movable & Deinitable](sql: StringSpan, *args: *Ts) raises DuckDBError -> Result:
     """Run SQL on the default connection (see `Connection.execute`)."""
     return default_connection().execute(sql, *args)
 
 
-def execute(sql: StringSlice, *, var params: Params) raises DuckDBError -> Result:
+def execute(sql: StringSpan, *, var params: Params) raises DuckDBError -> Result:
     return default_connection().execute(sql, params=params^)
 
 
-def execute[T: AnyType](sql: StringSlice, *, params: T) raises DuckDBError -> Result:
+def execute[T: AnyType](sql: StringSpan, *, params: T) raises DuckDBError -> Result:
     """Run SQL on the default connection, binding named parameters (`$name`)
     from the fields of a struct (see `Connection.execute`)."""
     return default_connection().execute(sql, params=params)

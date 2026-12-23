@@ -209,14 +209,14 @@ struct Connection(Movable, Registrar):
         check(lib().duckdb_v2_connection_get_query_metrics(self._handle, Pointer(to=m), Pointer(to=err)), err)
         return QueryMetrics(_owned=m)
 
-    def log(self, level: LogLevel, kind: StringSlice, message: StringSlice) raises DuckDBError:
+    def log(self, level: LogLevel, kind: StringSpan, message: StringSpan) raises DuckDBError:
         """Write to DuckDB's log (`duckdb_logs`), if logging is enabled for `level`."""
         _log(self._handle, level, kind, message)
 
     # ── Arrow ─────────────────────────────────────────────────────
 
     def execute_arrow[*Ts: Movable & Deinitable](
-        self, sql: StringSlice, *args: *Ts, batch_size: Int = 0
+        self, sql: StringSpan, *args: *Ts, batch_size: Int = 0
     ) raises DuckDBError -> ArrowResult:
         """Run one SQL statement. Its rows come as Arrow arrays (see `duckdb.arrow`).
 
@@ -275,7 +275,7 @@ struct Connection(Movable, Registrar):
 
     # ── Execution ─────────────────────────────────────────────────
 
-    def execute[*Ts: Movable & Deinitable](self, sql: StringSlice, *args: *Ts) raises DuckDBError -> Result:
+    def execute[*Ts: Movable & Deinitable](self, sql: StringSpan, *args: *Ts) raises DuckDBError -> Result:
         """Run SQL, binding positional parameters (`?` or `$1`, `$2`, ...).
 
         ```mojo
@@ -291,12 +291,12 @@ struct Connection(Movable, Registrar):
         var arguments = _positional(self.factory(), *args)
         return self._execute(sql, arguments)
 
-    def execute(self, sql: StringSlice, *, var params: Params) raises DuckDBError -> Result:
+    def execute(self, sql: StringSpan, *, var params: Params) raises DuckDBError -> Result:
         """Run SQL, binding named parameters (`$name`)."""
         var arguments = _named(params^)
         return self._execute(sql, arguments)
 
-    def execute[T: AnyType](self, sql: StringSlice, *, params: T) raises DuckDBError -> Result:
+    def execute[T: AnyType](self, sql: StringSpan, *, params: T) raises DuckDBError -> Result:
         """Run SQL, binding named parameters (`$name`) from the fields of a struct.
 
         ```mojo
@@ -311,7 +311,7 @@ struct Connection(Movable, Registrar):
         var arguments = _named(Params.of(params))
         return self._execute(sql, arguments)
 
-    def _execute(self, sql: StringSlice, mut arguments: _Arguments) raises DuckDBError -> Result:
+    def _execute(self, sql: StringSpan, mut arguments: _Arguments) raises DuckDBError -> Result:
         var statements = _Statements(self._handle, sql)
         if arguments.count() > 0:
             # Parameters bind to one statement. Parse the whole string first,
@@ -377,7 +377,7 @@ struct Connection(Movable, Registrar):
         )
         return result
 
-    def prepare(self, sql: StringSlice) raises DuckDBError -> PreparedStatement:
+    def prepare(self, sql: StringSpan) raises DuckDBError -> PreparedStatement:
         """Plan a single statement once, to execute it many times."""
         var statements = _Statements(self._handle, sql)
         var stmt = statements.next()
@@ -399,7 +399,7 @@ struct Connection(Movable, Registrar):
             raise api_error("prepare takes a single statement, but the SQL holds several")
         return PreparedStatement(_owned=prepared, db=self._db.copy())
 
-    def describe(self, sql: StringSlice) raises DuckDBError -> Description:
+    def describe(self, sql: StringSpan) raises DuckDBError -> Description:
         """The result columns and parameter types of a statement, without running it."""
         var statements = _Statements(self._handle, sql)
         var stmt = statements.next()
@@ -460,7 +460,7 @@ struct _Statements(Movable):
 
     var _handle: duckdb_v2_statement_iterator_handle
 
-    def __init__(out self, conn: duckdb_v2_connection_handle, sql: StringSlice) raises DuckDBError:
+    def __init__(out self, conn: duckdb_v2_connection_handle, sql: StringSpan) raises DuckDBError:
         self._handle = null[duckdb_v2_statement_iterator_handle]()
         var text = String(sql)  # parse_sql needs a NUL-terminated string and copies it
         var err = null_error_info()

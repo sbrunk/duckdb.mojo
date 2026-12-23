@@ -36,11 +36,11 @@ struct _dylib_function[fn_name: StaticString, type: TrivialRegisterPassable](Tri
 # ===--------------------------------------------------------------------===#
 
 comptime _register_function_replacement = _dylib_function["register_function_replacement",
-    def(UnsafePointer[c_char, ImmutAnyOrigin], UnsafePointer[c_char, ImmutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[c_char, ImmAnyOrigin], Pointer[c_char, ImmAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 comptime _register_operator_replacement = _dylib_function["register_operator_replacement",
-    def(UnsafePointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType
+    def(Pointer[NoneType, MutAnyOrigin]) thin abi("C") -> NoneType
 ]
 
 # ===--------------------------------------------------------------------===#
@@ -70,8 +70,8 @@ struct OperatorReplacementLib:
         var orig = original_name.as_c_string_span()
         var repl = replacement_name.as_c_string_span()
         _ = self._register_function_replacement(
-            orig.unsafe_ptr().as_unsafe_any_origin(),
-            repl.unsafe_ptr().as_unsafe_any_origin(),
+            orig.ptr().as_unsafe_any_origin(),
+            repl.ptr().as_unsafe_any_origin(),
         )
     
     def register_operator_replacement[

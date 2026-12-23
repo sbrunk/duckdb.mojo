@@ -1249,7 +1249,7 @@ struct _Writer(Serializer):
     def serialize_number[dt: DType, //](mut self, v: Scalar[dt]) raises SerializationError:
         _write(self, v)
 
-    def serialize_string(mut self, v: StringSlice) raises SerializationError:
+    def serialize_string(mut self, v: StringSpan) raises SerializationError:
         _write(self, String(v))
 
     def serialize_bytes(mut self, v: Span[Byte, _]) raises SerializationError:
@@ -1437,7 +1437,7 @@ struct _StructSer(StructSerState):
     var row: Int
     var written: List[Bool]
 
-    def serialize_field[T: AnyType, idx: Int](mut self, field_name: StringSlice, v: Some[AnyType]) raises SerializationError:
+    def serialize_field[T: AnyType, idx: Int](mut self, field_name: StringSpan, v: Some[AnyType]) raises SerializationError:
         var k = self.tree[].nodes[self.node].field_map[idx]
         if k == -1:
             if self.tree[].nodes[self.node].lenient:

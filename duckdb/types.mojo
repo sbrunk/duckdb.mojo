@@ -164,7 +164,7 @@ struct LogicalType(Copyable, Equatable, Movable, Writable):
         self._handle = _from_id(builtin_factory(), id, List[duckdb_v2_value_handle](), List[String]())
 
     @staticmethod
-    def parse(text: StringSlice, factory: Optional[duckdb_v2_factory_handle] = None) raises DuckDBError -> Self:
+    def parse(text: StringSpan, factory: Optional[duckdb_v2_factory_handle] = None) raises DuckDBError -> Self:
         """A type from SQL text, e.g. `"STRUCT(a INTEGER, b VARCHAR[])"`.
 
         Without a factory only built-in types resolve. Pass a connection's

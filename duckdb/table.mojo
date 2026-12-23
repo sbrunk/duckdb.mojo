@@ -165,13 +165,13 @@ struct TableColumns:
         self._info = info
         self._names = List[String]()
 
-    def add(mut self, name: StringSlice, type: LogicalType) raises DuckDBError:
+    def add(mut self, name: StringSpan, type: LogicalType) raises DuckDBError:
         self._names.append(String(name))
         var n = StrArg(name)
         var err = null_error_info()
         check(lib().duckdb_v2_table_function_bind_add_result_column(self._info, n.ptr(), type.handle(), Pointer(to=err)), err)
 
-    def add[T: AnyType](mut self, name: StringSlice) raises DuckDBError:
+    def add[T: AnyType](mut self, name: StringSpan) raises DuckDBError:
         """A column of the DuckDB type of `T`."""
         self.add(name, logical_type_of[T]())
 
@@ -418,7 +418,7 @@ struct TableFunction(Movable):
         self.signature.name(list^)
         return self^
 
-    def default[T: Movable & Deinitable](var self, name: StringSlice, value: T) raises DuckDBError -> Self:
+    def default[T: Movable & Deinitable](var self, name: StringSpan, value: T) raises DuckDBError -> Self:
         """Make parameter `name` optional, with `value` when the call omits it."""
         self.signature.set_default(name, Value(value))
         return self^

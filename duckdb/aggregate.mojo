@@ -220,7 +220,7 @@ struct AggregateFunction(Movable):
         self.signature.name(list^)
         return self^
 
-    def default[T: Movable & Deinitable](var self, name: StringSlice, value: T) raises DuckDBError -> Self:
+    def default[T: Movable & Deinitable](var self, name: StringSpan, value: T) raises DuckDBError -> Self:
         """Make parameter `name` optional, with `value` when the call omits it."""
         self.signature.set_default(name, Value(value))
         return self^
@@ -695,9 +695,9 @@ def _identity[D: DType, op: Int]() -> Scalar[D]:
     elif op == _PRODUCT:
         return 1
     elif op == _MIN:
-        return Scalar[D].MAX
+        return Scalar[D].max
     else:
-        return Scalar[D].MIN
+        return Scalar[D].min
 
 
 struct _Builtin[D: DType, op: Int](AggregateState, BatchUpdate):
@@ -775,7 +775,7 @@ struct _Sum[D: DType](AggregateState):
     # must keep the trait's raise type.
     def finalize(self) raises -> Scalar[Self.D]:
         var acc = self._acc()
-        if acc < Scalar[Self.D].MIN.cast[DType.int128]() or acc > Scalar[Self.D].MAX.cast[DType.int128]():
+        if acc < Scalar[Self.D].min.cast[DType.int128]() or acc > Scalar[Self.D].max.cast[DType.int128]():
             raise api_error(String("sum overflow: the result does not fit in ", String(Self.D)))
         return Scalar[Self.D](acc.cast[Self.D]())
 

@@ -54,10 +54,10 @@ struct CopyInfo(Movable):
     def column_count(self) -> Int:
         return len(self.names)
 
-    def has_option(self, name: StringSlice) -> Bool:
+    def has_option(self, name: StringSpan) -> Bool:
         return self._find(name) >= 0
 
-    def option[T: Movable & Deinitable](self, name: StringSlice) raises DuckDBError -> Optional[T]:
+    def option[T: Movable & Deinitable](self, name: StringSpan) raises DuckDBError -> Optional[T]:
         """Option `name` of the statement (`(SEPARATOR '|')`, case-insensitive) as
         `T`, or `None` when it is not set. An option without a value (`HEADER`) is TRUE."""
         var i = self._find(name)
@@ -72,7 +72,7 @@ struct CopyInfo(Movable):
         """DuckDB's file system (valid during `bind`)."""
         return context_file_system(self._context)
 
-    def _find(self, name: StringSlice) -> Int:
+    def _find(self, name: StringSpan) -> Int:
         var lower = String(name).lower()
         for i in range(len(self._option_names)):
             if self._option_names[i].lower() == lower:

@@ -50,8 +50,8 @@ def cosine_kernel(
 def top_k(dist: Pointer[Float32, _], qid: Int) -> List[Int64]:
     """Indices of the TOP_K smallest distances of query `qid`, nearest first."""
     var best = Array[Int64, TOP_K](fill=Int64(0))
-    var best_d = Array[Float32, TOP_K](fill=Float32.MAX_FINITE)
-    var worst = Float32.MAX_FINITE
+    var best_d = Array[Float32, TOP_K](fill=Float32.max_finite)
+    var worst = Float32.max_finite
     for row in range(0, N, SCAN_BLOCK):
         var block = dist.unsafe_offset(qid * N + row).unsafe_load[width=SCAN_BLOCK]()
         # Skip block if no element can beat worst.
@@ -160,7 +160,7 @@ def main() raises:
     # Timed batch: upload queries, run kernel, copy distances back, host top-k.
     # Best of REPS (first launch compiles the kernel).
     var mismatches = 0
-    var gpu_ms = Float64.MAX
+    var gpu_ms = Float64.max
     for _ in range(REPS):
         var start = perf_counter_ns()
         ctx.enqueue_copy(q_dev, q_host)

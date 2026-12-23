@@ -45,7 +45,7 @@ def klog10[w: SIMDLength](x: SIMD[DType.float64, w]) -> SIMD[DType.float64, w]:
 
 def map_unary[
     f: def[w: SIMDLength] (SIMD[DType.float64, w]) thin -> SIMD[DType.float64, w]
-](a: Pointer[Float64, ImmutAnyOrigin], dst: Pointer[Float64, MutAnyOrigin], n: Int):
+](a: Pointer[Float64, ImmAnyOrigin], dst: Pointer[Float64, MutAnyOrigin], n: Int):
     var i = 0
     while i + W64 <= n:
         dst.unsafe_store(i, f[W64]((a.unsafe_offset(i)).unsafe_load[width=W64]()))
@@ -55,7 +55,7 @@ def map_unary[
         i += 1
 
 
-def reduce_sum_f64(a: Pointer[Float64, ImmutAnyOrigin], n: Int) -> Float64:
+def reduce_sum_f64(a: Pointer[Float64, ImmAnyOrigin], n: Int) -> Float64:
     var acc = SIMD[DType.float64, W64](0)
     var i = 0
     while i + W64 <= n:
@@ -68,9 +68,9 @@ def reduce_sum_f64(a: Pointer[Float64, ImmutAnyOrigin], n: Int) -> Float64:
     return s
 
 
-def reduce_min_f64(a: Pointer[Float64, ImmutAnyOrigin], n: Int) -> Float64:
+def reduce_min_f64(a: Pointer[Float64, ImmAnyOrigin], n: Int) -> Float64:
     if n == 0:
-        return Float64.MAX_FINITE  # identity, as in `reduce_minmax_masked`. a[0] would be out of bounds
+        return Float64.max_finite  # identity, as in `reduce_minmax_masked`. a[0] would be out of bounds
     var acc = SIMD[DType.float64, W64](a[unsafe_offset=0])
     var i = 0
     while i + W64 <= n:
@@ -83,9 +83,9 @@ def reduce_min_f64(a: Pointer[Float64, ImmutAnyOrigin], n: Int) -> Float64:
     return s
 
 
-def reduce_max_f64(a: Pointer[Float64, ImmutAnyOrigin], n: Int) -> Float64:
+def reduce_max_f64(a: Pointer[Float64, ImmAnyOrigin], n: Int) -> Float64:
     if n == 0:
-        return -Float64.MAX_FINITE  # identity, as in `reduce_minmax_masked`. a[0] would be out of bounds
+        return -Float64.max_finite  # identity, as in `reduce_minmax_masked`. a[0] would be out of bounds
     var acc = SIMD[DType.float64, W64](a[unsafe_offset=0])
     var i = 0
     while i + W64 <= n:
@@ -99,7 +99,7 @@ def reduce_max_f64(a: Pointer[Float64, ImmutAnyOrigin], n: Int) -> Float64:
 
 
 def reduce_sum_i128(
-    a: Pointer[Int128, ImmutAnyOrigin],
+    a: Pointer[Int128, ImmAnyOrigin],
     n: Int,
     out_val: Pointer[Int128, MutAnyOrigin],
     out_overflow: Pointer[Int32, MutAnyOrigin],
@@ -158,7 +158,7 @@ def reduce_sum_i128(
 
 def array_dot[
     dt: DType, w: Int
-](a: Pointer[Scalar[dt], ImmutAnyOrigin], b: Pointer[Scalar[dt], ImmutAnyOrigin], n: Int) -> Scalar[dt]:
+](a: Pointer[Scalar[dt], ImmAnyOrigin], b: Pointer[Scalar[dt], ImmAnyOrigin], n: Int) -> Scalar[dt]:
     var acc0 = SIMD[dt, w](0)
     var acc1 = SIMD[dt, w](0)
     var i = 0
@@ -179,7 +179,7 @@ def array_dot[
 
 def array_l2dist[
     dt: DType, w: Int
-](a: Pointer[Scalar[dt], ImmutAnyOrigin], b: Pointer[Scalar[dt], ImmutAnyOrigin], n: Int) -> Scalar[dt]:
+](a: Pointer[Scalar[dt], ImmAnyOrigin], b: Pointer[Scalar[dt], ImmAnyOrigin], n: Int) -> Scalar[dt]:
     var acc0 = SIMD[dt, w](0)
     var acc1 = SIMD[dt, w](0)
     var i = 0
@@ -204,7 +204,7 @@ def array_l2dist[
 
 def array_cosine_sim[
     dt: DType, w: Int
-](a: Pointer[Scalar[dt], ImmutAnyOrigin], b: Pointer[Scalar[dt], ImmutAnyOrigin], n: Int) -> Scalar[dt]:
+](a: Pointer[Scalar[dt], ImmAnyOrigin], b: Pointer[Scalar[dt], ImmAnyOrigin], n: Int) -> Scalar[dt]:
     var dot = SIMD[dt, w](0)
     var na = SIMD[dt, w](0)
     var nb = SIMD[dt, w](0)
@@ -244,8 +244,8 @@ def array_cosine_sim[
 
 
 def reduce_sum_f64_masked(
-    a: Pointer[Float64, ImmutAnyOrigin],
-    valid: Pointer[UInt64, ImmutAnyOrigin],
+    a: Pointer[Float64, ImmAnyOrigin],
+    valid: Pointer[UInt64, ImmAnyOrigin],
     n: Int,
     out_sum: Pointer[Float64, MutAnyOrigin],
     out_count: Pointer[Int64, MutAnyOrigin],
@@ -275,14 +275,14 @@ def reduce_sum_f64_masked(
 def reduce_minmax_masked[
     dt: DType, w: SIMDLength, is_min: Bool
 ](
-    a: Pointer[Scalar[dt], ImmutAnyOrigin],
-    valid: Pointer[UInt64, ImmutAnyOrigin],
+    a: Pointer[Scalar[dt], ImmAnyOrigin],
+    valid: Pointer[UInt64, ImmAnyOrigin],
     n: Int,
     out_val: Pointer[Scalar[dt], MutAnyOrigin],
     out_count: Pointer[Int64, MutAnyOrigin],
 ):
     comptime LOWMASK = (UInt64(1) << UInt64(w)) - 1
-    comptime ident = Scalar[dt].MAX_FINITE if is_min else -Scalar[dt].MAX_FINITE
+    comptime ident = Scalar[dt].max_finite if is_min else -Scalar[dt].max_finite
     var identv = SIMD[dt, w](ident)
     var lane = iota[DType.uint64, w]()
     var acc = identv
@@ -317,8 +317,8 @@ def reduce_minmax_masked[
 
 
 def reduce_sum_i128_masked(
-    a: Pointer[Int128, ImmutAnyOrigin],
-    valid: Pointer[UInt64, ImmutAnyOrigin],
+    a: Pointer[Int128, ImmAnyOrigin],
+    valid: Pointer[UInt64, ImmAnyOrigin],
     n: Int,
     out_val: Pointer[Int128, MutAnyOrigin],
     out_count: Pointer[Int64, MutAnyOrigin],
@@ -352,7 +352,7 @@ def reduce_sum_i128_masked(
 
 def reduce_fsum_map[
     f: def[w: SIMDLength] (SIMD[DType.float64, w]) thin -> SIMD[DType.float64, w]
-](a: Pointer[Float64, ImmutAnyOrigin], n: Int) -> Float64:
+](a: Pointer[Float64, ImmAnyOrigin], n: Int) -> Float64:
     var acc = SIMD[DType.float64, W64](0)
     var i = 0
     while i + W64 <= n:
@@ -368,8 +368,8 @@ def reduce_fsum_map[
 def reduce_fsum_map_masked[
     f: def[w: SIMDLength] (SIMD[DType.float64, w]) thin -> SIMD[DType.float64, w]
 ](
-    a: Pointer[Float64, ImmutAnyOrigin],
-    valid: Pointer[UInt64, ImmutAnyOrigin],
+    a: Pointer[Float64, ImmAnyOrigin],
+    valid: Pointer[UInt64, ImmAnyOrigin],
     n: Int,
     out_sum: Pointer[Float64, MutAnyOrigin],
     out_count: Pointer[Int64, MutAnyOrigin],
@@ -440,11 +440,11 @@ def _dist_from_dot[metric: Int](s: Float32, qn: Float32, en: Float32) -> Float32
 def knn_topk[
     metric: Int
 ](
-    q: Pointer[Float32, ImmutAnyOrigin],
-    nrm_q: Pointer[Float32, ImmutAnyOrigin],
+    q: Pointer[Float32, ImmAnyOrigin],
+    nrm_q: Pointer[Float32, ImmAnyOrigin],
     m: Int,
-    e: Pointer[Float32, ImmutAnyOrigin],
-    nrm_e: Pointer[Float32, ImmutAnyOrigin],
+    e: Pointer[Float32, ImmAnyOrigin],
+    nrm_e: Pointer[Float32, ImmAnyOrigin],
     n: Int,
     d_dim: Int,
     k: Int,
@@ -486,9 +486,9 @@ def knn_topk[
         qg += 1
 
 
-def reduce_min_f32(a: Pointer[Float32, ImmutAnyOrigin], n: Int) -> Float32:
+def reduce_min_f32(a: Pointer[Float32, ImmAnyOrigin], n: Int) -> Float32:
     if n == 0:
-        return Float32.MAX_FINITE  # identity, as in `reduce_minmax_masked`. a[0] would be out of bounds
+        return Float32.max_finite  # identity, as in `reduce_minmax_masked`. a[0] would be out of bounds
     var acc = SIMD[DType.float32, W32](a[unsafe_offset=0])
     var i = 0
     while i + W32 <= n:
@@ -501,9 +501,9 @@ def reduce_min_f32(a: Pointer[Float32, ImmutAnyOrigin], n: Int) -> Float32:
     return s
 
 
-def reduce_max_f32(a: Pointer[Float32, ImmutAnyOrigin], n: Int) -> Float32:
+def reduce_max_f32(a: Pointer[Float32, ImmAnyOrigin], n: Int) -> Float32:
     if n == 0:
-        return -Float32.MAX_FINITE  # identity, as in `reduce_minmax_masked`. a[0] would be out of bounds
+        return -Float32.max_finite  # identity, as in `reduce_minmax_masked`. a[0] would be out of bounds
     var acc = SIMD[DType.float32, W32](a[unsafe_offset=0])
     var i = 0
     while i + W32 <= n:

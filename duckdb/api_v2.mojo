@@ -24,13 +24,13 @@ from duckdb._libduckdb_v2 import *
 from duckdb.error import DuckDBError, ErrorCode
 
 
-def _kgen_insert_global(name: StringSlice, ptr: Pointer):
+def _kgen_insert_global(name: StringSpan, ptr: Pointer):
     external_call["KGEN_CompilerRT_InsertGlobal", NoneType](
         name, ptr.unsafe_bitcast[NoneType](),
     )
 
 
-def _kgen_get_global(name: StringSlice) -> Pointer[NoneType, MutUntrackedOrigin]:
+def _kgen_get_global(name: StringSpan) -> Pointer[NoneType, MutUntrackedOrigin]:
     return external_call[
         "KGEN_CompilerRT_GetGlobalOrNull",
         Pointer[NoneType, MutUntrackedOrigin],
@@ -114,7 +114,7 @@ def str_to_string(s: duckdb_v2_str) -> String:
     )
 
 
-def _str_view(s: StringSlice) -> duckdb_v2_str:
+def _str_view(s: StringSpan) -> duckdb_v2_str:
     """A V2 string view of ``s``. It borrows the bytes, so ``s`` must outlive it."""
     return duckdb_v2_str(
         s.unsafe_ptr().unsafe_bitcast[c_char]().as_imm().unsafe_origin_cast[ImmUntrackedOrigin](),
@@ -137,7 +137,7 @@ struct StrArg(Movable):
     var _text: String
     var _view: duckdb_v2_str
 
-    def __init__(out self, text: StringSlice):
+    def __init__(out self, text: StringSpan):
         self._text = String(text)
         self._view = _str_view(self._text)
 

@@ -326,9 +326,9 @@ def _store_int(kind: TypeId, data: MutRawData, idx: Int, v: Int128) -> Bool:
         _store[Int8](data, idx, Int8(v))
     elif kind == TypeId.SMALLINT and v >= -32768 and v <= 32767:
         _store[Int16](data, idx, Int16(v))
-    elif kind == TypeId.INTEGER and v >= Int128(Int32.MIN) and v <= Int128(Int32.MAX):
+    elif kind == TypeId.INTEGER and v >= Int128(Int32.min) and v <= Int128(Int32.max):
         _store[Int32](data, idx, Int32(v))
-    elif kind == TypeId.BIGINT and v >= Int128(Int64.MIN) and v <= Int128(Int64.MAX):
+    elif kind == TypeId.BIGINT and v >= Int128(Int64.min) and v <= Int128(Int64.max):
         _store[Int64](data, idx, Int64(v))
     elif kind == TypeId.HUGEINT:
         _store[Int128](data, idx, v)
@@ -336,9 +336,9 @@ def _store_int(kind: TypeId, data: MutRawData, idx: Int, v: Int128) -> Bool:
         _store[UInt8](data, idx, UInt8(v))
     elif kind == TypeId.USMALLINT and v >= 0 and v <= 65535:
         _store[UInt16](data, idx, UInt16(v))
-    elif kind == TypeId.UINTEGER and v >= 0 and v <= Int128(UInt32.MAX):
+    elif kind == TypeId.UINTEGER and v >= 0 and v <= Int128(UInt32.max):
         _store[UInt32](data, idx, UInt32(v))
-    elif kind == TypeId.UBIGINT and v >= 0 and v <= Int128(UInt64.MAX):
+    elif kind == TypeId.UBIGINT and v >= 0 and v <= Int128(UInt64.max):
         _store[UInt64](data, idx, UInt64(v))
     elif kind == TypeId.UHUGEINT and v >= 0:
         _store[UInt128](data, idx, UInt128(v))

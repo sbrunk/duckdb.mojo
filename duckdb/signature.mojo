@@ -85,7 +85,7 @@ struct Signature(Movable):
                 n += 1
         return n
 
-    def _find(self, name: StringSlice) raises DuckDBError -> Int:
+    def _find(self, name: StringSpan) raises DuckDBError -> Int:
         var lower = String(name).lower()
         for i in range(len(self.params)):
             if self.params[i].name.lower() == lower:
@@ -106,14 +106,14 @@ struct Signature(Movable):
                 self.params[i].kind = ParamKind.STANDARD
             k += 1
 
-    def set_default(mut self, name: StringSlice, var value: Value) raises DuckDBError:
+    def set_default(mut self, name: StringSpan, var value: Value) raises DuckDBError:
         var i = self._find(name)
         var kind = self.params[i].kind
         if kind == ParamKind.VARARGS or kind == ParamKind.KWARGS:
             raise api_error("*args and **kwargs cannot have a default value")
         self.params[i].default = value^
 
-    def set_named_only(mut self, name: StringSlice) raises DuckDBError:
+    def set_named_only(mut self, name: StringSpan) raises DuckDBError:
         var i = self._find(name)
         self.params[i].kind = ParamKind.NAMED_ONLY
 

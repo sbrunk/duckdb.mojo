@@ -37,7 +37,7 @@ struct FileSystem[origin: ImmOrigin](ImplicitlyCopyable):
         self._handle = handle
         self._owner = owner
 
-    def exists(self, path: StringSlice) raises DuckDBError -> Bool:
+    def exists(self, path: StringSpan) raises DuckDBError -> Bool:
         """Whether a file or directory exists at `path`."""
         var p = StrArg(path)
         var out = False
@@ -45,7 +45,7 @@ struct FileSystem[origin: ImmOrigin](ImplicitlyCopyable):
         check(lib().duckdb_v2_file_system_path_exists(self._handle, p.ptr(), Pointer(to=out), Pointer(to=err)), err)
         return out
 
-    def is_remote(self, path: StringSlice) raises DuckDBError -> Bool:
+    def is_remote(self, path: StringSpan) raises DuckDBError -> Bool:
         """Whether `path` is on a remote file system (`s3://`, `https://`, ...)."""
         var p = StrArg(path)
         var out = False
@@ -53,7 +53,7 @@ struct FileSystem[origin: ImmOrigin](ImplicitlyCopyable):
         check(lib().duckdb_v2_file_system_path_is_remote(self._handle, p.ptr(), Pointer(to=out), Pointer(to=err)), err)
         return out
 
-    def expand(self, path: StringSlice) raises DuckDBError -> String:
+    def expand(self, path: StringSpan) raises DuckDBError -> String:
         """`path` as opening it would see it (a leading `~` expanded, ...)."""
         var p = StrArg(path)
         var out = List[String]()
@@ -66,7 +66,7 @@ struct FileSystem[origin: ImmOrigin](ImplicitlyCopyable):
         )
         return String().join(out)
 
-    def glob(self, pattern: StringSlice) raises DuckDBError -> List[String]:
+    def glob(self, pattern: StringSpan) raises DuckDBError -> List[String]:
         """The paths matching `pattern` (`*`, `?`, `**`, as in SQL `glob()`)."""
         var p = StrArg(pattern)
         var out = List[String]()
@@ -79,13 +79,13 @@ struct FileSystem[origin: ImmOrigin](ImplicitlyCopyable):
         )
         return out^
 
-    def move(self, source: StringSlice, target: StringSlice) raises DuckDBError:
+    def move(self, source: StringSpan, target: StringSpan) raises DuckDBError:
         var s = StrArg(source)
         var t = StrArg(target)
         var err = null_error_info()
         check(lib().duckdb_v2_file_system_path_move(self._handle, s.ptr(), t.ptr(), Pointer(to=err)), err)
 
-    def remove(self, path: StringSlice) raises DuckDBError -> Bool:
+    def remove(self, path: StringSpan) raises DuckDBError -> Bool:
         """Delete the file at `path`; False if there was none."""
         var p = StrArg(path)
         var removed = False
@@ -95,7 +95,7 @@ struct FileSystem[origin: ImmOrigin](ImplicitlyCopyable):
 
     def open(
         self,
-        path: StringSlice,
+        path: StringSpan,
         *,
         readable: Bool = True,
         writable: Bool = False,
@@ -129,14 +129,14 @@ struct FileSystem[origin: ImmOrigin](ImplicitlyCopyable):
         finally:
             _ = lib().duckdb_v2_file_open_options_destroy(Pointer(to=options))
 
-    def read_all(self, path: StringSlice) raises DuckDBError -> List[UInt8]:
+    def read_all(self, path: StringSpan) raises DuckDBError -> List[UInt8]:
         """The whole file."""
         var f = self.open(path)
         var out = f.read(f.size())
         f.close()
         return out^
 
-    def write_all(self, path: StringSlice, data: Span[UInt8, _]) raises DuckDBError:
+    def write_all(self, path: StringSpan, data: Span[UInt8, _]) raises DuckDBError:
         """Replace the file with `data` (created if missing)."""
         var f = self.open(path, readable=False, create_new=True)
         f.write(data)

@@ -651,7 +651,7 @@ struct MaterializedResult(Movable, Sized):
                 hi = mid - 1
         return (lo, row - self._starts[lo])
 
-    def column_index(self, name: StringSlice) raises DuckDBError -> Int:
+    def column_index(self, name: StringSpan) raises DuckDBError -> Int:
         """The index of the column called `name` (case-insensitive)."""
         var lower = String(name).lower()
         for i in range(len(self._schema[].names)):

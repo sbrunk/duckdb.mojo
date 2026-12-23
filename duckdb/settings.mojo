@@ -40,7 +40,7 @@ struct Settings[origin: ImmOrigin](ImplicitlyCopyable):
         self._handle = handle
         self._owner = owner
 
-    def value(self, name: StringSlice) raises DuckDBError -> Value:
+    def value(self, name: StringSpan) raises DuckDBError -> Value:
         """The effective value of setting `name` (built-in or custom)."""
         var n = StrArg(name)
         var v = null[duckdb_v2_value_handle]()
@@ -49,11 +49,11 @@ struct Settings[origin: ImmOrigin](ImplicitlyCopyable):
         check(lib().duckdb_v2_config_get_option_value(self._handle, n.ptr(), Pointer(to=v), Pointer(to=scope), Pointer(to=err)), err)
         return Value(_owned=v)
 
-    def get[T: Movable & Deinitable](self, name: StringSlice) raises DuckDBError -> Optional[T]:
+    def get[T: Movable & Deinitable](self, name: StringSpan) raises DuckDBError -> Optional[T]:
         """The value of setting `name` as `T`, `None` when it is NULL."""
         return self.value(name).get_optional[T]()
 
-    def set[T: Movable & Deinitable](self, name: StringSlice, value: T, scope: SettingScope = SettingScope.DEFAULT) raises DuckDBError:
+    def set[T: Movable & Deinitable](self, name: StringSpan, value: T, scope: SettingScope = SettingScope.DEFAULT) raises DuckDBError:
         """Change setting `name`, like `SET`."""
         var n = StrArg(name)
         var v = Value(value)
