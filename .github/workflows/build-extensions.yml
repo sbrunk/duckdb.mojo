@@ -57,7 +57,7 @@ jobs:
             os: ubuntu-22.04
             duckdb_cli_url: "https://github.com/duckdb/duckdb/releases/download/v2.0.1/duckdb-cli-linux-amd64.tar.gz"
           - platform: osx_arm64
-            os: macos-latest
+            os: macos-15
             duckdb_cli_url: "https://github.com/duckdb/duckdb/releases/download/v2.0.1/duckdb-cli-osx-arm64.tar.gz"
 
     runs-on: ${{ matrix.os }}

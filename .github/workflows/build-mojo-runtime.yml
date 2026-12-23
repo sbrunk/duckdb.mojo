@@ -25,7 +25,7 @@ jobs:
           - platform: linux_amd64
             os: ubuntu-22.04
           - platform: osx_arm64
-            os: macos-latest
+            os: macos-15
 
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
