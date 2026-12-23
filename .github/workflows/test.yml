@@ -74,6 +74,11 @@ jobs:
           cache: true
           environments: default
 
+      - name: Check version pins agree
+        run: |
+          source $HOME/.bash_profile
+          pixi run -q python3 scripts/check_version_pins.py
+
       # Mojo caches native code. Include CPU features in the key so runners do
       # not reuse incompatible binaries.
       - name: CPU features key

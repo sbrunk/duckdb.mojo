@@ -4,6 +4,7 @@ name: Build DuckDB Extensions
 # Signing and Pages deployment live in publish-extensions.yml.
 on:
   push:
+    tags: ["ext-*"]
     paths:
       - "duckdb/**"
       - "extensions/**"
@@ -30,9 +31,9 @@ on:
         required: true
         default: "v2.0.1"
       extension_version:
-        description: "Extension version tag (e.g. 0.1.0)"
-        required: true
-        default: "0.1.0"
+        description: "Extension version. Defaults to the tag or branch build version"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -44,7 +45,6 @@ concurrency:
 env:
   RUNTIME_TAG: ${{ inputs.runtime_release_tag || 'mojo-runtime-1.3.0' }}
   DUCKDB_VER: ${{ inputs.duckdb_version || 'v2.0.1' }}
-  EXT_VER: ${{ inputs.extension_version || '0.1.0' }}
 
 jobs:
   build:
@@ -72,6 +72,16 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
+
+      # ext-* tags set the extension version. Branch builds use 0.0.0-<commit>.
+      - name: Resolve extension version
+        id: ver
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/ext-* ]]; then
+            echo "version=${GITHUB_REF#refs/tags/ext-}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=0.0.0-$(git rev-parse --short=7 HEAD)" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Install zstd (macOS)
         if: runner.os == 'macOS'
@@ -120,6 +130,7 @@ jobs:
       - name: Build static extensions
         env:
           PLATFORM: ${{ matrix.platform }}
+          EXT_VER: ${{ inputs.extension_version || steps.ver.outputs.version }}
           RT: rt/${{ env.RUNTIME_TAG }}-${{ matrix.platform }}/libmojo_gpu_rt.a
         run: |
           set -euo pipefail
