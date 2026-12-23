@@ -215,7 +215,7 @@ static inline bool IsFlat(Vector &v) {
 	return v.GetVectorType() == VectorType::FLAT_VECTOR;
 }
 // Validity bitmask words (uint64, bit set = valid). Only valid to call when
-// !AllValid(). Otherwise GetData() may be null, but callers always check this first.
+// CanHaveNull(). Otherwise GetData() may be null, but callers always check this first.
 static inline const uint64_t *ValidWords(Vector &v) {
 	return reinterpret_cast<const uint64_t *>(FlatVector::Validity(v).GetData());
 }
@@ -456,7 +456,8 @@ static idx_t ArgCount(const SimpleFunction &f) {
 // supported way to change them in place (before any query has bound them).
 static void WrapMinMaxBind(Catalog &cat, ClientContext &ctx, const char *name, bind_aggregate_function_t wrapper,
                            bind_aggregate_function_t &orig_slot) {
-	auto &e = cat.GetEntry<AggregateFunctionCatalogEntry>(ctx, DEFAULT_SCHEMA, name);
+	auto &e = cat.GetEntry<AggregateFunctionCatalogEntry>(
+	    ctx, QualifiedName(cat.GetName(), Identifier(DEFAULT_SCHEMA), Identifier(name)));
 	e.functions.ApplyToFunctions([&](AggregateFunction &f) {
 		// the scalar templated overload: ANY -> ANY (skip the ANY -> ANY[] list variant)
 		if (f.GetReturnType().id() == LogicalTypeId::ANY && f.GetBindCallback()) {
@@ -470,7 +471,8 @@ static void WrapMinMaxBind(Catalog &cat, ClientContext &ctx, const char *name, b
 // callback). Swap that overload's bind so the concrete INT128 resolution is rerouted.
 static void WrapDecimalAggBind(Catalog &cat, ClientContext &ctx, const char *name,
                                bind_aggregate_function_t wrapper, bind_aggregate_function_t &orig_slot) {
-	auto &e = cat.GetEntry<AggregateFunctionCatalogEntry>(ctx, DEFAULT_SCHEMA, name);
+	auto &e = cat.GetEntry<AggregateFunctionCatalogEntry>(
+	    ctx, QualifiedName(cat.GetName(), Identifier(DEFAULT_SCHEMA), Identifier(name)));
 	e.functions.ApplyToFunctions([&](AggregateFunction &f) {
 		if (ArgCount(f) > 0 && Arg(f, 0).id() == LogicalTypeId::DECIMAL && f.GetBindCallback()) {
 			orig_slot = f.GetBindCallback();
@@ -481,7 +483,8 @@ static void WrapDecimalAggBind(Catalog &cat, ClientContext &ctx, const char *nam
 
 static void OverrideScalar(Catalog &cat, ClientContext &ctx, const char *name, scalar_function_t wrapper,
                            scalar_function_t &orig_slot) {
-	auto &e = cat.GetEntry<ScalarFunctionCatalogEntry>(ctx, DEFAULT_SCHEMA, name);
+	auto &e = cat.GetEntry<ScalarFunctionCatalogEntry>(
+	    ctx, QualifiedName(cat.GetName(), Identifier(DEFAULT_SCHEMA), Identifier(name)));
 	e.functions.ApplyToFunctions([&](ScalarFunction &f) {
 		if (ArgCount(f) == 1 && IsD(Arg(f, 0)) && IsD(f.GetReturnType())) {
 			orig_slot = f.GetFunctionCallback();
@@ -578,7 +581,8 @@ static scalar_function_t WithArrayFallback(scalar_function_t fast, scalar_functi
 
 static void OverrideArrayFold(Catalog &cat, ClientContext &ctx, const char *name, scalar_function_t f32_wrap,
                               scalar_function_t f64_wrap) {
-	auto &e = cat.GetEntry<ScalarFunctionCatalogEntry>(ctx, DEFAULT_SCHEMA, name);
+	auto &e = cat.GetEntry<ScalarFunctionCatalogEntry>(
+	    ctx, QualifiedName(cat.GetName(), Identifier(DEFAULT_SCHEMA), Identifier(name)));
 	e.functions.ApplyToFunctions([&](ScalarFunction &f) {
 		if (ArgCount(f) == 2 && Arg(f, 0).id() == LogicalTypeId::ARRAY && Arg(f, 1).id() == LogicalTypeId::ARRAY) {
 			const auto child = ArrayType::GetChildType(Arg(f, 0)).id();
@@ -827,7 +831,7 @@ static void MaterializeFloatArrayColumn(ClientContext &context, const std::strin
 		auto chunk = res->Fetch();
 		if (!chunk || chunk->size() == 0) { break; }
 		auto n = chunk->size();
-		chunk->data[0].Flatten(n);
+		chunk->data[0].Flatten();
 		if (!FlatVector::Validity(chunk->data[0]).CannotHaveNull()) {
 			throw InvalidInputException(std::string(who) + ": NULL vectors are not supported");
 		}
@@ -928,7 +932,7 @@ static void MojoKnnFunc(ClientContext &, TableFunctionInput &data, DataChunk &ou
 	auto &bd = data.bind_data->Cast<MojoKnnBindData>();
 	auto &gs = data.global_state->Cast<MojoKnnState>();
 	idx_t n = MinValue<idx_t>(bd.n_emitted - gs.offset, STANDARD_VECTOR_SIZE);
-	if (n == 0) { output.SetCardinality(0); return; }
+	if (n == 0) { output.SetCardinalityUnsafe(0); return; }
 	auto qrow = FlatVector::GetDataMutable<int64_t>(output.data[0]);
 	auto rowid = FlatVector::GetDataMutable<int64_t>(output.data[1]);
 	auto dist = FlatVector::GetDataMutable<float>(output.data[2]);
@@ -937,7 +941,7 @@ static void MojoKnnFunc(ClientContext &, TableFunctionInput &data, DataChunk &ou
 		rowid[i] = bd.ids[gs.offset + i];
 		dist[i] = bd.dists[gs.offset + i];
 	}
-	output.SetCardinality(n);
+	output.SetCardinalityUnsafe(n);
 	gs.offset += n;
 }
 
@@ -988,7 +992,8 @@ void RegisterMojoOverrides(DatabaseInstance &db) {
 		// sum/avg have concrete per-type overloads in the catalog, so override simple_update directly.
 		auto agg = [&](const char *name, aggregate_cluster_update_t wrap, aggregate_cluster_update_t &orig,
 		               size_t mirror, std::function<bool(const BoundAggregateFunction &)> layout_ok) {
-			auto &e = cat.GetEntry<AggregateFunctionCatalogEntry>(ctx, DEFAULT_SCHEMA, name);
+			auto &e = cat.GetEntry<AggregateFunctionCatalogEntry>(
+			    ctx, QualifiedName(cat.GetName(), Identifier(DEFAULT_SCHEMA), Identifier(name)));
 			e.functions.ApplyToFunctions([&](AggregateFunction &f) {
 				if (ArgCount(f) != 1 || !IsD(Arg(f, 0)) || !f.HasStateClusterUpdateCallback()) { return; }
 				BoundAggregateFunction bf(f);
@@ -1006,7 +1011,8 @@ void RegisterMojoOverrides(DatabaseInstance &db) {
 		// HUGEINT sum/avg: concrete per-type overload, so override simple_update directly.
 		auto aggI128 = [&](const char *name, aggregate_cluster_update_t wrap, aggregate_cluster_update_t &orig,
 		                   size_t mirror, std::function<bool(const BoundAggregateFunction &)> layout_ok) {
-			auto &e = cat.GetEntry<AggregateFunctionCatalogEntry>(ctx, DEFAULT_SCHEMA, name);
+			auto &e = cat.GetEntry<AggregateFunctionCatalogEntry>(
+			    ctx, QualifiedName(cat.GetName(), Identifier(DEFAULT_SCHEMA), Identifier(name)));
 			e.functions.ApplyToFunctions([&](AggregateFunction &f) {
 				if (ArgCount(f) != 1 || Arg(f, 0).id() != LogicalTypeId::HUGEINT ||
 				    !f.HasStateClusterUpdateCallback()) {

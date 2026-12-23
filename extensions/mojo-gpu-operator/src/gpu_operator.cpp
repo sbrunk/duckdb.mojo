@@ -385,11 +385,11 @@ public:
     auto n = input.size();
 
     // Flatten the array column so its child data is a contiguous n*K float block.
-    input.data[v_index].Flatten(n);
+    input.data[v_index].Flatten();
     auto &child = ArrayVector::GetChild(input.data[v_index]);
     const float *emb = FlatVector::GetData<float>(child);
 
-    chunk.SetCardinality(n);
+    chunk.SetCardinalityUnsafe(n);
     chunk.data[0].SetVectorType(VectorType::FLAT_VECTOR);
     float *out = FlatVector::GetDataMutable<float>(chunk.data[0]);
 
@@ -808,7 +808,7 @@ void MaterializeFloatColumn(ClientContext &context, const std::string &table,
     auto chunk = res->Fetch();
     if (!chunk || chunk->size() == 0) { break; }
     auto n = chunk->size();
-    chunk->data[0].Flatten(n);
+    chunk->data[0].Flatten();
     auto &child = ArrayVector::GetChild(chunk->data[0]);
     const float *cd = FlatVector::GetData<float>(child);
     host.insert(host.end(), cd, cd + n * K);
@@ -958,14 +958,14 @@ void GpuCosineFunc(ClientContext &, TableFunctionInput &data, DataChunk &output)
   auto &bd = data.bind_data->Cast<GpuCosineBindData>();
   auto &gs = data.global_state->Cast<GpuCosineTFGlobalState>();
   idx_t n = MinValue<idx_t>(bd.n_rows - gs.offset, STANDARD_VECTOR_SIZE);
-  if (n == 0) { output.SetCardinality(0); return; }
+  if (n == 0) { output.SetCardinalityUnsafe(0); return; }
   auto rowid = FlatVector::GetDataMutable<int64_t>(output.data[0]);
   auto dist = FlatVector::GetDataMutable<float>(output.data[1]);
   for (idx_t i = 0; i < n; i++) {
     rowid[i] = NumericCast<int64_t>(gs.offset + i);
     dist[i] = bd.distances[gs.offset + i];
   }
-  output.SetCardinality(n);
+  output.SetCardinalityUnsafe(n);
   gs.offset += n;
 }
 
@@ -1063,14 +1063,14 @@ void GpuCosineTopkFunc(ClientContext &, TableFunctionInput &data, DataChunk &out
   auto &gs = data.global_state->Cast<GpuCosineTFGlobalState>();
   // n_valid <= k <= 1024 < STANDARD_VECTOR_SIZE, so this emits in a single chunk.
   idx_t n = MinValue<idx_t>(bd.n_valid - gs.offset, STANDARD_VECTOR_SIZE);
-  if (n == 0) { output.SetCardinality(0); return; }
+  if (n == 0) { output.SetCardinalityUnsafe(0); return; }
   auto rowid = FlatVector::GetDataMutable<int64_t>(output.data[0]);
   auto dist = FlatVector::GetDataMutable<float>(output.data[1]);
   for (idx_t i = 0; i < n; i++) {
     rowid[i] = bd.ids[gs.offset + i];
     dist[i] = bd.dists[gs.offset + i];
   }
-  output.SetCardinality(n);
+  output.SetCardinalityUnsafe(n);
   gs.offset += n;
 }
 
@@ -1234,7 +1234,7 @@ void GpuCosineTopkBatchFunc(ClientContext &, TableFunctionInput &data, DataChunk
   auto &bd = data.bind_data->Cast<GpuCosineTopkBatchBindData>();
   auto &gs = data.global_state->Cast<GpuCosineTFGlobalState>();
   idx_t n = MinValue<idx_t>(bd.n_emitted - gs.offset, STANDARD_VECTOR_SIZE);
-  if (n == 0) { output.SetCardinality(0); return; }
+  if (n == 0) { output.SetCardinalityUnsafe(0); return; }
   auto qrow = FlatVector::GetDataMutable<int64_t>(output.data[0]);
   auto rowid = FlatVector::GetDataMutable<int64_t>(output.data[1]);
   auto dist = FlatVector::GetDataMutable<float>(output.data[2]);
@@ -1243,7 +1243,7 @@ void GpuCosineTopkBatchFunc(ClientContext &, TableFunctionInput &data, DataChunk
     rowid[i] = bd.ids[gs.offset + i];
     dist[i] = bd.dists[gs.offset + i];
   }
-  output.SetCardinality(n);
+  output.SetCardinalityUnsafe(n);
   gs.offset += n;
 }
 
@@ -3181,7 +3181,7 @@ public:
         // GPU_OP_NULLABLE: per-column per-row validity staging (1=valid, 0=NULL).
         // Only allocated/walked when the flag is on (off by default: no overhead,
         // byte-identical to today). buf_valid[c] stays row-aligned with the data
-        // (1's appended for AllValid chunks); col_has_null[c] records whether the
+        // (1's appended for chunks with no validity mask); col_has_null[c] records whether the
         // column ever held a NULL, so only those columns are fed validity below.
         const bool nullable_on = GpuOpNullableOn();
         std::vector<std::vector<uint8_t>> buf_valid(nullable_on ? n_cols : 0);
@@ -3213,14 +3213,14 @@ public:
           if (!chunk || chunk->size() == 0) { break; }
           auto n = chunk->size();
           for (idx_t c = 0; c < n_cols; c++) {
-            chunk->data[c].Flatten(n);
+            chunk->data[c].Flatten();
             const LogicalType &ct = res->GetTypes()[c];
             // GPU_OP_NULLABLE: capture validity for every column (before the VARCHAR
             // branch's `continue`) so buf_valid[c] stays row-aligned. A NULL row is
             // read as raw garbage data, so the finalize must know to exclude it.
             if (nullable_on) {
               auto &vmask = FlatVector::Validity(chunk->data[c]);
-              if (vmask.AllValid()) {
+              if (vmask.CannotHaveNull()) {
                 buf_valid[c].insert(buf_valid[c].end(), n, (uint8_t)1);
               } else {
                 col_has_null[c] = 1;
@@ -3352,7 +3352,7 @@ public:
                                    OperatorSourceInput &input) const override {
     auto &gs = input.global_state.Cast<GpuAggSourceGlobalState>();
     if (gs.done || gs.emitted >= gs.n_rows) {
-      chunk.SetCardinality(0);
+      chunk.SetCardinalityUnsafe(0);
       gs.done = true;
       return SourceResultType::FINISHED;
     }
@@ -3438,7 +3438,7 @@ public:
         }
       }
     }
-    chunk.SetCardinality(this_chunk);
+    chunk.SetCardinalityUnsafe(this_chunk);
     gs.emitted += this_chunk;
     if (gs.emitted >= gs.n_rows) { gs.done = true; }
     return SourceResultType::HAVE_MORE_OUTPUT;
@@ -3821,7 +3821,7 @@ void GpuNativeSegInfoFunc(ClientContext &, TableFunctionInput &data, DataChunk &
   auto &bd = data.bind_data->Cast<GpuNativeSegInfoBindData>();
   auto &gs = data.global_state->Cast<GpuNativeTFState>();
   idx_t n = MinValue<idx_t>(bd.rows.size() - gs.offset, STANDARD_VECTOR_SIZE);
-  if (n == 0) { output.SetCardinality(0); return; }
+  if (n == 0) { output.SetCardinalityUnsafe(0); return; }
   auto c_idx = FlatVector::GetDataMutable<int64_t>(output.data[0]);
   auto c_start = FlatVector::GetDataMutable<int64_t>(output.data[3]);
   auto c_count = FlatVector::GetDataMutable<int64_t>(output.data[4]);
@@ -3839,7 +3839,7 @@ void GpuNativeSegInfoFunc(ClientContext &, TableFunctionInput &data, DataChunk &
     c_frame[i] = r.frame0;
     c_width[i] = r.width0;
   }
-  output.SetCardinality(n);
+  output.SetCardinalityUnsafe(n);
   gs.offset += n;
 }
 
@@ -3896,7 +3896,7 @@ void GpuNativeGroupDumpFunc(ClientContext &, TableFunctionInput &data, DataChunk
   auto &bd = data.bind_data->Cast<GpuNativeGroupDumpBindData>();
   auto &gs = data.global_state->Cast<GpuNativeTFState>();
   idx_t n = MinValue<idx_t>(bd.rows.size() - gs.offset, STANDARD_VECTOR_SIZE);
-  if (n == 0) { output.SetCardinality(0); return; }
+  if (n == 0) { output.SetCardinalityUnsafe(0); return; }
   for (idx_t i = 0; i < n; i++) {
     auto &r = bd.rows[gs.offset + i];
     FlatVector::GetDataMutable<int64_t>(output.data[0])[i] = NumericCast<int64_t>(r.seg_index);
@@ -3908,7 +3908,7 @@ void GpuNativeGroupDumpFunc(ClientContext &, TableFunctionInput &data, DataChunk
     FlatVector::GetDataMutable<int64_t>(output.data[6])[i] = r.width;
     FlatVector::GetDataMutable<int64_t>(output.data[7])[i] = r.data_off;
   }
-  output.SetCardinality(n);
+  output.SetCardinalityUnsafe(n);
   gs.offset += n;
 }
 
@@ -4094,7 +4094,7 @@ unique_ptr<FunctionData> GpuNativeDecodeCheckBind(ClientContext &context, TableF
     auto chunk = res->Fetch();
     if (!chunk || chunk->size() == 0) break;
     auto n = chunk->size();
-    chunk->data[0].Flatten(n);
+    chunk->data[0].Flatten();
     if (type_code == 0) {
       // 4B physical: DATE is int32 days, INTEGER is int32. Read via the column's
       // physical layout. We re-Flatten to a typed pointer of the right width.
@@ -4225,7 +4225,7 @@ unique_ptr<FunctionData> GpuNativeDecodeCheckBind(ClientContext &context, TableF
 void GpuNativeDecodeCheckFunc(ClientContext &, TableFunctionInput &data, DataChunk &output) {
   auto &bd = data.bind_data->Cast<GpuNativeDecodeCheckBindData>();
   auto &gs = data.global_state->Cast<GpuNativeTFState>();
-  if (gs.offset > 0) { output.SetCardinality(0); return; }
+  if (gs.offset > 0) { output.SetCardinalityUnsafe(0); return; }
   output.data[0].SetValue(0, Value(bd.status));
   FlatVector::GetDataMutable<int64_t>(output.data[1])[0] = bd.checked_rows;
   FlatVector::GetDataMutable<int64_t>(output.data[2])[0] = bd.mismatches;
@@ -4234,7 +4234,7 @@ void GpuNativeDecodeCheckFunc(ClientContext &, TableFunctionInput &data, DataChu
   FlatVector::GetDataMutable<int64_t>(output.data[5])[0] = bd.first_got;
   FlatVector::GetDataMutable<int64_t>(output.data[6])[0] = bd.first_want;
   FlatVector::GetDataMutable<int64_t>(output.data[7])[0] = bd.deferred_rows;
-  output.SetCardinality(1);
+  output.SetCardinalityUnsafe(1);
   gs.offset = 1;
 }
 
@@ -4296,7 +4296,7 @@ void GpuPinStatusFunc(ClientContext &, TableFunctionInput &data, DataChunk &outp
   auto &bd = data.bind_data->Cast<GpuPinStatusBindData>();
   auto &gs = data.global_state->Cast<GpuNativeTFState>();
   idx_t n = MinValue<idx_t>(bd.rows.size() - gs.offset, STANDARD_VECTOR_SIZE);
-  if (n == 0) { output.SetCardinality(0); return; }
+  if (n == 0) { output.SetCardinalityUnsafe(0); return; }
   for (idx_t i = 0; i < n; i++) {
     auto &r = bd.rows[gs.offset + i];
     output.data[0].SetValue(i, Value(r.key));
@@ -4309,7 +4309,7 @@ void GpuPinStatusFunc(ClientContext &, TableFunctionInput &data, DataChunk &outp
     FlatVector::GetDataMutable<int64_t>(output.data[7])[i] = bd.resident_mb;
     FlatVector::GetDataMutable<int64_t>(output.data[8])[i] = bd.budget_mb;
   }
-  output.SetCardinality(n);
+  output.SetCardinalityUnsafe(n);
   gs.offset += n;
 }
 
@@ -4363,7 +4363,7 @@ unique_ptr<FunctionData> GpuColPoolStatusBind(ClientContext &, TableFunctionBind
 void GpuColPoolStatusFunc(ClientContext &, TableFunctionInput &data, DataChunk &output) {
   auto &bd = data.bind_data->Cast<GpuColPoolStatusBindData>();
   auto &gs = data.global_state->Cast<GpuNativeTFState>();
-  if (gs.offset > 0) { output.SetCardinality(0); return; }
+  if (gs.offset > 0) { output.SetCardinalityUnsafe(0); return; }
   FlatVector::GetDataMutable<int64_t>(output.data[0])[0] = bd.uploaded_bytes;
   FlatVector::GetDataMutable<int64_t>(output.data[1])[0] = bd.pool_bytes;
   FlatVector::GetDataMutable<int64_t>(output.data[2])[0] = bd.pin2_bytes;
@@ -4374,7 +4374,7 @@ void GpuColPoolStatusFunc(ClientContext &, TableFunctionInput &data, DataChunk &
   FlatVector::GetDataMutable<int64_t>(output.data[7])[0] = bd.resident_cols;
   FlatVector::GetDataMutable<int64_t>(output.data[8])[0] = bd.promoted_cols;
   FlatVector::GetDataMutable<int64_t>(output.data[9])[0] = bd.costaware;
-  output.SetCardinality(1);
+  output.SetCardinalityUnsafe(1);
   gs.offset += 1;
 }
 
@@ -4437,10 +4437,10 @@ unique_ptr<FunctionData> GpuUnpinAllBind(ClientContext &context, TableFunctionBi
 void GpuUnpinFunc(ClientContext &, TableFunctionInput &data, DataChunk &output) {
   auto &bd = data.bind_data->Cast<GpuUnpinBindData>();
   auto &gs = data.global_state->Cast<GpuNativeTFState>();
-  if (gs.offset > 0) { output.SetCardinality(0); return; }
+  if (gs.offset > 0) { output.SetCardinalityUnsafe(0); return; }
   FlatVector::GetDataMutable<int64_t>(output.data[0])[0] = bd.freed;
   FlatVector::GetDataMutable<int64_t>(output.data[1])[0] = bd.skipped_in_use;
-  output.SetCardinality(1);
+  output.SetCardinalityUnsafe(1);
   gs.offset = 1;
 }
 
@@ -4505,13 +4505,13 @@ unique_ptr<FunctionData> GpuPinTableBind(ClientContext &context, TableFunctionBi
 void GpuPinTableFunc(ClientContext &, TableFunctionInput &data, DataChunk &output) {
   auto &bd = data.bind_data->Cast<GpuPinTableBindData>();
   auto &gs = data.global_state->Cast<GpuNativeTFState>();
-  if (gs.offset > 0) { output.SetCardinality(0); return; }
+  if (gs.offset > 0) { output.SetCardinalityUnsafe(0); return; }
   output.data[0].SetValue(0, Value(bd.key));
   output.data[1].SetValue(0, Value(bd.kind));
   FlatVector::GetDataMutable<int64_t>(output.data[2])[0] = bd.n_rows;
   FlatVector::GetDataMutable<int64_t>(output.data[3])[0] = bd.K;
   FlatVector::GetDataMutable<int64_t>(output.data[4])[0] = bd.bytes;
-  output.SetCardinality(1);
+  output.SetCardinalityUnsafe(1);
   gs.offset = 1;
 }
 
