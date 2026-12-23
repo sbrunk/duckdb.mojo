@@ -39,6 +39,11 @@ failed=0
 checked=0
 for dir in "$@"; do
     for f in "$dir"/*.mojo; do
+        # A package `__init__` needs a package root for its relative imports, so
+        # it cannot be compiled as a standalone module.
+        if [[ "$(basename "$f")" == "__init__.mojo" ]]; then
+            continue
+        fi
         if is_excluded "$f"; then
             echo "--- Skipping (needs another environment): $f ---"
             continue
