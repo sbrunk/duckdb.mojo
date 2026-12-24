@@ -79,6 +79,29 @@ jobs:
         with:
           path: site
 
+      # The Pages deploy looks up the artifact right after the upload finishes and
+      # can find no artifact for a few seconds. Fail with a clear message instead.
+      - name: Wait for the Pages artifact
+        run: |
+          set -euo pipefail
+          api="repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts"
+          for _ in {1..24}; do
+            count=$(gh api "$api" \
+              --jq '[.artifacts[] | select(.name == "github-pages")] | length' 2>/dev/null || echo 0)
+            if [[ "$count" == "1" ]]; then
+              exit 0
+            fi
+            if [[ "$count" != "0" ]]; then
+              echo "::error::$count artifacts named github-pages in this run. Re-run uploads another one, so dispatch the workflow again instead."
+              exit 1
+            fi
+            sleep 5
+          done
+          echo "::error::no github-pages artifact appeared in 120s"
+          exit 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
