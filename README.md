@@ -391,6 +391,41 @@ Extensions that need DuckDB internals, such as replacing built-in functions or
 hooking the optimizer, have to use the C++ API instead; see
 [CPP-ABI extensions](docs/cpp-abi-extensions.md).
 
+### Published extensions
+
+CI builds and publishes two extensions at
+[duckdb.brunk.io](https://duckdb.brunk.io):
+
+- `demo_mojo` registers `mojo_add_numbers`.
+- `mojo_gpu_knn` registers `mojo_gpu_pin`, `mojo_gpu_knn` and
+  `mojo_gpu_knn_batch` for GPU cosine distance. See
+  [`examples/gpu_knn.mojo`](examples/gpu_knn.mojo).
+
+Both use version 0.2.0 and support DuckDB 2.0.1 on `linux_amd64` and `osx_arm64`.
+
+Register the repository once per machine:
+
+```sql
+CREATE EXTENSION REPOSITORY duckdb.brunk.io;
+INSTALL AND LOAD demo_mojo FROM duckdb.brunk.io;
+SELECT mojo_add_numbers(40, 2);  -- 42
+```
+
+DuckDB reads `https://duckdb.brunk.io/.well-known/duckdb-extension-repo.json`,
+pins the listed signing keys, and checks extensions against them. Repository
+installs do not need `allow_unsigned_extensions`. The statement prints key
+fingerprints. They should match:
+
+```
+sha256:47c54d9919dcd624786af46479fe1ad1f595024f35acf56948ce315478e53418
+```
+
+Host registration needs DuckDB 2.0.1. Official DuckDB builds autoload `httpfs`.
+The conda-forge build does not autoload it, so run `INSTALL AND LOAD httpfs;`
+first. URL installs skip registration and need `allow_unsigned_extensions`, as
+in `INSTALL demo_mojo FROM 'https://duckdb.brunk.io'`. See
+[docs/packaging.md](docs/packaging.md) for publishing.
+
 ## Accelerating DuckDB
 
 Three ways to accelerate DuckDB:

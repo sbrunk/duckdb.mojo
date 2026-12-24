@@ -43,12 +43,37 @@ Release tags:
   version into the extension footer. Branch builds use `0.0.0-<commit>`.
 - `mojo-runtime-1.3.0`: prebuilt `libmojo_gpu_rt.a` used by the GPU extension.
 
-DuckDB selects extensions by version and platform. The extension number appears
-only in `repo-meta`. Bump it when extension sources, the runtime archive, or
-DuckDB changes.
+DuckDB loads extensions from `<duckdb version>/<platform>/` at the repository
+URL. The path does not include the extension version. The version is stored in
+the built file's footer and reported by `duckdb_extensions()`. Bump it when
+extension sources, the runtime archive, or DuckDB changes.
 
-To publish, merge to `main`, then create the `v<version>` and `ext-<version>`
-tags. Wait for the extension build to pass on both platforms, then run
-`publish-extensions.yml` with that run ID. If the path filter prevents the tag
-push from triggering the build, dispatch the workflow and set
-`extension_version`.
+Merge to `main`, then create and push both tags:
+
+```shell
+git tag v0.2.0 && git push origin v0.2.0
+git tag ext-0.2.0 && git push origin ext-0.2.0
+```
+
+An `ext-*` push starts a build only if the tagged commit matches the path
+filter. Otherwise, start it manually:
+
+```shell
+gh workflow run build-extensions.yml --ref main -f extension_version=0.2.0
+```
+
+Untagged builds are published as `0.0.0-<commit>`.
+
+After the build passes on both platforms, get the run ID from the run URL and
+publish it:
+
+```shell
+gh run list --workflow="Build DuckDB Extensions" --limit 3 \
+  --json databaseId,headSha,status,conclusion
+gh workflow run publish-extensions.yml --ref main \
+  -f build_run_id=<run id> -f duckdb_version=v2.0.1
+```
+
+Publish signs and deploys that run's extensions to `duckdb.brunk.io`. If it
+fails, dispatch it again. Re-running the job adds a second `github-pages`
+artifact, and deployment rejects it.
