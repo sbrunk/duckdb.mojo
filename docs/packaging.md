@@ -32,6 +32,23 @@ The sub-packages in `extensions/` build through the `pixi-build-rattler-build`
 backend instead (rattler-build on their own `recipe.yaml`, via `pixi build`).
 That path does not publish `duckdb-mojo`.
 
+## Published extensions
+
+Two extensions are published at `duckdb.brunk.io`:
+
+- `demo_mojo` registers `mojo_add_numbers`.
+- `mojo_gpu_knn` registers `mojo_gpu_pin`, `mojo_gpu_knn` and
+  `mojo_gpu_knn_batch` for GPU cosine distance. See
+  [`examples/gpu_knn.mojo`](../examples/gpu_knn.mojo).
+
+DuckDB reads the signing keys from `https://duckdb.brunk.io/.well-known/duckdb-extension-repo.json`,
+and checks extensions against them. The `CREATE EXTENSION REPOSITORY` statement prints the key fingerprints.
+
+Host registration requires DuckDB 2.0.1. Official DuckDB builds autoload `httpfs`.
+The conda-forge build does not autoload it, so run `INSTALL AND LOAD httpfs;`
+first. URL installs skip repository registration and require
+`allow_unsigned_extensions`, as in `INSTALL demo_mojo FROM 'https://duckdb.brunk.io'`.
+
 ## Release flow
 
 Release tags:
