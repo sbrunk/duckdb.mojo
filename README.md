@@ -17,20 +17,94 @@ Use duckdb.mojo to:
 3. Accelerate queries with Mojo kernels, including SIMD functions and GPU
    execution without CUDA.
 
-Requirements:
-- Mojo 1.3.0
-- DuckDB 2.0.1
-- Linux (x86_64, aarch64) or macOS (Apple silicon)
+Prebuilt extensions need DuckDB 2.0.1. GPU KNN also needs a supported GPU.
+
+`duckdb.mojo` requires Mojo 1.3.0 and DuckDB 2.0.1 on Linux (x86_64,
+aarch64) or macOS (Apple silicon).
 
 <div align="center">
   <a href="https://www.youtube.com/watch?v=6huytcgQgk8&t=788"><img src="https://img.youtube.com/vi/6huytcgQgk8/0.jpg" alt="10 minute duckdb.mojo presentation at the MAX & Mojo community meeting"></a>
   <br>10 minute presentation at the MAX & Mojo community meeting
 </div>
 
+## Try the demo extensions
+
+The demo extensions only need DuckDB. GPU KNN also needs a supported GPU.
+
+Two extensions are available at [duckdb.brunk.io](https://duckdb.brunk.io):
+`demo_mojo` and `mojo_gpu_knn`. Both use version 0.2.0 and support DuckDB 2.0.1
+on `linux_amd64` and `osx_arm64`.
+
+#### Hello world
+
+Register the repository once, then install `demo_mojo` and run a small query:
+
+```sql
+CREATE EXTENSION REPOSITORY duckdb.brunk.io;
+INSTALL AND LOAD demo_mojo FROM duckdb.brunk.io;
+SELECT mojo_add_numbers(40, 2);  -- 42
+```
+
+#### GPU KNN
+
+This example needs a supported GPU and `FLOAT[128]` vectors. After registering
+the repository above, install the KNN extension:
+
+```sql
+INSTALL AND LOAD mojo_gpu_knn FROM duckdb.brunk.io;
+```
+
+Create an embedding table and a query table. The random vectors are only for
+this demo:
+
+```sql
+CREATE TABLE emb AS
+SELECT i AS id,
+  list_transform(range(128), lambda x: random()::FLOAT)::FLOAT[128] AS v
+FROM range(10000) t(i);
+
+CREATE TABLE queries AS
+SELECT i AS qid,
+  list_transform(range(128), lambda x: random()::FLOAT)::FLOAT[128] AS v
+FROM range(4) t(i);
+```
+
+Pin both tables to upload and normalize their vectors:
+
+```sql
+SELECT mojo_gpu_pin('emb', id, v) FROM emb;
+SELECT mojo_gpu_pin('queries', qid, v) FROM queries;
+```
+
+Run batched KNN. It returns `qid`, `id`, and `dist`:
+
+```sql
+SELECT * FROM mojo_gpu_knn_batch('emb', 'queries', 10);
+```
+
+Use `mojo_gpu_knn` for one query. For latency comparisons, see
+[`examples/gpu_knn.mojo`](examples/gpu_knn.mojo).
+
+#### Verify
+
+DuckDB checks extensions against the repository's signing keys. Check the
+fingerprint printed by DuckDB:
+
+```
+sha256:47c54d9919dcd624786af46479fe1ad1f595024f35acf56948ce315478e53418
+```
+
+#### Notes
+
+- Host registration needs DuckDB 2.0.1.
+- Official DuckDB builds autoload `httpfs`. With conda-forge, run
+  `INSTALL AND LOAD httpfs;` first.
+- See [docs/packaging.md](docs/packaging.md) for extension details and publishing.
+
 ## Quick start
 
-[Install Pixi](https://pixi.sh/latest/installation/) if needed, then add the
-Modular community channel to your project's `pixi.toml`:
+For the Mojo client API, [install Pixi](https://pixi.sh/latest/installation/) if
+needed, then add the Modular community channel to your project's `pixi.toml`:
 
 ```toml title="pixi.toml"
 [workspace]
@@ -390,41 +464,6 @@ on the raw V2 API; see
 Extensions that need DuckDB internals, such as replacing built-in functions or
 hooking the optimizer, have to use the C++ API instead; see
 [CPP-ABI extensions](docs/cpp-abi-extensions.md).
-
-### Published extensions
-
-CI builds and publishes two extensions at
-[duckdb.brunk.io](https://duckdb.brunk.io):
-
-- `demo_mojo` registers `mojo_add_numbers`.
-- `mojo_gpu_knn` registers `mojo_gpu_pin`, `mojo_gpu_knn` and
-  `mojo_gpu_knn_batch` for GPU cosine distance. See
-  [`examples/gpu_knn.mojo`](examples/gpu_knn.mojo).
-
-Both use version 0.2.0 and support DuckDB 2.0.1 on `linux_amd64` and `osx_arm64`.
-
-Register the repository once per machine:
-
-```sql
-CREATE EXTENSION REPOSITORY duckdb.brunk.io;
-INSTALL AND LOAD demo_mojo FROM duckdb.brunk.io;
-SELECT mojo_add_numbers(40, 2);  -- 42
-```
-
-DuckDB reads `https://duckdb.brunk.io/.well-known/duckdb-extension-repo.json`,
-pins the listed signing keys, and checks extensions against them. Repository
-installs do not need `allow_unsigned_extensions`. The statement prints key
-fingerprints. They should match:
-
-```
-sha256:47c54d9919dcd624786af46479fe1ad1f595024f35acf56948ce315478e53418
-```
-
-Host registration needs DuckDB 2.0.1. Official DuckDB builds autoload `httpfs`.
-The conda-forge build does not autoload it, so run `INSTALL AND LOAD httpfs;`
-first. URL installs skip registration and need `allow_unsigned_extensions`, as
-in `INSTALL demo_mojo FROM 'https://duckdb.brunk.io'`. See
-[docs/packaging.md](docs/packaging.md) for publishing.
 
 ## Accelerating DuckDB
 
