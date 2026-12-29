@@ -16,10 +16,11 @@ duckdb.mojo provides Mojo bindings for DuckDB with two modes:
 
 ## Invariants
 
-- DuckDB's V2 C API is still fully unstable, so `libduckdb` and `mojo-compiler`
-  are exact pins in every file that names them. A precompiled `.mojoc` loads
-  only under the compiler that built it. A V2 extension loads only on the
-  DuckDB it was built for.
+- DuckDB's V2 C API is still unstable, so `libduckdb` and `mojo-compiler`
+  need to match. The published package contains Mojo sources, and pins `mojo-compiler` to the
+  emberserde version. A precompiled `.mojoc` loads only under the
+  compiler that built it. A V2 extension loads only on the DuckDB it was built
+  for.
 - The high-level API uses the V2 C API only. The raw V1 bindings stay for
   low-level users. The high-level API does not use them.
 
@@ -41,6 +42,8 @@ duckdb.mojo provides Mojo bindings for DuckDB with two modes:
 - `extensions/` - sub-packages (mostly with their own README): `demo-extension`,
   `test-extension` (built by `build.sh`), `duckdb-from-source`,
   `operator-replacement`, `mojo-kernel-overrides`, `mojo-gpu-operator`
+- `packaging/` - `smoke_test.mojo`, run against the built package before it is
+  published
 - `scripts/` - code generation and build helpers
 - `third_party/duckdb/` - DuckDB source, shallow submodule pinned to the tag
   the bindings were generated against. Only needed for `generate-api`, the
@@ -150,9 +153,14 @@ Bump Mojo and DuckDB with the checklists in `docs/updating-deps.md`.
 
 ## Packaging and publishing
 
-`pixi build` and `conda.recipe/recipe.yaml` both build a conda package of the
-bindings. They are separate and their pins must agree. Check command and
-release steps: `docs/packaging.md`.
+`pixi build` builds a conda package of the bindings from the `[package]` block in
+`pixi.toml` (`pixi-build-mojo`). It ships the Mojo sources, so the artifact is
+`noarch`; the package metadata and its run dependencies are declared in
+`[package]` too. `pixi publish` builds and uploads. Releases go to the Mojo Forge
+channel (`https://forge.mojolang.org`) under the claimed name `duckdb-mojo`, from
+`.github/workflows/publish.yml` on a `v*` tag. The conda name is not `duckdb`
+(conda-forge owns that for its Python package), while the import name stays
+`duckdb`. Check command and release steps: `docs/packaging.md`.
 
 ## Environments
 

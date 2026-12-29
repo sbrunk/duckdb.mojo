@@ -104,18 +104,18 @@ sha256:47c54d9919dcd624786af46479fe1ad1f595024f35acf56948ce315478e53418
 ## Quick start
 
 For the Mojo client API, [install Pixi](https://pixi.sh/latest/installation/) if
-needed, then add the Modular community channel to your project's `pixi.toml`:
+needed, then add the Mojo Forge channel to your project's `pixi.toml`:
 
 ```toml title="pixi.toml"
 [workspace]
 channels = [
   "https://conda.modular.com/max",
-  "https://repo.prefix.dev/modular-community",
+  "https://forge.mojolang.org",
   "conda-forge",
 ]
 ```
 
-Install duckdb.mojo:
+Install the bindings:
 
 ```shell
 pixi add duckdb-mojo
@@ -539,8 +539,9 @@ The low-level bindings in `duckdb/_libduckdb.mojo` and
 `third_party/duckdb` submodule. Regenerate them with `pixi run generate-api`
 after updating DuckDB.
 
-`pixi build` builds a conda package of the bindings, and
-`conda.recipe/recipe.yaml` is the recipe submitted to modular-community.
+`pixi build` builds a conda package of the bindings. Releases are published to
+the Mojo Forge channel by `.github/workflows/publish.yml`; see
+[docs/packaging.md](docs/packaging.md).
 
 ## Benchmarks
 

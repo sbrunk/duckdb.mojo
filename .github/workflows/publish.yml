@@ -1,0 +1,55 @@
+name: Publish Package
+
+# Builds the pixi package and uploads it to Mojo Forge (https://forge.mojolang.org).
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    name: Build, smoke test & publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Pixi
+        uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          # Pinned here as well, so a release never builds with a pixi that
+          # appeared after it was tagged.
+          pixi-version: v0.87.0
+          run-install: false
+
+      - name: Check the tag names the package version
+        run: pixi exec -s python -- python3 scripts/check_version_pins.py
+
+      # The release is the tag, so the version lives in the tag instead of
+      # being bumped by hand.
+      - name: Set the version from the tag
+        run: pixi workspace version set "${GITHUB_REF_NAME#v}"
+
+      # Build into an indexed local channel first. The smoke test below then
+      # installs the artifact the way users do, before anything is uploaded.
+      - name: Build into a local channel
+        run: pixi publish --target-channel "file://$PWD/dist"
+
+      # `mojo` only provides the CLI here; its pin mirrors the one the package
+      # takes from emberserde.
+      - name: Smoke test the built package
+        run: |
+          pixi exec -s "duckdb-mojo==${GITHUB_REF_NAME#v}" -s "mojo==1.3.0" \
+            -c "file://$PWD/dist" -c https://prefix.dev/conda-forge \
+            -c https://conda.modular.com/max/ -c https://forge.mojolang.org \
+            -- mojo run packaging/smoke_test.mojo
+
+      - name: Publish to Mojo Forge
+        run: pixi publish --target-channel https://prefix.dev/mojo-forge --generate-attestation

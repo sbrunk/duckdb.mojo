@@ -7,26 +7,22 @@ either, update every file the checklist names; CI fails if they disagree.
 
 The Mojo compiler version is pinned in `pixi.toml` (currently `1.3.0` from the
 `https://conda.modular.com/max/` stable channel, set in
-`package.host-dependencies`, `package.build-dependencies`, the `[dependencies]`
-`mojo`, and the `operator-replacement` feature's `mojo`) and also in
-`conda.recipe/recipe.yaml` and `conda.recipe/recipe.local.yaml`
-(`requirements.build`/`host`/`run`). To update:
+`package.host-dependencies`, `package.build-dependencies`,
+`package.run-dependencies`, the `[dependencies]` `mojo`, and the
+`operator-replacement` feature's `mojo`). To update:
 
 1. Check available versions: query
    `https://conda.modular.com/max/osx-arm64/repodata.json` (stable releases) or
    `https://conda.modular.com/max-nightly/osx-arm64/repodata.json` (nightlies)
    for `mojo-compiler` packages. Check `linux-64` and `linux-aarch64` too.
    `curl` must follow redirects (`-L`).
-2. Update the version pin in `pixi.toml` (both `host-dependencies` and
-   `build-dependencies`). When moving between stable and nightly also update
-   the channel in `[workspace] channels` (stable = `.../max/`, nightly =
-   `.../max-nightly/`). `emberserde` is built per compiler version, so check
-   that a build for the new Mojo exists (`0.2.1` matches `1.3.0`).
-3. Update the same pin in both `conda.recipe/recipe*.yaml` (all three of
-   `build`/`host`/`run`). Otherwise `pixi build` and the published conda
-   package will disagree. The CI `conda-recipe` job's
-   `-c https://conda.modular.com/max...` channel must match too.
-4. Update the extension workflow defaults that name the Mojo release:
+2. Update the version pin in `pixi.toml` (`host-dependencies`,
+   `build-dependencies` and `run-dependencies`). When moving between stable and
+   nightly also update the channel in `[workspace] channels` (stable = `.../max/`,
+   nightly = `.../max-nightly/`). `emberserde` pins the compiler exactly, so
+   check that a Mojo Forge release built for the new Mojo exists (`0.2.2` matches
+   `1.3.0`).
+3. Update the extension workflow defaults that name the Mojo release:
    `runtime_release_tag` in `.github/workflows/build-extensions.yml`, and
    `release_tag` plus `modular_ref` in
    `.github/workflows/build-mojo-runtime.yml`. The runtime archive is
@@ -34,9 +30,9 @@ The Mojo compiler version is pinned in `pixi.toml` (currently `1.3.0` from the
    extension linked against an rc runtime uses a different compiler than the
    pin. `modular_ref` is the `modular/modular` tag built from, e.g.
    `mojo/v1.3.0`.
-5. Run `pixi install` to update the lockfile.
-6. Run `pixi run test-library` to verify compatibility.
-7. Releases can have breaking changes, so check the release notes. If a
+4. Run `pixi install` to update the lockfile.
+5. Run `pixi run test-library` to verify compatibility.
+6. Releases can have breaking changes, so check the release notes. If a
    nightly fails, try earlier nightlies.
 
 ## DuckDB
@@ -54,8 +50,8 @@ when they drift. To bump (for example from `2.0.1` to `2.0.2`):
    git add third_party/duckdb
    ```
    Optionally bump `branch = v2.0.2` in `.gitmodules`.
-2. Bump the conda pins to match: `libduckdb-devel`/`duckdb-cli` in `pixi.toml`,
-   the `libduckdb ==…` pins in both `conda.recipe/recipe*.yaml`, the
+2. Bump the conda pins to match: `libduckdb-devel`/`duckdb-cli` and
+   `package.run-dependencies`'s `libduckdb` in `pixi.toml`, the
    `version`/`tag` in `duckdb-from-source/{pixi.toml,recipe.yaml}`, the
    `duckdb-from-source ==…` pins in `extensions/operator-replacement/recipe.yaml`,
    the `--duckdb-version`/`--capi-version` defaults in the extension `build.sh`

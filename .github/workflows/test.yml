@@ -119,19 +119,3 @@ jobs:
           source $HOME/.bash_profile
           pixi run compile-check
 
-      # Build the local recipe and run its package test. The local recipe uses
-      # the working tree. The publish recipe pins a fixed commit.
-      # Keep the Mojo compiler pin aligned with pixi.toml.
-      - name: Build and test conda recipe
-        if: always()
-        uses: prefix-dev/rattler-build-action@v0.2.38
-        with:
-          recipe-path: conda.recipe/recipe.local.yaml
-          # The default rattler-build version fails on local channels.
-          # Use 0.80.0.
-          rattler-build-version: v0.80.0
-          build-args: >-
-            -c conda-forge
-            -c https://conda.modular.com/max
-            -c https://repo.prefix.dev/modular-community
-          upload-artifact: false

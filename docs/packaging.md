@@ -1,40 +1,25 @@
 # Packaging and publishing
 
-Both of these build a conda package of the bindings. Keep their pins in sync
-(see `updating-deps.md`):
-
-- `pixi build`: uses the `[package]` block and the `pixi-build-mojo` backend
-  in `pixi.toml`. Pixi infers the build steps, so no recipe is needed. Use it
-  for local builds and when another Pixi workspace consumes duckdb.mojo as a
-  source dependency.
-- `conda.recipe/recipe.yaml` (rattler-build): the explicit recipe. Submit it
-  to the
-  [modular-community](https://github.com/modular/modular-community) channel.
-  Their CI runs `rattler-build` on it. `mojo-compiler` is pinned exactly in
-  `run`: a precompiled `.mojoc` only loads under the compiler that built it,
-  and `pin_compatible` would accept a newer one. `libduckdb` is a `run`
-  dependency because the bindings `dlopen` it. `emberserde` is a `host` and
-  `run` dependency: the build precompiles against it and user code links it.
-
-Check a release locally with `conda.recipe/recipe.local.yaml`. It builds from
-the working tree instead of a pushed git SHA:
+`pixi build` builds a conda package of the bindings from the `[package]` block
+and the `pixi-build-mojo` backend in `pixi.toml`. Pixi infers the build steps, so
+no recipe is needed. Use it for local builds and when another Pixi workspace
+consumes duckdb.mojo as a source dependency:
 
 ```shell
-rattler-build build --recipe conda.recipe/recipe.local.yaml -c conda-forge \
-  -c https://conda.modular.com/max -c https://repo.prefix.dev/modular-community
+pixi build -o dist      # writes dist/duckdb-mojo-<version>-<build>.conda
 ```
 
-A successful build runs the package test and writes the `.conda`
-under `output/<platform>/`. Before submitting, set `source.rev` in
-`recipe.yaml` to the full release commit SHA.
+The package writes the Mojo sources under `lib/mojo/duckdb/`. A single build
+covers every platform (`noarch`). The compiler compiles them in the target
+environment during installation.
 
 The sub-packages in `extensions/` build through the `pixi-build-rattler-build`
 backend instead (rattler-build on their own `recipe.yaml`, via `pixi build`).
-That path does not publish `duckdb-mojo`.
+That path does not publish the bindings.
 
 ## Published extensions
 
-Two extensions are published at `duckdb.brunk.io`:
+Extensions are published at `duckdb.brunk.io`:
 
 - `demo_mojo` registers `mojo_add_numbers`.
 - `mojo_gpu_knn` registers `mojo_gpu_pin`, `mojo_gpu_knn` and
@@ -53,12 +38,16 @@ first. URL installs skip repository registration and require
 
 Release tags:
 
-- `v0.2.0`: package version. Update it in `pixi.toml` and both files in
-  `conda.recipe/`. CI checks that the versions match and that tags use the
-  same version.
+- `v0.2.0`: package version. Bump `[workspace] version` in `pixi.toml` and tag
+  the same version; `scripts/check_version_pins.py` fails if the tag doesn't match.
+  The publish workflow sets the version from the tag.
 - `ext-0.2.0`: extension version. The workflow reads this tag and writes the
   version into the extension footer. Branch builds use `0.0.0-<commit>`.
 - `mojo-runtime-1.3.0`: prebuilt `libmojo_gpu_rt.a` used by the GPU extension.
+
+Pushing the `v*` tag runs `.github/workflows/publish.yml`: it builds the package
+into a local channel, installs the built artifact from there and runs
+`packaging/smoke_test.mojo`, then uploads to Mojo Forge.
 
 DuckDB loads extensions from `<duckdb version>/<platform>/` at the repository
 URL. The path does not include the extension version. The version is stored in
