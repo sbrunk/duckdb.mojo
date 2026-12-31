@@ -185,6 +185,31 @@ struct UnorderedRange(TableFunctionImpl):
 
 
 @fieldwise_init
+struct QueryContext(TableFunctionImpl):
+    """One row with what `init` reads from the running query's context."""
+
+    comptime State = Counter
+    var path: String
+
+    @staticmethod
+    def bind(args: BindArgs, mut columns: TableColumns) raises -> Self:
+        columns.add[Int64]("value")
+        return Self(args.constant[String](0).value())
+
+    def init(ref self, shared: ScanShared) raises -> Counter:
+        var threads = shared.settings().get[Int64]("threads").value()
+        var bytes = len(shared.file_system().read_all(self.path))
+        return Counter(threads * 1000 + Int64(bytes))
+
+    def scan(ref self, mut state: Counter, mut out: TableOutput) raises -> Int:
+        if state.next < 0:
+            return 0
+        out.write(0, 0, state.next)
+        state.next = -1
+        return 1
+
+
+@fieldwise_init
 struct Failing(TableFunctionImpl):
     comptime State = Counter
     var x: Int64
@@ -377,6 +402,18 @@ def test_order_and_progress() raises:
     var u = con.execute("SELECT count(*), sum(i) FROM unordered_range(200000)").fetchall()
     assert_equal(u.get[Int64](col=0, row=0), 200000)
     assert_equal(u.get[Int128](col=1, row=0), 19999900000)
+
+
+def test_scan_context() raises:
+    var con = Database().connect()
+    con.register(TableFunction.from_impl[QueryContext]("query_context", param_types[String]()))
+    _ = con.execute("COPY (SELECT 12345 AS x) TO '/tmp/duckdb_mojo_scan_context.csv' (HEADER false)")
+    # A prepared statement runs its scans after bind's context is gone.
+    var stmt = con.prepare("SELECT value FROM query_context('/tmp/duckdb_mojo_scan_context.csv')")
+    _ = con.execute("SET threads = 3")
+    assert_equal(stmt.execute().get[Int64]()[0], 3006)
+    _ = con.execute("SET threads = 2")
+    assert_equal(stmt.execute().get[Int64]()[0], 2006)
 
 
 def test_streaming_steps() raises:

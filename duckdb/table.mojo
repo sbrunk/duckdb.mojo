@@ -59,9 +59,11 @@ from duckdb.api_v2 import StrArg, null, null_error_info
 from duckdb._runtime import check, lib
 from duckdb.error import DuckDBError, ErrorCode
 from duckdb.expression import Expression
+from duckdb.files import FileSystem, context_file_system
 from duckdb.functions import BindArgs, Registrar, _destroy_bind, _identity_user_data, _report
 from duckdb.mapping import ColumnMeta, MutRawData
 from duckdb.serde import _WNode, _WriteTree, _Writer, _from_ser, _vector_type, _write, logical_type_of
+from duckdb.settings import Settings, context_settings
 from duckdb.signature import ParamKind, Signature
 from duckdb.types import LogicalType, TypeId
 from duckdb.value import Value
@@ -232,9 +234,11 @@ struct _Shared(Movable):
 
 @fieldwise_init
 struct ScanShared(ImplicitlyCopyable):
-    """State shared by all threads of one scan."""
+    """State shared by all threads of one scan, and the running query's context
+    as this callback sees it."""
 
     var _ptr: Pointer[_Shared, MutUntrackedOrigin]
+    var _context: duckdb_v2_context_handle  # valid during the callback only
 
     def claim(self) -> Int:
         """The next work unit: 0, 1, 2, ... across all threads, each handed out once."""
@@ -245,6 +249,16 @@ struct ScanShared(ImplicitlyCopyable):
         """How many work units have been claimed so far (safe from any thread)."""
         var p = Pointer(to=self._ptr[].next).unsafe_origin_cast[MutUntrackedOrigin]()
         return Int(Atomic.load(p))
+
+    def settings(self) raises DuckDBError -> Settings[ImmUntrackedOrigin]:
+        """The settings of the running query (built-in and custom). Valid only
+        in the call that received this `ScanShared`."""
+        return context_settings(self._context)
+
+    def file_system(self) raises DuckDBError -> FileSystem[ImmUntrackedOrigin]:
+        """DuckDB's file system, as the running query sees it. Valid only in
+        the call that received this `ScanShared`."""
+        return context_file_system(self._context)
 
 
 struct TableOutput(Movable):
@@ -539,18 +553,20 @@ def _init_local_cb[T: TableFunctionImpl](
     err: Pointer[duckdb_v2_error_info_handle, MutUntrackedOrigin],
 ) abi("C"):
     try:
-        _run_init_local[T](info)
+        _run_init_local[T](info, context)
     except e:
         _report(err, String(e), DUCKDB_V2_ERROR_QUERY_EXECUTOR)
 
 
-def _run_init_local[T: TableFunctionImpl](info: duckdb_v2_table_function_init_local_info_handle) raises:
+def _run_init_local[T: TableFunctionImpl](
+    info: duckdb_v2_table_function_init_local_info_handle, context: duckdb_v2_context_handle
+) raises:
     var e = null_error_info()
     var bind = null[Pointer[NoneType, MutUntrackedOrigin]]()
     check(lib().duckdb_v2_table_function_init_local_get_bind_data(info, Pointer(to=bind), Pointer(to=e)), e)
     var shared = null[Pointer[NoneType, MutUntrackedOrigin]]()
     check(lib().duckdb_v2_table_function_init_local_get_global_state(info, Pointer(to=shared), Pointer(to=e)), e)
-    var state = _opaque(_Local[T.State](bind.unsafe_bitcast[_Bound[T]]()[].impl.init(ScanShared(shared.unsafe_bitcast[_Shared]()))))
+    var state = _opaque(_Local[T.State](bind.unsafe_bitcast[_Bound[T]]()[].impl.init(ScanShared(shared.unsafe_bitcast[_Shared](), context))))
     var code = lib().duckdb_v2_table_function_init_local_set_local_state(info, Pointer(to=state), Pointer(to=e))
     if code != DUCKDB_V2_ERROR_NONE:
         state.destroy(state.ptr)
@@ -572,7 +588,7 @@ def _progress_cb[T: TableFunctionImpl](
         if Int(shared) == 0:
             return  # no scan started yet
         ref impl = bind.unsafe_bitcast[_Bound[T]]()[].impl
-        var p = Pointer(to=impl).unsafe_bitcast[P]()[].progress(ScanShared(shared.unsafe_bitcast[_Shared]()))
+        var p = Pointer(to=impl).unsafe_bitcast[P]()[].progress(ScanShared(shared.unsafe_bitcast[_Shared](), context))
         check(lib().duckdb_v2_table_function_progress_set_progress(info, p, Pointer(to=e)), e)
     except e:
         _report(err, String(e), DUCKDB_V2_ERROR_QUERY_EXECUTOR)
