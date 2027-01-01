@@ -186,8 +186,6 @@ struct UnorderedRange(TableFunctionImpl):
 
 @fieldwise_init
 struct QueryContext(TableFunctionImpl):
-    """One row with what `init` reads from the running query's context."""
-
     comptime State = Counter
     var path: String
 
@@ -408,7 +406,7 @@ def test_scan_context() raises:
     var con = Database().connect()
     con.register(TableFunction.from_impl[QueryContext]("query_context", param_types[String]()))
     _ = con.execute("COPY (SELECT 12345 AS x) TO '/tmp/duckdb_mojo_scan_context.csv' (HEADER false)")
-    # A prepared statement runs its scans after bind's context is gone.
+    # Prepared statements scan after bind's context is gone.
     var stmt = con.prepare("SELECT value FROM query_context('/tmp/duckdb_mojo_scan_context.csv')")
     _ = con.execute("SET threads = 3")
     assert_equal(stmt.execute().get[Int64]()[0], 3006)

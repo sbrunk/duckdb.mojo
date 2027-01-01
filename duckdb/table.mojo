@@ -234,8 +234,7 @@ struct _Shared(Movable):
 
 @fieldwise_init
 struct ScanShared(ImplicitlyCopyable):
-    """State shared by all threads of one scan, and the running query's context
-    as this callback sees it."""
+    """State shared by scan threads, plus query context."""
 
     var _ptr: Pointer[_Shared, MutUntrackedOrigin]
     var _context: duckdb_v2_context_handle  # valid during the callback only
@@ -251,13 +250,11 @@ struct ScanShared(ImplicitlyCopyable):
         return Int(Atomic.load(p))
 
     def settings(self) raises DuckDBError -> Settings[ImmUntrackedOrigin]:
-        """The settings of the running query (built-in and custom). Valid only
-        in the call that received this `ScanShared`."""
+        """Query settings. Valid only during `init` or `progress`."""
         return context_settings(self._context)
 
     def file_system(self) raises DuckDBError -> FileSystem[ImmUntrackedOrigin]:
-        """DuckDB's file system, as the running query sees it. Valid only in
-        the call that received this `ScanShared`."""
+        """Query file system. Valid only during `init` or `progress`."""
         return context_file_system(self._context)
 
 
