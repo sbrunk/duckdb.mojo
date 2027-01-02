@@ -554,7 +554,9 @@ of copying; the Arrow importer uses this.
 
 Parallel scans run with one state per thread. `max_threads` (default 1)
 allows them, `ScanShared.claim()` distributes work units across threads and
-`claimed()` feeds `progress(shared)`. By default DuckDB preserves row
+`claimed()` feeds `progress(shared)`. `init` and `progress` also reach the
+running query through it (`shared.settings()`, `shared.file_system()`);
+`bind`'s context is no longer valid by then. By default DuckDB preserves row
 order, which limits the parallelism a scan can use; a function can declare
 its rows unordered (`columns.set_unordered()`, so parallel scans may feed
 results, `INSERT` and `COPY`) or keep order by numbering its batches
